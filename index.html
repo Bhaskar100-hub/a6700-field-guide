@@ -185,6 +185,83 @@ a.chip { text-decoration: none; display: inline-block; }
 .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + 20px); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 99px; z-index: 60; font-weight: 600; }
 .hidden { display: none !important; }
 
+/* ---------- Shooting scenes + sketches ---------- */
+.card.scenecard { display: block; text-decoration: none; color: inherit; border-color: color-mix(in srgb, var(--acc2) 55%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--acc2) 18%, var(--surf)), var(--surf)); }
+.shot { padding: 12px; scroll-margin-top: 76px; }
+.shothead { display: flex; gap: 10px; align-items: flex-start; }
+.shothead h2 { margin-bottom: 4px; }
+.shothead .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--acc); color: var(--acc-ink); font-weight: 800; display: grid; place-items: center; }
+.shotnav .chip { min-width: 40px; text-align: center; font-weight: 700; }
+.skpair { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 8px 0; }
+@media (min-width: 620px) { .skpair { grid-template-columns: 1fr 1fr; align-items: start; } }
+.skpair figure { margin: 0; }
+.skpair figcaption { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+svg.sk { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--surf2); }
+.skvs { display: grid; gap: 0; margin: 8px 0; }
+.skv { display: grid; grid-template-columns: 96px 1fr; gap: 8px; font-size: .88rem; padding: 6px 0; border-top: 1px dashed var(--line); }
+.skv span { color: var(--muted); } .skv b { font-weight: 600; color: var(--text); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { width: 24px; height: 16px; overflow: visible; }
+
+.sk-floor { fill: color-mix(in srgb, var(--acc2) 7%, var(--surf2)); }
+.sk-court, .sk-courtf { fill: color-mix(in srgb, var(--ok) 26%, var(--surf2)); stroke: none; }
+.sk-grass { fill: color-mix(in srgb, var(--ok) 22%, var(--surf2)); }
+.sk-stripe { fill: color-mix(in srgb, var(--ok) 8%, transparent); }
+.sk-wall { fill: color-mix(in srgb, var(--muted) 14%, var(--surf2)); }
+.sk-sky { fill: color-mix(in srgb, var(--acc2) 22%, var(--surf2)); }
+.sk-trees { fill: color-mix(in srgb, var(--ok) 38%, var(--surf2)); }
+.sk-ln { stroke: color-mix(in srgb, var(--text) 75%, transparent); stroke-width: 1.3; fill: none; }
+.sk-court + .sk-ln, polygon.sk-ln { fill: none; }
+.sk-net { stroke: var(--text); stroke-width: 2.6; }
+.sk-post, .sk-dot { fill: var(--text); }
+.sk-goal { fill: color-mix(in srgb, var(--text) 25%, transparent); stroke: var(--text); stroke-width: 1.2; }
+.sk-goalf { stroke: var(--text); stroke-width: 3; fill: none; stroke-linejoin: round; }
+.sk-netband { fill: color-mix(in srgb, var(--text) 16%, transparent); stroke: color-mix(in srgb, var(--text) 35%, transparent); stroke-width: .6; }
+.sk-netband.soft { fill: color-mix(in srgb, var(--text) 26%, transparent); }
+.sk-tape { stroke: var(--text); stroke-width: 2; }
+.sk-postl { stroke: var(--text); stroke-linecap: round; }
+.sk-postl.soft { stroke: color-mix(in srgb, var(--text) 70%, transparent); }
+.sk-light { fill: color-mix(in srgb, var(--acc) 70%, #fff); }
+.sk-ladder { fill: none; stroke: var(--acc); stroke-width: 1.4; }
+.sk-ladf { stroke: var(--acc); stroke-width: 2.2; fill: none; }
+.sk-cone-o { fill: #ff8a1f; stroke: color-mix(in srgb, #ff8a1f 60%, #000); stroke-width: .6; }
+.sk-zone { fill: color-mix(in srgb, var(--warn) 22%, transparent); stroke: var(--warn); stroke-dasharray: 4 3; }
+.sk-basket { fill: var(--surf); stroke: var(--text); stroke-width: 1.2; }
+.sk-ball { fill: #fff; stroke: #222; stroke-width: 1; }
+.sk-cone { fill: color-mix(in srgb, var(--acc) 20%, transparent); stroke: color-mix(in srgb, var(--acc) 70%, transparent); stroke-width: 1; stroke-dasharray: 5 3; }
+.sk-cone.alt { fill: color-mix(in srgb, var(--acc2) 18%, transparent); stroke: color-mix(in srgb, var(--acc2) 70%, transparent); }
+.sk-cam { fill: var(--acc); stroke: var(--acc-ink); stroke-width: 1; }
+.sk-camt { font: 700 11px system-ui, sans-serif; fill: var(--acc); paint-order: stroke; stroke: var(--surf2); stroke-width: 3px; }
+.sk-p { stroke: var(--surf2); stroke-width: 1.5; }
+.sk-p.A { fill: var(--acc2); } .sk-p.B { fill: #c46bff; } .sk-p.C, .sk-p.K { fill: var(--warn); } .sk-p.G { fill: color-mix(in srgb, var(--text) 55%, var(--surf2)); }
+.sk-pt { font: 800 9px system-ui, sans-serif; fill: #fff; }
+.sk-face { fill: var(--text); }
+.sk-lbl { font: 700 9px system-ui, sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--surf2); stroke-width: 3px; }
+.sk-lbl.warn { fill: var(--warn); }
+.sk-mv { fill: none; stroke-width: 2; stroke-linecap: round; }
+.sk-mv.run { stroke: var(--acc2); stroke-dasharray: 6 4; } .sk-ah.run { fill: var(--acc2); }
+.sk-mv.ball { stroke: var(--text); stroke-dasharray: 2 4; } .sk-ah.ball { fill: var(--text); }
+.sk-mv.pan { stroke: var(--acc); stroke-width: 1.6; } .sk-ah.pan { fill: var(--acc); }
+.sk-bar line { stroke: var(--text); stroke-width: 1.2; } .sk-bar text { font: 600 9px system-ui, sans-serif; fill: var(--text); }
+/* frame view */
+.sk-fig { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sk-fig.A { stroke: var(--acc2); } .sk-fig.B { stroke: #c46bff; } .sk-fig.C, .sk-fig.K { stroke: var(--warn); } .sk-fig.G { stroke: color-mix(in srgb, var(--text) 70%, var(--surf2)); }
+.sk-fig.fg { stroke: color-mix(in srgb, var(--text) 45%, var(--surf2)); opacity: .75; }
+.sk-fig .hd { fill: currentColor; stroke: none; }
+.sk-fig.A .hd { fill: var(--acc2); } .sk-fig.B .hd { fill: #c46bff; } .sk-fig.C .hd, .sk-fig.K .hd { fill: var(--warn); } .sk-fig.G .hd { fill: color-mix(in srgb, var(--text) 70%, var(--surf2)); } .sk-fig.fg .hd { fill: color-mix(in srgb, var(--text) 45%, var(--surf2)); }
+.sk-fig .rk { stroke: var(--text); fill: none; }
+.sk-fball { fill: #fff; stroke: #222; stroke-width: .8; }
+.sk-shut { fill: #fff; stroke: #888; stroke-width: .5; }
+.sk-af { fill: none; stroke: var(--acc); stroke-width: 2; stroke-dasharray: 10 6; }
+.sk-crop { fill: none; stroke: var(--warn); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.sk-grid line { stroke: color-mix(in srgb, var(--text) 30%, transparent); stroke-width: .7; }
+.sk-ftxt { font: 700 10px system-ui, sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--surf2); stroke-width: 3px; }
+.sk-ftxt.tag { fill: var(--acc); font-size: 10.5px; }
+.sk-ftxt.crop { fill: var(--warn); font-size: 8.5px; }
+.sk-brace { stroke: var(--acc); stroke-width: 1.4; } .sk-ah.brace { fill: var(--acc); }
+.sk-edge { fill: none; stroke: var(--line); }
+
 </style>
 </head>
 <body>
@@ -1167,6 +1244,443 @@ window.MENU = [
 })();
 
 ;
+/* Shooting scenes — full shot plans for specific events: where the camera goes, how people are set up, what the frame looks like.
+   Coordinates in metres. Badminton: court x 0–13.4 (net at 6.7), y 0–6.1. Football: half pitch x 0–52.5 (goal at 52.5), y 0–68; drills on plain grass.
+   Lens cones use the APS-C field of view of the stated focal length (4K 50p, no crop). */
+(function () {
+  const P = window.PATHS;
+  const afSubj = ['Focus', 'AF/MF', 'AF Subj. Shift Sensitivity'], afTrack = ['Focus', 'AF/MF', 'AF Tracking Sensitivity'];
+
+  const scenes = [
+    /* ===================================================== BADMINTON ===================================================== */
+    {
+      id: 'badminton', icon: '🏸', title: 'Badminton — indoor hall',
+      sub: '7 camera positions with sketches · video + slow motion + freeze-frame photos',
+      a: 'Movie mode, S, 4K 50p, shutter 1/100 (no flicker under the hall lights in India), Auto ISO up to 12800, WB fixed 4500–5600 K, S-Cinetone, AF-C with Human recognition. Slow motion: 100p at 1/100 or 1/200. Stay at 16–50 mm and walk closer instead of zooming — the lens is brightest there. Film one drill from several positions so the edit can cut between angles.',
+      q: ['badminton shooting', 'badminton video', 'how to film badminton', 'shuttle', 'racket sport', 'indoor sports', 'badminton camera position'],
+      tags: 'badminton shuttle shuttlecock racket smash rally court indoor hall sport sports training composition angle camera position',
+      light: 'Indoor hall: about 300–600 lux, LED or tube lights flickering at 100 Hz. That is roughly 4–5 stops darker than shade outdoors.',
+      setup: [
+        'Arrive 20 minutes early. Ask the hall and the players for permission, and say you will stay outside the court lines.',
+        'Flicker test: record 5 s at 1/100 and 5 s at 1/200, then zoom in on playback. If 1/200 shows rolling bands, use 1/100 everywhere.',
+        'Set white balance once on the court (Custom, or Kelvin 4500–5600 K) and leave it. Auto WB shifts every time a shirt colour fills the frame.',
+        'Clear the background: bags, bottles and phones off the bench in shot. A plain wall or an empty court behind the player looks best.',
+        'Ask the players to wear coloured shirts (not white against a white wall) and to tie long hair back so you can see their face.'
+      ],
+      people: [
+        ['A', 'Main player', 'The hero of the video. Plays most shots on the LEFT half in the sketches. Keep A between you and the light, never backlit against a window.'],
+        ['B', 'Feeder / partner', 'A coach or friend with a basket of 20+ shuttles at the net, or the rally partner. Multi-shuttle feeding makes the action repeatable, so you can shoot the same smash from every angle.'],
+        ['C', 'Spotter (optional)', 'Watches for stray shuttles and keeps people from walking through your shot.']
+      ],
+      set: [
+        { s: 'Still/Movie/S&Q dial', v: '🎥 Movie', b: 'smsDial' },
+        { s: 'Mode / shutter', v: 'S · 1/100 (50p)', b: 'modeDial', w: 'Indoor lights in India pulse at 100 Hz; 1/100 and 1/50 are always flicker-free.' },
+        { s: 'Movie Settings', v: 'XAVC HS 4K 50p 150M 10-bit', p: P.movieSet, w: 'Normal speed. 4K leaves room to crop 9:16 for Reels.' },
+        { s: 'Slow motion', v: '100p · 200M · shutter 1/100 (or 1/200 if no bands)', p: P.movieSet, w: '1/100 at 100p is flicker-free and one stop brighter — the racket blurs a bit, which looks fast. 4K 100p is cropped about 1.6× ⚠: stand further back, or use HD 100p for a full-width view ⚠.' },
+        { s: 'ISO', v: 'Auto, max 12800', p: P.iso, w: 'Expect ISO 3200–10000 indoors. Mild noise is fine; it is cleaned up when grading on the PC.' },
+        { s: 'Zoom', v: 'Stay 16–50 mm', b: 'lensZoom', w: 'The lens is f/3.5 at 16 mm but f/6.7 at 300 mm — 2 stops darker. Walk closer instead of zooming.' },
+        { s: 'White Balance', v: 'Custom / 4500–5600 K (fixed)', p: P.wb },
+        { s: 'Picture Profile', v: 'PP11 S-Cinetone', p: P.pp, w: 'Not S-Log3 — too noisy in a dim hall.' },
+        { s: 'Focus Mode', v: 'AF-C', p: P.focusMode },
+        { s: 'Focus Area', v: 'Wide (video) · Zone (photos)', p: P.focusArea },
+        { s: 'Subject Recog in AF', v: 'On · Human', p: P.recogAF, w: 'Locks on the player, not the net.' },
+        { s: 'AF Subj. Shift Sensitivity', v: '2–3 (sticky)', p: afSubj, w: 'Low numbers stop focus jumping to the net or the other player.' },
+        { s: 'SteadyShot (movie)', v: 'Off on tripod · Standard handheld', p: P.ssMovie },
+        { s: 'Photos: shutter', v: 'S or M · 1/1000 (1/640 minimum)', b: 'modeDial', w: 'Freezes the player. The shuttle itself needs 1/2000+, which is usually too dark indoors.' },
+        { s: 'Photos: Drive Mode', v: 'Continuous Hi', p: P.drive },
+        { s: 'Photos: Shutter Type', v: 'Mechanical', p: P.shutterType, w: 'The electronic shutter makes bands under LEDs and bends fast rackets.' },
+        { s: 'Photos: Anti-flicker', v: 'On', p: P.antiFlicker, w: 'Times each frame to the brightest point of the light pulse.' },
+        { s: 'Photos: AF Tracking Sensitivity', v: '2 (Locked on)', p: afTrack },
+        { s: 'Flash', v: 'Never', w: 'It blinds the players.' }
+      ],
+      shots: [
+        { id: 'b1', title: 'Wide master — the whole court', mode: '🎥 4K 50p', lens: '16–20 mm', at: '4–5 m behind the baseline, centred', h: 'As high as possible: gallery or stairs 3–5 m; tripod fully up (~1.6 m) also works', dist: '4–5 m from the near baseline',
+          why: 'Shows where you are and who is playing. It is the shot the edit returns to between close-ups.',
+          people: 'A on the near half, B on the far half. Real rallies or warm-up clears.',
+          frame: 'Court centred and symmetric. Keep both baselines in frame and leave a little space above the far player for high clears.',
+          takes: '2 minutes of rallies on a locked tripod. Do not touch the camera.',
+          tips: ['Shoot this first, while the players warm up.', 'Also record the last rally and the handshake at the net here.'],
+          top: { type: 'badminton', cam: [{ x: -5, y: 3.05, dir: 0, f: 16, len: 22, l: '📷 1' }], ppl: [{ x: 2.5, y: 2.6, t: 'A', face: 0 }, { x: 10.5, y: 3.4, t: 'B', face: 180 }], mv: [{ pts: [[3, 2.4], [6.7, 1.2], [10.2, 3.1]], k: 'ball', curve: true }] },
+          view: { horizon: .2, tag: '16 mm · high behind baseline', items: [{ k: 'lights', y: .03 }, { k: 'poly', pts: [[.06, .97], [.94, .97], [.67, .3], [.33, .3]], c: 'sk-courtf', fill: true }, { k: 'line', pts: [[.19, .68], [.81, .68]] }, { k: 'line', pts: [[.3, .42], [.7, .42]] }, { k: 'line', pts: [[.5, .97], [.5, .68]] }, { k: 'line', pts: [[.5, .42], [.5, .3]] }, { k: 'net', x0: .24, x1: .76, y: .53, hh: .09 }, { k: 'p', x: .4, y: .92, h: .3, pose: 'ready', racket: 1 }, { k: 'p', x: .58, y: .38, h: .13, pose: 'ready', m: 1, racket: 1 }] } },
+
+        { id: 'b2', title: 'End-on over the shoulder — tele', mode: '🎥 4K 50p', lens: '70–135 mm', at: '2–3 m behind the baseline, 1 m to one side of centre', h: 'Chest height, 1.3 m', dist: '12–14 m to the far player',
+          why: 'The classic TV angle. The near player is a soft shape in front; the far player is sharp and faces you. The long lens squeezes the court and makes it look intense.',
+          people: 'A near (back to you), B far (facing you). Rallies.',
+          frame: 'B on the right third with a sharp face. A on the left edge, out of focus. The net crosses the lower part of the frame.',
+          takes: '3–4 rallies, then swap ends to get A facing you.',
+          tips: ['Set Subject Recognition to Human and touch B on the screen to start tracking.', 'At 135 mm the lens is about f/6 ⚠ — check that ISO stays under 12800.'],
+          top: { type: 'badminton', cam: [{ x: -3, y: 2, dir: 4, f: 100, len: 17, l: '📷 2' }], ppl: [{ x: 1.8, y: 2.5, t: 'A', face: 0 }, { x: 11, y: 3.2, t: 'B', face: 180 }], mv: [{ pts: [[2.2, 2.4], [6.7, 1.6], [10.6, 3.1]], k: 'ball', curve: true }] },
+          view: { horizon: .45, crop916: .62, tag: '100 mm · A soft in front, B sharp', items: [{ k: 'net', x0: 0, x1: 1, y: .7, hh: .14 }, { k: 'p', x: .63, y: .76, h: .42, pose: 'ready', m: 1, racket: 1 }, { k: 'af', x: .55, y: .36, w: .17, h: .41 }, { k: 'p', x: .1, y: 1.4, h: 1.45, pose: 'ready', fg: 1 }, { k: 'arrow', pts: [[.26, .42], [.42, .22], [.56, .36]], c: 'ball' }, { k: 'shuttle', x: .44, y: .23, rot: 180 }] } },
+
+        { id: 'b3', title: 'Side profile — jump smash (slow motion)', mode: '🐢 100p slow-mo', lens: '16–20 mm', at: 'Outside the sideline, level with the middle of A\'s half', h: 'Low, 0.8 m (waist): the jump looks higher', dist: '4–5 m from A',
+          why: 'Shows the whole movement: the wind-up, the jump and the hit. In slow motion it is the hero shot of the video.',
+          people: 'A in mid-court. B at the net with the shuttle basket, lifting high feeds to A one after another.',
+          frame: 'A on the left third, facing the net. Leave space in front (toward the net) and above the head for the racket at full stretch.',
+          takes: '10 feeds per take, 2–3 takes. Hold the frame — do not follow with the camera.',
+          tips: ['In 4K 100p the view is cropped ⚠: step back to about 6 m, or switch to HD 100p.', 'If the shuttle is invisible, that is normal — the racket and body tell the story.'],
+          top: { type: 'badminton', cam: [{ x: 3, y: 11, dir: 270, f: 18, len: 13, l: '📷 3' }], ppl: [{ x: 3, y: 3, t: 'A', face: 0 }, { x: 7.6, y: 3, t: 'B', face: 180 }], items: [{ k: 'basket', x: 8.4, y: 3.8 }], mv: [{ pts: [[7.4, 2.8], [5.2, 1.4], [3.4, 2.7]], k: 'ball', curve: true, t: 'high feed' }] },
+          view: { horizon: .6, crop916: .4, tag: '18 mm · low, from the side', items: [{ k: 'post', x: .93, y0: .44, y1: .84, w: 3 }, { k: 'poly', pts: [[.93, .44], [1.01, .44], [1.01, .74], [.93, .74]], c: 'sk-netband', fill: true }, { k: 'p', x: .36, y: .9, h: .46, pose: 'smash', racket: 1 }, { k: 'shuttle', x: .6, y: .14, rot: 200 }, { k: 'brace', x0: .52, x1: .9, y: .95, t: 'space toward net' }] } },
+
+        { id: 'b4', title: 'Low hero angle — smash toward camera', mode: '🐢 100p slow-mo', lens: '16 mm', at: 'Outside the court near the net post on A\'s side, aimed back at A', h: 'Floor level, 0.2–0.4 m (tripod legs spread flat)', dist: '3–4 m from A',
+          why: 'Looking up at the player with the hall lights behind makes them look powerful. Best opening shot (the "hook") for a Reel.',
+          people: 'A smashes diagonally across the court, away from the camera. B feeds from the far side of the net.',
+          frame: 'A large in the centre, head in the upper third, ceiling lights in the top of the frame.',
+          takes: '10 feeds, 2 takes.',
+          tips: ['Exposure comp +0.7 so the face is not dark against the lights.', 'Safety: the camera sits outside the court and the smashes go away from it. Keep the lens hood on.'],
+          top: { type: 'badminton', cam: [{ x: 6.1, y: -1.6, dir: 128, f: 16, len: 9, l: '📷 4', ly: -10 }], ppl: [{ x: 3, y: 2.6, t: 'A', face: 15 }, { x: 11, y: 1.6, t: 'B', face: 180 }], mv: [{ pts: [[3.4, 2.8], [11.6, 5.4]], k: 'ball', t: 'smash away' }] },
+          view: { horizon: .74, crop916: true, tag: '16 mm · floor level, looking up', items: [{ k: 'lights', n: 5, y: .04 }, { k: 'p', x: .5, y: .93, h: .56, pose: 'smash', m: 1, racket: 1 }, { k: 'txt', x: .84, y: .4, t: 'lights = drama' }] } },
+
+        { id: 'b5', title: 'Net duel — along the net line', mode: '🎥 50p or 🐢 100p', lens: '50–70 mm', at: 'On the line of the net, 3–4 m outside the post', h: 'Net height, 1.5 m', dist: '6–7 m to the court centre',
+          why: 'Both players face each other across the net tape — a symmetric shot that shows the speed of net play.',
+          people: 'A and B at the net, playing tumbling net shots, net kills or a fast drive exchange.',
+          frame: 'The net post edge-on in the centre, A on the left, B on the right, both in profile.',
+          takes: '1–2 minutes of net play.',
+          tips: ['Focus Area Wide; if focus keeps jumping between players, switch to manual focus on the net post.'],
+          top: { type: 'badminton', cam: [{ x: 6.7, y: -3.6, dir: 90, f: 50, len: 12, l: '📷 5', lx: 20, ly: 4 }], ppl: [{ x: 5.6, y: 3, t: 'A', face: 0 }, { x: 7.8, y: 3.2, t: 'B', face: 180 }], mv: [{ pts: [[5.9, 2.5], [6.7, 2.2], [7.5, 2.6]], k: 'ball', curve: true }] },
+          view: { horizon: .5, tag: '50 mm · net height, along the net', items: [{ k: 'post', x: .5, y0: .4, y1: .88, w: 3 }, { k: 'poly', pts: [[.49, .4], [.51, .4], [.505, .62], [.495, .62]], c: 'sk-netband', fill: true }, { k: 'p', x: .29, y: .9, h: .6, pose: 'lunge', racket: 1 }, { k: 'p', x: .72, y: .9, h: .6, pose: 'lunge', m: 1, racket: 1 }, { k: 'shuttle', x: .5, y: .35, rot: 0 }] } },
+
+        { id: 'b6', title: 'Details & B-roll — handheld', mode: '🎥 50p (+ some 100p)', lens: '16 mm for feet · 100–200 mm for faces', at: 'Around the court edge during breaks and drills', h: 'Floor level for feet and shoes · eye level for faces', dist: '1–6 m',
+          why: 'The edit needs short cutaways: the serve, the footwork, the shuttle, the sweat. They fill the gaps between rallies and carry the beat of the music.',
+          people: 'A only. Ask for slow repeats: a serve, a footwork pattern, picking up shuttles.',
+          frame: 'Fill the frame with one thing: the serve from the waist up, the hand holding the shuttle, shoes sliding, strings, a face catching breath.',
+          takes: '5–8 shots × 5–8 s each.',
+          tips: ['Positions: (a) shoes and footwork from the floor, 16 mm; (b) serve, chest-up, 135 mm; (c) shuttles on the floor, 16 mm close; (d) face between rallies, 200 mm from the side.', 'Record 10 s of sound close to the court: shoe squeaks and the "pop" of a smash.'],
+          top: { type: 'badminton', cam: [{ x: 1, y: 7.2, dir: 290, f: 16, len: 4, l: 'a', ly: 14 }, { x: 9.8, y: 1.2, dir: 190, f: 135, len: 9, l: 'b', alt: 1, ly: -10 }, { x: 4.5, y: -1.3, dir: 110, f: 16, len: 3, l: 'c', ly: -9 }, { x: -2.6, y: -2.6, dir: 40, f: 200, len: 8, l: 'd', alt: 1, ly: -9 }], ppl: [{ x: 2, y: 3, t: 'A', face: 0 }] },
+          view: { horizon: .5, crop916: .5, tag: '135 mm · serve, waist-up', items: [{ k: 'p', x: .45, y: 1.35, h: 1.3, pose: 'serve', racket: 1 }, { k: 'shuttle', x: .62, y: .57, rot: 270 }, { k: 'af', x: .4, y: .06, w: .13, h: .25 }] } },
+
+        { id: 'b7', title: 'Photo — freeze the smash at the peak', mode: '📷 Still · burst', lens: '100–200 mm', at: 'Behind the far baseline, 2 m back, 1–2 m off centre', h: 'Seated or kneeling, 1 m', dist: '12–14 m to A',
+          why: 'The player faces you at the top of the jump, racket cocked. This is the frame you print.',
+          people: 'A smashing from feeds (as in shot 3). B feeds from the side of the net so they are not in the way.',
+          frame: 'A centred or slightly to one side, from the waist or knees up. The net is a soft band at the bottom.',
+          takes: 'A burst of 6–10 frames per smash, starting as A leaves the floor.',
+          tips: ['1/1000 s, Continuous Hi, mechanical shutter, Anti-flicker On, RAW. Pick the frame with the racket at its highest point.', 'If ISO goes above 12800, drop to 1/640 or zoom out to 70 mm (brighter aperture).'],
+          top: { type: 'badminton', cam: [{ x: 15.6, y: 4.6, dir: 190, f: 150, len: 15, l: '📷 7', ly: 16 }], ppl: [{ x: 3, y: 2.6, t: 'A', face: 0 }, { x: 7.4, y: 5.2, t: 'B', face: 200 }], items: [{ k: 'basket', x: 8.2, y: 5.6 }], mv: [{ pts: [[7.2, 5], [5, 4.6], [3.3, 2.9]], k: 'ball', curve: true }] },
+          view: { horizon: .5, tag: '150 mm · 1/1000 s · burst', items: [{ k: 'p', x: .5, y: .95, h: .52, pose: 'smash', m: 1, racket: 1 }, { k: 'af', x: .4, y: .3, w: .22, h: .46 }, { k: 'net', x0: 0, x1: 1, y: 1, hh: .2, blur: 1 }, { k: 'shuttle', x: .38, y: .08, rot: 160 }] } }
+      ],
+      order: [
+        { t: 'Set up: permissions, flicker test, white balance, clear the background (see "Before you start").' },
+        { t: 'Shot 1 — wide master during warm-up (2 min, locked tripod).' },
+        { t: 'Smash drill × 4 angles: B feeds 10–20 shuttles; shoot the same drill from shot 3 (side), 4 (floor), 7 (photo burst) and 2 (end-on).' },
+        { t: 'Rallies: shot 2 end-on, then swap ends; shot 5 net duel.' },
+        { t: 'Details during breaks: shot 6 a–d.' },
+        { t: 'Sound: 10 s of room tone plus shoe squeaks and smash pops, recorded close.' },
+        { t: 'Ending: last rally and handshake at the net, from shot 1.' },
+        { t: 'Log the best clip numbers in the Trip log (Home → Trip log & brief).' }
+      ],
+      safety: ['Stay outside the court lines and the run-off space. Never cross a court during play.', 'A smash can reach 300+ km/h: never put the lens in line with a smash, and use the lens hood.', 'No flash, and no moving around behind a player while they serve.'],
+      edit: ['Hook (0–2 s): slow-motion smash from shot 4.', 'Context: 2–3 s of the wide master.', 'Rally: cut between shots 2, 3 and 5 on the sound of each hit.', 'Beat montage: shot 6 details, 0.5–1 s each.', 'End: freeze frame from shot 7 + the handshake.', 'For Reels: keep the player inside the 9:16 box shown on the sketches; the 4K frame crops cleanly.']
+    },
+
+    /* ===================================================== FOOTBALL TRAINING ===================================================== */
+    {
+      id: 'football', icon: '⚽', title: 'Football training — outdoor ground',
+      sub: '9 camera positions with sketches · drills, shooting, keeper, coach talk',
+      a: 'Daylight is easy for this lens: use the whole 16–300 mm. Movie mode, S, 4K 50p 1/100 (100p 1/200 for slow motion), Auto ISO, WB Daylight, S-Cinetone, AF-C + Human, Wide area. Photos: 1/1600–1/2000, Continuous Hi, AF Tracking 3. Shoot in the morning or late afternoon with the sun behind or beside you, and film each drill from 2–3 positions.',
+      q: ['football shooting', 'soccer video', 'how to film football training', 'football practice video', 'sports training video', 'football camera position'],
+      tags: 'football soccer training practice drill pitch ground goal keeper striker coach cones ladder sport sports composition angle camera position',
+      light: 'Outdoor daylight. Best between 6 and 8:30 am, or after 4:30 pm. Midday light is harsh and the players squint.',
+      setup: [
+        'Brief the coach beforehand: list the drills and ask for 3–5 repeats of each, and a signal ("one more!") when you need a retake.',
+        'Check the sun with Tools → Sun & Moon. Put the sun behind you or to your side for clean shots. Backlit "rim light" shots: shoot toward the sun, exposure comp +1.',
+        'Ask the main players to wear bright bibs in different colours. That helps the edit and helps autofocus.',
+        'Move bags, bikes and bottles out of the background, or shoot past them.',
+        'Heat: flip the screen out, stand in shade between drills, and set Auto Power OFF Temp. to High.'
+      ],
+      people: [
+        ['A', 'Main player', 'The striker or star of the video. Wears a bright bib.'],
+        ['B', 'Partner', 'Passes to A, dribbles against A, or makes up a pair.'],
+        ['K', 'Goalkeeper', 'For the shooting and save shots.'],
+        ['C', 'Coach', 'Runs the drills, feeds balls, and gives the team talk. Ask them to face the sun when talking.'],
+        ['G', 'Group', '6–12 players for the warm-up, sprints and the huddle.']
+      ],
+      set: [
+        { s: 'Still/Movie/S&Q dial', v: '🎥 Movie', b: 'smsDial' },
+        { s: 'Mode / shutter', v: 'S · 1/100 (50p) · 1/200 (100p)', b: 'modeDial', w: 'In strong sun the lens may stop down to f/16+. Add the VND and turn it 1–3 stops if the image goes soft or the sky clips.' },
+        { s: 'Movie Settings', v: 'XAVC HS 4K 50p 150M · slow-mo 100p 200M', p: P.movieSet },
+        { s: 'ISO', v: 'Auto (100–6400)', p: P.iso },
+        { s: 'White Balance', v: 'Daylight (fixed)', p: P.wb, w: 'Green grass fools Auto WB toward magenta.' },
+        { s: 'Picture Profile', v: 'PP11 S-Cinetone', p: P.pp },
+        { s: 'Zebra Display', v: 'On · 95+', p: P.zebra, w: 'White shirts in sun clip first.' },
+        { s: 'Focus Mode', v: 'AF-C', p: P.focusMode },
+        { s: 'Focus Area', v: 'Wide · Tracking: Zone for photos', p: P.focusArea },
+        { s: 'Subject Recog in AF', v: 'On · Human', p: P.recogAF },
+        { s: 'AF Subj. Shift Sensitivity', v: '3 (players cross each other)', p: afSubj },
+        { s: 'SteadyShot (movie)', v: 'Off on tripod · Active handheld (Standard at 100p)', p: P.ssMovie },
+        { s: 'Wind Noise Reduct.', v: 'Auto', p: P.wind },
+        { s: 'Photos: shutter', v: 'S · 1/1600 (1/2000 for a sharp ball)', b: 'modeDial', w: 'At 300 mm never go below 1/1000.' },
+        { s: 'Photos: Drive Mode', v: 'Continuous Hi', p: P.drive },
+        { s: 'Photos: AF Tracking Sensitivity', v: '3 (Standard)', p: afTrack },
+        { s: 'Overheating', v: 'Auto Power OFF Temp. → High', p: P.autoOffTemp }
+      ],
+      shots: [
+        { id: 'f1', title: 'Wide establishing — the whole session', mode: '🎥 4K 50p', lens: '16–24 mm', at: 'On the side of the pitch at the halfway line, behind the touchline', h: 'High: a stand, wall, roof or vehicle 3–6 m; or the tripod at full height', dist: '5–8 m behind the touchline',
+          why: 'Shows the ground, the team and the size of the session. Use it at the start and between drills.',
+          people: 'G spread over the half: warm-up jog, passing pairs, cones set out.',
+          frame: 'Horizon in the top third; the near touchline across the bottom; the goal on one side.',
+          takes: '30 s locked, plus one slow pan (5–8 s) from the team to the goal.',
+          tips: ['Morning mist or long evening shadows make this shot.', 'A 20-minute time-lapse from here works well too (see the Time-lapse preset).'],
+          top: { type: 'half', cam: [{ x: 26, y: -6, dir: 90, f: 16, len: 95, l: '📷 1', ly: -8 }], ppl: [{ x: 14, y: 18, t: 'G', l: '' }, { x: 18, y: 22, t: 'G', l: '' }, { x: 22, y: 30, t: 'G', l: '' }, { x: 28, y: 26, t: 'G', l: '' }, { x: 12, y: 40, t: 'G', l: '' }, { x: 16, y: 44, t: 'G', l: '' }, { x: 30, y: 46, t: 'C' }], cones: [[20, 12], [24, 12], [28, 12], [32, 12], [20, 56], [26, 56]] },
+          view: { bg: 'grass', horizon: .3, tag: '16 mm · high, from the side', items: [{ k: 'line', pts: [[0, .4], [1, .4]] }, { k: 'line', pts: [[0, .95], [1, .95]] }, { k: 'line', pts: [[.5, .4], [.5, .95]] }, { k: 'line', pts: [[.74, .4], [.68, .62], [1, .62]] }, { k: 'post', x: .97, y0: .37, y1: .44, w: 2 }, { k: 'p', x: .2, y: .7, h: .09, pose: 'run' }, { k: 'p', x: .3, y: .62, h: .07, pose: 'run' }, { k: 'p', x: .45, y: .82, h: .12, pose: 'run', m: 1 }, { k: 'p', x: .58, y: .55, h: .06, pose: 'stand' }, { k: 'p', x: .62, y: .78, h: .1, pose: 'point', t: 'C' }, { k: 'cones', pts: [[.25, .88, .5], [.32, .88, .5], [.39, .88, .5], [.46, .88, .5]] }] } },
+
+        { id: 'f2', title: 'Agility ladder — running at the lens', mode: '🐢 100p slow-mo', lens: '1: 16–24 mm · 2: 135 mm', at: '1: 2–3 m past the end of the ladder, 0.5 m to the side · 2: 5 m to the side, at 90°', h: '1: ground, 0.3 m · 2: knee height, 0.5 m', dist: '1: 3–9 m (player approaches) · 2: 5 m',
+          why: 'A player coming at the camera is the strongest movement there is. The low angle makes quick feet look explosive. Angle 2 gives tight shots of the feet.',
+          people: 'A runs the ladder toward camera 1, then turns away to the right before reaching it. The rest of G queue behind, out of shot.',
+          frame: 'Angle 1: the ladder runs from the bottom corners to the centre; A in the centre, getting bigger. Angle 2: feet and ladder fill the frame.',
+          takes: '3 runs per angle.',
+          tips: ['Pre-focus on the end of the ladder, or trust Human tracking.', 'Mark a cone where A must turn away so nobody runs into the tripod.'],
+          top: { type: 'grass', view: [0, 0, 14, 9], ladder: [2, 5, 6], cones: [[9.6, 3.4]], cam: [{ x: 11.6, y: 5.8, dir: 187, f: 20, len: 13, l: '📷 1' }, { x: 5, y: .7, dir: 90, f: 135, len: 6, l: '📷 2', alt: 1, ly: -6, lx: 22 }], ppl: [{ x: 1, y: 5, t: 'A', face: 0 }, { x: .6, y: 6.6, t: 'G', l: '' }, { x: 1.4, y: 7.3, t: 'G', l: '' }], mv: [{ pts: [[1.4, 5], [8.6, 5], [9.4, 3.8]], k: 'run', t: 'turn at cone' }] },
+          view: { bg: 'grass', horizon: .36, crop916: true, tag: '20 mm · 0.3 m high', items: [{ k: 'line', pts: [[.42, .5], [.2, 1]], c: 'sk-ladf' }, { k: 'line', pts: [[.58, .5], [.8, 1]], c: 'sk-ladf' }, { k: 'line', pts: [[.398, .55], [.602, .55]], c: 'sk-ladf' }, { k: 'line', pts: [[.367, .62], [.633, .62]], c: 'sk-ladf' }, { k: 'line', pts: [[.328, .71], [.672, .71]], c: 'sk-ladf' }, { k: 'line', pts: [[.275, .83], [.725, .83]], c: 'sk-ladf' }, { k: 'line', pts: [[.218, .96], [.782, .96]], c: 'sk-ladf' }, { k: 'p', x: .5, y: .6, h: .5, pose: 'run' }, { k: 'arrow', pts: [[.64, .5], [.7, .7], [.8, .88]], c: 'run' }, { k: 'txt', x: .84, y: .5, t: 'comes AT you' }] } },
+
+        { id: 'f3', title: 'Cone dribble — side-on pan', mode: '🎥 50p', lens: '70–135 mm', at: 'Side-on to the cone line, opposite the middle cone', h: 'Chest height, 1.3 m', dist: '6–10 m from the cone line',
+          why: 'Shows close ball control and the change of direction. Panning keeps the player big in frame while the background streaks past.',
+          people: 'A dribbles in and out of 6–8 cones, 1.5–2 m apart, moving left to right.',
+          frame: 'Keep A on the left third and leave space in the direction of travel (lead room). Cones along the bottom.',
+          takes: '3 runs, each panning smoothly from the first cone to the last.',
+          tips: ['Loosen only the pan lock of the tripod head and keep the camera level.', 'Handheld works too with SteadyShot Active: pivot from your hips, not your arms.'],
+          top: { type: 'grass', view: [0, -7, 17, 8], cones: [[2, 4.6], [4, 5.4], [6, 4.6], [8, 5.4], [10, 4.6], [12, 5.4], [14, 4.6]], cam: [{ x: 8, y: -4.8, dir: 90, f: 85, len: 13, l: '📷 3', ly: -9 }], ppl: [{ x: 1, y: 5, t: 'A', face: 0 }], mv: [{ pts: [[1.4, 5], [3, 4.4], [5, 5.6], [7, 4.4], [9, 5.6], [11, 4.4], [13, 5.6], [15.5, 5]], k: 'run', curve: true }, { pts: [[4.5, -2.4], [8, -1.4], [11.5, -2.4]], k: 'pan', t: 'pan' }] },
+          view: { bg: 'grass', horizon: .44, crop916: .37, tag: '85 mm · pan with the player', items: [{ k: 'cones', pts: [[.1, .8, .9], [.27, .86, .9], [.6, .8, .9], [.78, .86, .9], [.95, .8, .9]] }, { k: 'p', x: .36, y: .84, h: .55, pose: 'dribble', ball: 1 }, { k: 'brace', x0: .48, x1: .95, y: .2, t: 'lead room →' }] } },
+
+        { id: 'f4', title: 'Passing pair — over the shoulder', mode: '🎥 50p', lens: '100–200 mm', at: '2–3 m behind the passer A, 1 m to one side', h: 'Eye level, 1.5 m', dist: '12–15 m to the receiver B',
+          why: 'Puts the viewer in the passer\'s place. The long lens blurs A in the foreground and keeps B sharp.',
+          people: 'A and B 10–15 m apart, passing one-touch or with a first touch.',
+          frame: 'B sharp on the left third; A\'s shoulder soft on the right edge. The ball travels across the frame into B.',
+          takes: '6–8 passes, then the reverse angle from behind B.',
+          tips: ['Touch B on the screen to start tracking so focus stays on B.', 'The reverse angle lets the edit cut on every touch of the ball.'],
+          top: { type: 'grass', view: [0, 1, 20, 10], cam: [{ x: 1.5, y: 6.2, dir: 355, f: 135, len: 18, l: '📷 4' }, { x: 18.5, y: 3.8, dir: 175, f: 135, len: 18, l: 'reverse', alt: 1, ly: -9 }], ppl: [{ x: 4, y: 5, t: 'A', face: 0 }, { x: 16, y: 5, t: 'B', face: 180 }], mv: [{ pts: [[4.6, 5.2], [15.3, 5.2]], k: 'ball' }] },
+          view: { bg: 'grass', horizon: .42, tag: '135 mm · over A\'s shoulder', items: [{ k: 'p', x: .37, y: .8, h: .42, pose: 'stand' }, { k: 'af', x: .29, y: .38, w: .16, h: .45 }, { k: 'arrow', pts: [[.74, .84], [.58, .8], [.44, .79]], c: 'ball' }, { k: 'ball', x: .6, y: .8 }, { k: 'p', x: .86, y: 1.4, h: 1.5, pose: 'kick', m: 1, fg: 1 }] } },
+
+        { id: 'f5', title: 'Shooting drill — side view at the box edge', mode: '🎥 50p or 🐢 100p', lens: '35–50 mm', at: 'Outside the side of the penalty box, about 4 m beyond its line, level with the penalty spot', h: 'Chest height, 1.3 m', dist: '20–25 m from the striker',
+          why: 'One frame shows the pass, the strike, the ball flying and the keeper. It tells the whole story without a cut.',
+          people: 'C passes from the side; A runs onto the ball and shoots; K in goal.',
+          frame: 'A on the left third, the goal on the right third. Leave room for the ball to travel between them.',
+          takes: '5–6 shots on goal.',
+          tips: ['Stand behind the line of the shot, never between the striker and the goal.', 'Slow motion: 100p, 1/200.'],
+          top: { type: 'box', view: [32, 20, 57, 61], cam: [{ x: 43, y: 58, dir: 280, f: 35, len: 36, l: '📷 5', ly: -10, lx: 18 }], ppl: [{ x: 41, y: 34, t: 'A', face: 0 }, { x: 37, y: 47, t: 'C', face: -50 }, { x: 51.6, y: 34, t: 'K', face: 180 }], mv: [{ pts: [[37.6, 46.2], [40.5, 35]], k: 'ball', t: 'pass' }, { pts: [[34.5, 40], [40.3, 34.6]], k: 'run' }, { pts: [[41.8, 33.8], [52.4, 32]], k: 'ball', t: 'shot' }] },
+          view: { bg: 'grass', horizon: .45, tag: '35 mm · side, 20–25 m away', items: [{ k: 'line', pts: [[.7, .74], [.7, .5], [.96, .47], [.96, .68]], c: 'sk-goalf' }, { k: 'poly', pts: [[.7, .5], [.96, .47], [.99, .52], [.73, .55]], c: 'sk-netband', fill: true }, { k: 'p', x: .84, y: .7, h: .3, pose: 'ready', m: 1, t: 'K' }, { k: 'p', x: .3, y: .86, h: .5, pose: 'kick', ball: 1 }, { k: 'arrow', pts: [[.4, .8], [.62, .6], [.9, .56]], c: 'ball' }] } },
+
+        { id: 'f6', title: 'Striker from behind the goal line', mode: '🐢 100p slow-mo', lens: '100–200 mm', at: 'Behind the goal line, 3–4 m outside the post (not behind the net)', h: 'Kneeling, 1 m', dist: '15–18 m to the striker',
+          why: 'The striker runs toward you and strikes facing you. With the post as a soft frame edge it looks like a match photo.',
+          people: 'Same drill as shot 5. K in goal.',
+          frame: 'A large in the centre, coming toward you; the goal post a soft vertical bar on the right edge; K a soft shape.',
+          takes: '5–6 shots.',
+          tips: ['Safety: shots that miss fly behind the goal. Stay well outside the post, or behind a fence or a high net, and keep a spotter (C) watching.'],
+          top: { type: 'box', view: [32, 20, 58, 50], zones: [{ x: 52.6, y: 28, w: 4.8, h: 11.4, t: 'NO' }], cam: [{ x: 55.8, y: 42.5, dir: 210, f: 135, len: 24, l: '📷 6', ly: 15 }], ppl: [{ x: 41, y: 34, t: 'A', face: 0 }, { x: 37, y: 47, t: 'C', face: -50 }, { x: 51.6, y: 34, t: 'K', face: 180 }], mv: [{ pts: [[41.8, 33.8], [52.4, 32]], k: 'ball' }] },
+          view: { bg: 'grass', horizon: .45, tag: '135 mm · behind the line, outside the post', items: [{ k: 'p', x: .44, y: .86, h: .56, pose: 'kick', m: 1, ball: 1 }, { k: 'af', x: .34, y: .3, w: .2, h: .58 }, { k: 'p', x: .74, y: .96, h: .72, pose: 'ready', fg: 1 }, { k: 'post', x: .93, y0: 0, y1: 1, w: 12, blur: 1 }] } },
+
+        { id: 'f7', title: 'Goalkeeper save — 45° in front', mode: '🐢 100p slow-mo', lens: '70–100 mm', at: 'Behind and to one side of the striker, at 45° to the goal', h: 'Chest height, 1.3 m', dist: '15–20 m to the goal',
+          why: 'The dive is the most dramatic movement in training. In slow motion it shows the stretch and the hands on the ball.',
+          people: 'C or A shoots at the corners from 12–16 m; K saves. Repeat 6–10 times.',
+          frame: 'Goal fills about 3/4 of the width; K in the centre. Leave room on the side K dives toward.',
+          takes: '6–10 saves.',
+          tips: ['Do not follow the dive — keep the whole goal in the frame and let K fly through it.'],
+          top: { type: 'box', view: [32, 14, 57, 46], cam: [{ x: 38.5, y: 19.5, dir: 47, f: 70, len: 22, l: '📷 7', ly: -10 }], ppl: [{ x: 41, y: 31, t: 'A', face: 10 }, { x: 51.6, y: 34, t: 'K', face: 180 }], mv: [{ pts: [[41.8, 31.4], [52.4, 36.6]], k: 'ball' }, { pts: [[51.4, 34.6], [51.4, 37.2]], k: 'run', t: 'dive' }] },
+          view: { bg: 'grass', horizon: .5, tag: '70 mm · 45° to the goal', items: [{ k: 'line', pts: [[.12, .9], [.12, .18], [.88, .28], [.88, .76]], c: 'sk-goalf' }, { k: 'poly', pts: [[.12, .18], [.88, .28], [.94, .36], [.2, .26]], c: 'sk-netband', fill: true }, { k: 'p', x: .55, y: .72, h: .56, pose: 'dive', t: 'K' }, { k: 'ball', x: .77, y: .3, r: 4 }] } },
+
+        { id: 'f8', title: 'Coach talk / team huddle', mode: '🎥 50p', lens: '35–85 mm', at: 'Behind the players, opposite the coach, looking over their shoulders', h: 'Eye level, 1.6 m', dist: '4–6 m to the coach',
+          why: 'The human moment between drills. Faces, gestures and the coach\'s voice give the video a story.',
+          people: 'G in a semicircle facing C. C faces the camera (and ideally the sun).',
+          frame: 'C on a third, sharp; the players\' backs and shoulders soft at both edges, framing C.',
+          takes: 'Record the whole talk, plus 5 s close-ups of 2–3 listening faces from the side at 135 mm.',
+          tips: ['The built-in mic is weak at 5 m. Move closer for audio, or record on a phone in the coach\'s pocket and sync in the edit.'],
+          top: { type: 'grass', view: [0, 0, 14, 10], cam: [{ x: 4.3, y: 5.4, dir: 356, f: 50, len: 11, l: '📷 8' }], ppl: [{ x: 10, y: 5, t: 'C', face: 180 }, { x: 8.4, y: 2.1, t: 'G', l: '' }, { x: 7.4, y: 3, t: 'G', l: '' }, { x: 6.9, y: 4.3, t: 'G', l: '' }, { x: 6.9, y: 6.1, t: 'G', l: '' }, { x: 7.4, y: 7.4, t: 'G', l: '' }, { x: 8.4, y: 8.2, t: 'G', l: '' }] },
+          view: { bg: 'grass', horizon: .52, tag: '50–85 mm · eye level, over shoulders', items: [{ k: 'p', x: .4, y: .86, h: .44, pose: 'stand', t: 'G' }, { k: 'p', x: .82, y: .86, h: .44, pose: 'stand', t: 'G' }, { k: 'p', x: .63, y: .9, h: .62, pose: 'point', m: 1, t: 'C' }, { k: 'af', x: .56, y: .28, w: .14, h: .24 }, { k: 'p', x: .08, y: 1.35, h: 1.35, pose: 'stand', fg: 1 }, { k: 'p', x: .97, y: 1.4, h: 1.35, pose: 'stand', fg: 1 }] } },
+
+        { id: 'f9', title: 'Sprint toward a long lens + details', mode: '🎥 50p · 🐢 100p', lens: '300 mm (sprint) · 16–50 mm (details)', at: 'Sprint: straight ahead at the finish, 40 m away · Details: on the ground', h: 'Sprint: 1 m · Details: 0.1–0.5 m', dist: 'Sprint: 30–50 m · Details: 0.5–2 m',
+          why: 'At 300 mm the runners look stacked close together and huge — pure energy. Details (boots, ball, cones, net) give the edit its rhythm.',
+          people: 'G sprint 30 m in a group of 3–4 straight at the camera, stopping at a cone 10 m before it.',
+          frame: 'Runners overlapping and filling the frame. Details: one object fills the frame — a boot on the ball, laces, the net rippling.',
+          takes: 'Sprints: 3 runs. Details: 8–10 shots × 5 s.',
+          tips: ['300 mm needs a tripod or 1/200+ with SteadyShot; the lens is f/6.7 there, so this is a daylight shot only.', 'Detail list: lacing boots, ball placed on grass, cones being set out, the whistle, bottles, the net after a goal (slow motion).'],
+          top: { type: 'grass', view: [0, 0, 50, 14], bar: 10, cones: [[38, 4], [38, 10]], cam: [{ x: 48, y: 7, dir: 180, f: 300, len: 48, l: '📷 9', ly: -10 }], ppl: [{ x: 6, y: 5.8, t: 'G', l: '' }, { x: 7.5, y: 7.3, t: 'A' }, { x: 5.6, y: 8.6, t: 'G', l: '' }], mv: [{ pts: [[9, 7.1], [36, 7.1]], k: 'run', t: 'sprint 30 m' }], notes: [{ x: 38, y: 2.6, t: 'stop' }] },
+          view: { bg: 'grass', horizon: .5, crop916: true, tag: '300 mm · runners stacked by compression', items: [{ k: 'p', x: .5, y: .8, h: .55, pose: 'run', t: 'G' }, { k: 'p', x: .6, y: .88, h: .68, pose: 'run', m: 1, t: 'G' }, { k: 'p', x: .41, y: .94, h: .8, pose: 'run' }] } }
+      ],
+      order: [
+        { t: 'Before: brief the coach with the drill list, check the sun direction, bibs on the main players.' },
+        { t: 'Shot 1 — wide establishing during the warm-up (plus an optional time-lapse).' },
+        { t: 'Ladder / footwork: shot 2, angle 1 then angle 2.' },
+        { t: 'Cone dribble: shot 3 pan × 3 runs.' },
+        { t: 'Passing: shot 4, then the reverse angle.' },
+        { t: 'Shooting drill: shot 5 (side), shot 6 (behind the line), shot 7 (keeper) — same drill, change position every 5–6 shots.' },
+        { t: 'Sprints at 300 mm: shot 9.' },
+        { t: 'Coach talk / huddle: shot 8, plus faces.' },
+        { t: 'Details and 10 s of ambient sound (whistle, shouts, ball strikes).' },
+        { t: 'Log the best clip numbers in the Trip log.' }
+      ],
+      safety: ['Never stand between a striker and the goal, or directly behind the goal without a high net.', 'Keep the tripod outside the drill area and mark it with a cone. Players watch the ball, not your legs.', 'Keep a spotter (C or a sub) watching when you are close to the play.'],
+      edit: ['Hook (0–2 s): slow-motion keeper dive (shot 7) or ladder feet coming at the lens (shot 2).', 'Context: 2–3 s wide establishing (shot 1).', 'Drills: ladder → dribble → passing, cutting on each touch of the ball.', 'Peak: the strike from shot 5, then the same strike from shot 6 in slow motion.', 'Breather: coach talk (shot 8) with the coach\'s voice over the details.', 'End: sprint at 300 mm (shot 9) → the team walking off at golden hour.']
+    }
+  ];
+
+  KB.scenes = scenes;
+})();
+
+;
+/* Shot sketches for Shooting scenes — pure SVG strings, theme-aware via CSS classes (.sk-*).
+   Sketch.top(spec)   → top-down plan in metres (court / pitch / plain grass) with camera + lens cone, players, paths.
+   Sketch.frame(spec) → what the viewfinder should show (16:9, rule-of-thirds), stick figures in poses. */
+(function () {
+  let UID = 0;
+  const r1 = n => Math.round(n * 10) / 10;
+  const HFOV = f => 2 * Math.atan(23.5 / (2 * f)) * 180 / Math.PI;   // APS-C horizontal field of view
+  const rad = d => d * Math.PI / 180;
+
+  function arrowHead(x1, y1, x2, y2, s, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), p = (t) => `${r1(x2 - s * Math.cos(a + t))},${r1(y2 - s * Math.sin(a + t))}`;
+    return `<polygon class="${cls}" points="${r1(x2)},${r1(y2)} ${p(0.45)} ${p(-0.45)}"/>`;
+  }
+  function pathD(pts) { return pts.map((p, i) => (i ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1])).join(' '); }
+  function curveD(pts) {
+    if (pts.length < 3) return pathD(pts);
+    let d = `M${r1(pts[0][0])} ${r1(pts[0][1])}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [x, y] = pts[i], [nx, ny] = pts[i + 1];
+      const mx = i === pts.length - 2 ? nx : (x + nx) / 2, my = i === pts.length - 2 ? ny : (y + ny) / 2;
+      d += ` Q${r1(x)} ${r1(y)} ${r1(mx)} ${r1(my)}`;
+    }
+    return d;
+  }
+
+  /* ---------------- top-down plan ---------------- */
+  const VIEWS = { badminton: [-6, -5, 19.4, 12], half: [-4, -9, 58, 72], box: [30, 8, 58, 64], grass: [0, 0, 20, 12] };
+  function court(T) {
+    const L = (x1, y1, x2, y2, c = 'sk-ln') => `<line class="${c}" x1="${T.x(x1)}" y1="${T.y(y1)}" x2="${T.x(x2)}" y2="${T.y(y2)}"/>`;
+    let s = `<rect class="sk-court" x="${T.x(0)}" y="${T.y(0)}" width="${T.s(13.4)}" height="${T.s(6.1)}"/>`;
+    s += `<rect class="sk-ln" fill="none" x="${T.x(0)}" y="${T.y(0)}" width="${T.s(13.4)}" height="${T.s(6.1)}"/>`;
+    s += L(0, .46, 13.4, .46) + L(0, 5.64, 13.4, 5.64) + L(4.72, 0, 4.72, 6.1) + L(8.68, 0, 8.68, 6.1) + L(.76, 0, .76, 6.1) + L(12.64, 0, 12.64, 6.1);
+    s += L(0, 3.05, 4.72, 3.05) + L(8.68, 3.05, 13.4, 3.05);
+    s += L(6.7, -.3, 6.7, 6.4, 'sk-net') + `<circle class="sk-post" cx="${T.x(6.7)}" cy="${T.y(-.3)}" r="2.5"/><circle class="sk-post" cx="${T.x(6.7)}" cy="${T.y(6.4)}" r="2.5"/>`;
+    s += `<text class="sk-lbl" x="${T.x(6.7)}" y="${T.y(-.3) - 5}" text-anchor="middle">NET</text>`;
+    return s;
+  }
+  function pitch(T) {
+    const L = (x1, y1, x2, y2) => `<line class="sk-ln" x1="${T.x(x1)}" y1="${T.y(y1)}" x2="${T.x(x2)}" y2="${T.y(y2)}"/>`;
+    const R = (x, y, w, h) => `<rect class="sk-ln" fill="none" x="${T.x(x)}" y="${T.y(y)}" width="${T.s(w)}" height="${T.s(h)}"/>`;
+    let s = `<rect class="sk-grass" x="${T.x(-4)}" y="${T.y(-9)}" width="${T.s(62)}" height="${T.s(86)}"/>`;
+    for (let i = 0; i < 12; i++) s += `<rect class="sk-stripe" x="${T.x(i * 5)}" y="${T.y(0)}" width="${T.s(2.5)}" height="${T.s(68)}"/>`;
+    s += R(0, 0, 52.5, 68) + R(36, 13.84, 16.5, 40.32) + R(47, 24.84, 5.5, 18.32);
+    s += `<rect class="sk-goal" x="${T.x(52.5)}" y="${T.y(30.34)}" width="${T.s(2)}" height="${T.s(7.32)}"/>`;
+    s += `<circle class="sk-dot" cx="${T.x(41.5)}" cy="${T.y(34)}" r="1.6"/>`;
+    s += `<path class="sk-ln" fill="none" d="M${T.x(36)} ${T.y(34 - 7.3)} A${T.s(9.15)} ${T.s(9.15)} 0 0 0 ${T.x(36)} ${T.y(34 + 7.3)}"/>`;
+    s += `<path class="sk-ln" fill="none" d="M${T.x(0)} ${T.y(34 - 9.15)} A${T.s(9.15)} ${T.s(9.15)} 0 0 1 ${T.x(0)} ${T.y(34 + 9.15)}"/>`;
+    s += `<text class="sk-lbl" x="${T.x(54)}" y="${T.y(29.5)}" text-anchor="middle">GOAL</text>`;
+    return s;
+  }
+
+  function top(spec) {
+    const [x0, y0, x1, y1] = spec.view || VIEWS[spec.type] || VIEWS.grass;
+    const W = 360, sc = W / (x1 - x0), H = Math.round((y1 - y0) * sc);
+    const T = { x: v => r1((v - x0) * sc), y: v => r1((v - y0) * sc), s: v => r1(v * sc) };
+    const id = 'sk' + (++UID);
+    let s = `<svg class="sk" viewBox="0 0 ${W} ${H}" role="img" aria-label="${spec.alt || 'Top-down camera plan'}"><defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${id})">`;
+    if (spec.type === 'badminton') s += `<rect class="sk-floor" width="${W}" height="${H}"/>` + court(T);
+    else if (spec.type === 'half' || spec.type === 'box') s += pitch(T);
+    else s += `<rect class="sk-grass" width="${W}" height="${H}"/>`;
+
+    // lens cones first (under everything)
+    (spec.cam || []).forEach(c => {
+      const half = (c.fov || HFOV(c.f || 24)) / 2, len = c.len || Math.hypot(x1 - x0, y1 - y0);
+      const p = a => `${T.x(c.x + len * Math.cos(rad(a)))},${T.y(c.y + len * Math.sin(rad(a)))}`;
+      s += `<polygon class="sk-cone${c.alt ? ' alt' : ''}" points="${T.x(c.x)},${T.y(c.y)} ${p(c.dir - half)} ${p(c.dir + half)}"/>`;
+    });
+    (spec.zones || []).forEach(z => { s += `<rect class="sk-zone" x="${T.x(z.x)}" y="${T.y(z.y)}" width="${T.s(z.w)}" height="${T.s(z.h)}" rx="4"/>${z.t ? `<text class="sk-lbl warn" x="${T.x(z.x + z.w / 2)}" y="${T.y(z.y + z.h / 2) + 3}" text-anchor="middle">${z.t}</text>` : ''}`; });
+    if (spec.ladder) { const [lx, ly, ll] = spec.ladder; s += `<rect class="sk-ladder" x="${T.x(lx)}" y="${T.y(ly - .3)}" width="${T.s(ll)}" height="${T.s(.6)}"/>`; for (let i = 1; i < ll / .5; i++) s += `<line class="sk-ladder" x1="${T.x(lx + i * .5)}" y1="${T.y(ly - .3)}" x2="${T.x(lx + i * .5)}" y2="${T.y(ly + .3)}"/>`; }
+    (spec.cones || []).forEach(([cx, cy]) => { s += `<polygon class="sk-cone-o" points="${T.x(cx)},${T.y(cy) - 4} ${T.x(cx) - 3.5},${T.y(cy) + 3} ${T.x(cx) + 3.5},${T.y(cy) + 3}"/>`; });
+    (spec.mv || []).forEach(m => {
+      const pts = m.pts.map(([a, b]) => [T.x(a), T.y(b)]), cls = 'sk-mv ' + (m.k || 'run');
+      s += `<path class="${cls}" d="${m.k === 'pan' || m.curve ? curveD(pts) : pathD(pts)}"/>`;
+      const a = pts[pts.length - 2], b = pts[pts.length - 1];
+      s += arrowHead(a[0], a[1], b[0], b[1], 6, 'sk-ah ' + (m.k || 'run'));
+      if (m.t) s += `<text class="sk-lbl" x="${r1((a[0] + b[0]) / 2)}" y="${r1((a[1] + b[1]) / 2) - 4}" text-anchor="middle">${m.t}</text>`;
+    });
+    (spec.items || []).forEach(it => {
+      if (it.k === 'basket') s += `<rect class="sk-basket" x="${T.x(it.x) - 4}" y="${T.y(it.y) - 4}" width="8" height="8" rx="2"/><text class="sk-lbl" x="${T.x(it.x)}" y="${T.y(it.y) + 13}" text-anchor="middle">shuttles</text>`;
+      if (it.k === 'ball') s += `<circle class="sk-ball" cx="${T.x(it.x)}" cy="${T.y(it.y)}" r="3"/>`;
+    });
+    (spec.ppl || []).forEach(p => {
+      const cls = 'sk-p ' + (p.t || 'A');
+      s += `<circle class="${cls}" cx="${T.x(p.x)}" cy="${T.y(p.y)}" r="7.5"/><text class="sk-pt" x="${T.x(p.x)}" y="${T.y(p.y) + 3.6}" text-anchor="middle">${p.l || p.t || 'A'}</text>`;
+      if (p.face != null) { const fx = T.x(p.x) + 11 * Math.cos(rad(p.face)), fy = T.y(p.y) + 11 * Math.sin(rad(p.face)); s += arrowHead(T.x(p.x), T.y(p.y), fx, fy, 4.5, 'sk-face'); }
+    });
+    (spec.cam || []).forEach(c => {
+      const cx = T.x(c.x), cy = T.y(c.y);
+      s += `<g transform="translate(${cx} ${cy}) rotate(${c.dir})"><rect class="sk-cam" x="-8" y="-6" width="11" height="12" rx="2"/><rect class="sk-cam" x="3" y="-3.5" width="6" height="7" rx="1"/></g>`;
+      const lx = Math.min(W - 16, Math.max(16, cx + (c.lx || 0))); let ly = cy + (c.ly == null ? 18 : c.ly); if (ly > H - 4) ly = cy - 10; if (ly < 10) ly = cy + 18;
+      s += `<text class="sk-camt" x="${r1(lx)}" y="${r1(ly)}" text-anchor="middle">${c.l || '📷'}</text>`;
+    });
+    (spec.notes || []).forEach(n => { s += `<text class="sk-lbl${n.c ? ' ' + n.c : ''}" x="${T.x(n.x)}" y="${T.y(n.y)}" text-anchor="${n.a || 'middle'}">${n.t}</text>`; });
+    // scale bar
+    const bar = spec.bar || (x1 - x0 > 40 ? 10 : x1 - x0 > 15 ? 2 : 1);
+    s += `<g class="sk-bar"><line x1="8" y1="${H - 8}" x2="${r1(8 + bar * sc)}" y2="${H - 8}"/><line x1="8" y1="${H - 12}" x2="8" y2="${H - 4}"/><line x1="${r1(8 + bar * sc)}" y1="${H - 12}" x2="${r1(8 + bar * sc)}" y2="${H - 4}"/><text x="${r1(12 + bar * sc)}" y="${H - 5}">${bar} m</text></g>`;
+    return s + '</g></svg>';
+  }
+
+  /* ---------------- frame (viewfinder) ---------------- */
+  // joints: head, neck, hip, lElbow, lHand, rElbow, rHand, lKnee, lFoot, rKnee, rFoot  (feet at y=0, height 1, facing right)
+  const POSE = {
+    stand: [[0, -.9], [0, -.79], [0, -.47], [-.09, -.63], [-.11, -.48], [.09, -.63], [.11, -.48], [-.05, -.24], [-.07, 0], [.05, -.24], [.07, 0]],
+    ready: [[.02, -.82], [.02, -.71], [-.02, -.42], [-.1, -.6], [-.06, -.5], [.14, -.6], [.18, -.72], [-.14, -.22], [-.17, 0], [.12, -.22], [.16, 0]],
+    smash: [[.05, -1.04], [.03, -.93], [0, -.62], [.13, -1], [.22, -1.12], [-.12, -1], [-.05, -1.18], [.07, -.4], [-.02, -.2], [-.08, -.42], [-.17, -.24]],
+    lunge: [[.2, -.74], [.17, -.64], [0, -.38], [-.08, -.5], [-.18, -.44], [.3, -.62], [.42, -.67], [-.18, -.18], [-.34, 0], [.28, -.24], [.34, 0]],
+    run: [[.07, -.9], [.05, -.79], [0, -.47], [.13, -.64], [.21, -.73], [-.1, -.62], [-.17, -.5], [.15, -.3], [.09, -.12], [-.04, -.22], [-.17, -.04]],
+    dribble: [[.08, -.88], [.06, -.77], [0, -.46], [.14, -.6], [.2, -.5], [-.12, -.6], [-.2, -.52], [.12, -.24], [.18, -.02], [-.06, -.24], [-.12, 0]],
+    kick: [[-.05, -.9], [-.04, -.79], [0, -.47], [-.17, -.68], [-.3, -.7], [.12, -.64], [.2, -.55], [-.02, -.24], [-.04, 0], [.17, -.28], [.33, -.14]],
+    dive: [[.52, -.56], [.41, -.53], [0, -.42], [.56, -.69], [.72, -.78], [.56, -.46], [.73, -.52], [-.2, -.43], [-.42, -.41], [-.2, -.33], [-.41, -.26]],
+    point: [[0, -.9], [0, -.79], [0, -.47], [-.09, -.63], [-.1, -.48], [.16, -.76], [.31, -.81], [-.05, -.24], [-.07, 0], [.05, -.24], [.07, 0]],
+    serve: [[.02, -.9], [.02, -.79], [0, -.47], [.14, -.66], [.22, -.6], [-.12, -.62], [-.2, -.52], [-.05, -.24], [-.07, 0], [.06, -.24], [.12, 0]]
+  };
+  function figure(it, W, H) {
+    const P = POSE[it.pose || 'stand'], h = it.h * H, m = it.m ? -1 : 1, fx = it.x * W, fy = it.y * H;
+    const J = P.map(([x, y]) => [r1(fx + m * x * h), r1(fy + y * h)]);
+    const [hd, nk, hp, lE, lH, rE, rH, lK, lF, rK, rF] = J;
+    const cls = 'sk-fig ' + (it.t || 'A');
+    const sw = r1(Math.max(1.6, h * .055));
+    let s = `<g class="${cls}" stroke-width="${sw}"${it.blur ? ` filter="url(#${it.blur})"` : ''}>`;
+    s += `<path d="M${nk} L${hp}"/><path d="M${lH} L${lE} L${nk} L${rE} L${rH}"/><path d="M${lF} L${lK} L${hp} L${rK} L${rF}"/>`;
+    s += `<circle class="hd" cx="${hd[0]}" cy="${hd[1]}" r="${r1(h * .075)}"/>`;
+    if (it.racket) { // racket from racket hand, continuing forearm direction
+      const dx = rH[0] - rE[0], dy = rH[1] - rE[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+      const ex = rH[0] + ux * h * .2, ey = rH[1] + uy * h * .2, cx = rH[0] + ux * h * .29, cy = rH[1] + uy * h * .29;
+      s += `<path class="rk" d="M${rH} L${r1(ex)},${r1(ey)}" stroke-width="${r1(sw * .5)}"/><ellipse class="rk" cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(h * .06)}" ry="${r1(h * .085)}" transform="rotate(${r1(Math.atan2(uy, ux) * 180 / Math.PI + 90)} ${r1(cx)} ${r1(cy)})" stroke-width="${r1(sw * .45)}"/>`;
+    }
+    if (it.ball) s += `<circle class="sk-fball" cx="${r1(rF[0] + m * h * .07)}" cy="${r1(fy - h * .055)}" r="${r1(h * .055)}" stroke-width="${r1(sw * .4)}"/>`;
+    return s + '</g>';
+  }
+
+  function frame(spec) {
+    const W = 320, H = 180, id = 'fb' + (++UID);
+    let s = `<svg class="sk fr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${spec.alt || 'What the frame should look like'}"><defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter><clipPath id="c${id}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#c${id})">`;
+    const hz = (spec.horizon == null ? .55 : spec.horizon) * H;
+    s += `<rect class="${spec.bg === 'grass' ? 'sk-sky' : 'sk-wall'}" width="${W}" height="${r1(hz)}"/><rect class="${spec.bg === 'grass' ? 'sk-grass' : 'sk-floor'}" y="${r1(hz)}" width="${W}" height="${r1(H - hz)}"/>`;
+    if (spec.bg === 'grass') s += `<path class="sk-trees" d="M0 ${r1(hz)} ${Array.from({ length: 17 }, (_, i) => `L${i * 20} ${r1(hz - 6 - (i * 37 % 9))} L${i * 20 + 10} ${r1(hz - 3 - (i * 53 % 7))}`).join(' ')} L${W} ${r1(hz)} Z"/>`;
+    const X = v => r1(v * W), Y = v => r1(v * H);
+    (spec.items || []).forEach(it => {
+      switch (it.k) {
+        case 'lights': for (let i = 0; i < (it.n || 4); i++) s += `<rect class="sk-light" x="${X(.1 + i * .8 / ((it.n || 4) - 1)) - 14}" y="${Y(it.y || .06)}" width="28" height="5" rx="2"/>`; break;
+        case 'poly': s += `<polygon class="${it.c || 'sk-ln'}" fill="${it.fill ? '' : 'none'}" points="${it.pts.map(([a, b]) => X(a) + ',' + Y(b)).join(' ')}"/>`; break;
+        case 'line': s += `<path class="${it.c || 'sk-ln'}" fill="none" d="${pathD(it.pts.map(([a, b]) => [X(a), Y(b)]))}"/>`; break;
+        case 'net': { // horizontal net band: x0..x1 at bottom y, height hh
+          const y = Y(it.y), t = Y(it.y - it.hh); s += `<rect class="sk-netband${it.blur ? ' soft' : ''}" x="${X(it.x0)}" y="${t}" width="${X(it.x1 - it.x0)}" height="${r1(y - t)}"${it.blur ? ` filter="url(#${id})"` : ''}/><line class="sk-tape" x1="${X(it.x0)}" y1="${t}" x2="${X(it.x1)}" y2="${t}"/>`; break; }
+        case 'post': s += `<line class="sk-postl${it.blur ? ' soft' : ''}" x1="${X(it.x)}" y1="${Y(it.y0)}" x2="${X(it.x)}" y2="${Y(it.y1)}" stroke-width="${it.w || 4}"${it.blur ? ` filter="url(#${id})"` : ''}/>`; break;
+        case 'p': s += figure(Object.assign({}, it, it.fg ? { t: 'fg', blur: id } : {}), W, H); break;
+        case 'cones': it.pts.forEach(([a, b, z]) => { const zz = (z || 1) * 5; s += `<polygon class="sk-cone-o" points="${X(a)},${r1(Y(b) - zz * 1.6)} ${r1(X(a) - zz)},${Y(b)} ${r1(X(a) + zz)},${Y(b)}"/>`; }); break;
+        case 'ball': s += `<circle class="sk-fball" cx="${X(it.x)}" cy="${Y(it.y)}" r="${it.r || 3.5}"/>`; break;
+        case 'shuttle': s += `<g transform="translate(${X(it.x)} ${Y(it.y)}) rotate(${it.rot || 0})"><circle class="sk-fball" r="2.4"/><polygon class="sk-shut" points="1.5,-2.6 8,-4.5 8,4.5 1.5,2.6"/></g>`; break;
+        case 'arrow': { const pts = it.pts.map(([a, b]) => [X(a), Y(b)]); s += `<path class="sk-mv ${it.c || 'run'}" d="${curveD(pts)}"/>` + arrowHead(pts[pts.length - 2][0], pts[pts.length - 2][1], pts[pts.length - 1][0], pts[pts.length - 1][1], 7, 'sk-ah ' + (it.c || 'run')); break; }
+        case 'af': s += `<rect class="sk-af" x="${X(it.x)}" y="${Y(it.y)}" width="${X(it.w)}" height="${Y(it.h)}"/>`; break;
+        case 'txt': s += `<text class="sk-ftxt${it.c ? ' ' + it.c : ''}" x="${X(it.x)}" y="${Y(it.y)}" text-anchor="${it.a || 'middle'}">${it.t}</text>`; break;
+        case 'brace': s += `<path class="sk-brace" d="M${X(it.x0)} ${Y(it.y)} L${X(it.x1)} ${Y(it.y)}"/>` + arrowHead(X(it.x0), Y(it.y), X(it.x1), Y(it.y), 5, 'sk-ah brace') + arrowHead(X(it.x1), Y(it.y), X(it.x0), Y(it.y), 5, 'sk-ah brace') + `<text class="sk-ftxt" x="${X((it.x0 + it.x1) / 2)}" y="${Y(it.y) - 4}" text-anchor="middle">${it.t}</text>`; break;
+      }
+    });
+    if (spec.crop916) { const cw = H * 9 / 16, cx = (spec.crop916 === true ? .5 : spec.crop916) * W - cw / 2; s += `<rect class="sk-crop" x="${r1(cx)}" y="1" width="${r1(cw)}" height="${H - 2}"/><text class="sk-ftxt crop" x="${r1(cx + 3)}" y="12">9:16</text>`; }
+    if (spec.grid !== false) s += `<g class="sk-grid"><line x1="${W / 3}" y1="0" x2="${W / 3}" y2="${H}"/><line x1="${2 * W / 3}" y1="0" x2="${2 * W / 3}" y2="${H}"/><line x1="0" y1="${H / 3}" x2="${W}" y2="${H / 3}"/><line x1="0" y1="${2 * H / 3}" x2="${W}" y2="${2 * H / 3}"/></g>`;
+    if (spec.tag) s += `<text class="sk-ftxt tag" x="6" y="${H - 6}">${spec.tag}</text>`;
+    return s + `<rect class="sk-edge" x=".5" y=".5" width="${W - 1}" height="${H - 1}"/></g></svg>`;
+  }
+
+  window.Sketch = { top, frame, HFOV };
+})();
+
+;
 /* Calculators. Sun/Moon math adapted from the SunCalc algorithm (V. Agafonkin, BSD-2) — fully offline. */
 (function () {
   const PITCH = 3.76; // µm, a6700: 23.3 mm / 6192 px
@@ -1342,7 +1856,9 @@ window.MENU = [
     dust: 'dust spots spot sensor',
     audio: 'audio sound mic microphone wind',
     filter: 'filter nd vnd cpl polarizer polariser',
-    night: 'night dark'
+    night: 'night dark',
+    badminton: 'badminton shuttle shuttlecock racket racquet',
+    football: 'football soccer futbol'
   };
   const SYNMAP = {};
   for (const k in SYN) SYN[k].split(' ').forEach(w => { (SYNMAP[w] = SYNMAP[w] || new Set()).add(k); });
@@ -1380,6 +1896,7 @@ window.MENU = [
     const all = [];
     KB.presets.forEach(p => all.push({ kind: 'preset', item: p, title: p.title, f: [[p.title, 3], [(p.q || []).join(' '), 3], [p.tags || '', 2], [p.sub + ' ' + p.a, 1], [p.cat, 1]] }));
     KB.howto.forEach(p => all.push({ kind: 'howto', item: p, title: p.title, f: [[p.title, 3], [(p.q || []).join(' '), 3], [p.tags || '', 2], [p.a, 1]] }));
+    (KB.scenes || []).forEach(p => all.push({ kind: 'scene', item: p, title: p.title, f: [[p.title, 3], [(p.q || []).join(' '), 3], [p.tags || '', 2], [p.sub + ' ' + p.a, 1], [p.shots.map(x => x.title).join(' '), 1]] }));
     KB.fixes.forEach(p => all.push({ kind: 'fix', item: p, title: p.title, f: [[p.title, 3], [(p.q || []).join(' '), 3], [p.tags || '', 2], [p.a + ' ' + (p.causes || []).join(' '), 1]] }));
     KB.glossary.forEach(([t, d], i) => all.push({ kind: 'term', item: { id: 'g' + i, title: t, a: d }, title: t, f: [[t, 3], ['what is meaning ' + t, 1], [d, 1]] }));
     const vocab = new Set();
@@ -1471,7 +1988,8 @@ window.MENU = [
   const ALL = {};
   KB.presets.forEach(p => ALL['p/' + p.id] = p); KB.howto.forEach(p => ALL['h/' + p.id] = p);
   KB.fixes.forEach(p => ALL['f/' + p.id] = p); KB.checklists.forEach(p => ALL['cl/' + p.id] = p);
-  const routeOf = (kind, id) => kind === 'term' ? 'glossary' : ({ preset: 'p/', howto: 'h/', fix: 'f/' }[kind] || '') + id;
+  (KB.scenes || []).forEach(p => ALL['sc/' + p.id] = p);
+  const routeOf = (kind, id) => kind === 'term' ? 'glossary' : ({ preset: 'p/', howto: 'h/', fix: 'f/', scene: 'sc/' }[kind] || '') + id;
 
   /* ---------- theme ---------- */
   const THEMES = ['dark', 'sun', 'night'], TLABEL = { dark: '◐ Dark', sun: '☀ Sun', night: '🔴 Night' };
@@ -1552,6 +2070,7 @@ window.MENU = [
         <a class="tile star" href="#p/sweet-video"><span class="e">🎥</span><b>Video sweet spot</b><small>Dial: Movie → 1</small></a>
       </div>
       <a class="card hero" href="#wizard" style="display:block;text-decoration:none;color:inherit"><h2>🧭 What are you shooting?</h2><div class="muted small">2 taps → exact settings + which buttons to press</div></a>
+      <a class="card scenecard" href="#scenes"><h2>🎬 Shooting scenes</h2><div class="muted small">Where to put the camera &amp; the people, with sketches — ${(KB.scenes || []).map(x => x.icon + ' ' + esc(x.title.split(' —')[0])).join(' · ')}</div></a>
       <div class="grid">
         <a class="tile" href="#shoot"><span class="e">🎬</span><b>Scene presets</b><small>${KB.presets.length} scenes</small></a>
         <a class="tile" href="#guide"><span class="e">🛠️</span><b>How-to & fixes</b><small>${KB.howto.length + KB.fixes.length} guides</small></a>
@@ -1580,7 +2099,7 @@ window.MENU = [
 
   V.shoot = () => {
     const cats = [...new Set(KB.presets.map(p => p.cat))];
-    return frame('Scene presets', cats.map(c => `<div class="sec">${esc(c)}</div>${KB.presets.filter(p => p.cat === c).map(p => rowLink('p/' + p.id, p.icon, p.title, p.slot ? 'Saved on dial: ' + p.slot : p.sub)).join('')}`).join(''), { root: true });
+    return frame('Scene presets', `<div class="sec">🎬 Shooting scenes — full shot plans</div>${(KB.scenes || []).map(s => rowLink('sc/' + s.id, s.icon, s.title, s.sub)).join('')}` + cats.map(c => `<div class="sec">${esc(c)}</div>${KB.presets.filter(p => p.cat === c).map(p => rowLink('p/' + p.id, p.icon, p.title, p.slot ? 'Saved on dial: ' + p.slot : p.sub)).join('')}`).join(''), { root: true });
   };
 
   function settingRows(set) {
@@ -1612,6 +2131,56 @@ window.MENU = [
       ${(p.avoid || []).length ? `<div class="sec">Avoid</div>${p.avoid.map(t => `<div class="warnbox">⛔ ${esc(t)}</div>`).join('')}` : ''}
       <p class="small muted">⚠ = not confirmed by Sony's manual — check on your camera.</p>
     `, { fav: 'p/' + id });
+  };
+
+  /* Shooting scenes */
+  V.scenes = () => frame('Shooting scenes', `<p class="muted small" style="margin-top:0">Shot-by-shot plans for an event: camera position, height, lens, how to place the people, and a sketch of the plan and the frame.</p>
+    ${KB.scenes.map(s => rowLink('sc/' + s.id, s.icon, s.title, s.sub)).join('')}
+    <div class="sec">How to read the sketches</div>${legend()}`);
+  function legend() {
+    return `<div class="card small legend">
+      <span><svg viewBox="0 0 22 14"><rect class="sk-cam" x="1" y="2" width="11" height="10" rx="2"/><rect class="sk-cam" x="12" y="4" width="6" height="6" rx="1"/></svg> camera</span>
+      <span><svg viewBox="0 0 22 14"><polygon class="sk-cone" points="1,7 21,1 21,13"/></svg> what the lens sees</span>
+      <span><svg viewBox="0 0 16 16"><circle class="sk-p A" cx="8" cy="8" r="7"/></svg> main subject (A)</span>
+      <span><svg viewBox="0 0 16 16"><circle class="sk-p B" cx="8" cy="8" r="7"/></svg> partner / feeder (B)</span>
+      <span><svg viewBox="0 0 16 16"><circle class="sk-p C" cx="8" cy="8" r="7"/></svg> coach / keeper</span>
+      <span><svg viewBox="0 0 16 16"><circle class="sk-p G" cx="8" cy="8" r="7"/></svg> group</span>
+      <span><svg viewBox="0 0 24 10"><path class="sk-mv run" d="M1 5 H17"/><polygon class="sk-ah run" points="23,5 16,1.5 16,8.5"/></svg> player runs</span>
+      <span><svg viewBox="0 0 24 10"><path class="sk-mv ball" d="M1 5 H17"/><polygon class="sk-ah ball" points="23,5 16,1.5 16,8.5"/></svg> ball / shuttle</span>
+      <span><svg viewBox="0 0 14 14"><rect class="sk-crop" x="3" y="1" width="8" height="12"/></svg> 9:16 Reels crop</span>
+      <div class="muted" style="margin-top:6px">In the frame sketches, the thin lines are the rule-of-thirds grid, a faded figure is out of focus in the foreground, and the yellow box is where autofocus should lock.</div></div>`;
+  }
+  V.sc = (arg) => {
+    const [id, shot] = (arg || '').split('/');
+    const sc = (KB.scenes || []).find(x => x.id === id); if (!sc) return V.notfound();
+    pushRecent('sc/' + id);
+    const nav = sc.shots.map((s, i) => `<a class="chip" href="#sc/${esc(id)}/${esc(s.id)}" title="${esc(s.title)}">${i + 1}</a>`).join('');
+    const kv = (k, v) => v ? `<div class="skv"><span>${k}</span><b>${esc(v)}</b></div>` : '';
+    const pcls = t => ({ A: 'A', B: 'B', G: 'G' }[t] || 'C');
+    const shots = sc.shots.map((s, i) => `
+      <div class="card shot" id="shot-${esc(s.id)}">
+        <div class="shothead"><span class="num">${i + 1}</span><div><h2>${esc(s.title)}</h2><span class="pill acc">${esc(s.mode)}</span><span class="pill">🔭 ${esc(s.lens)}</span></div></div>
+        <p class="small" style="margin:.5em 0">${esc(s.why)}</p>
+        <div class="skpair"><figure><figcaption>Plan from above</figcaption>${Sketch.top(s.top)}</figure><figure><figcaption>What the frame looks like</figcaption>${Sketch.frame(s.view)}</figure></div>
+        <div class="skvs">${kv('📍 Camera', s.at)}${kv('📏 Height', s.h)}${kv('↔ Distance', s.dist)}${kv('🧍 People', s.people)}${kv('🖼 Frame', s.frame)}${kv('🔁 Takes', s.takes)}</div>
+        ${(s.tips || []).map(t => `<div class="tipbox">💡 ${esc(t)}</div>`).join('')}
+      </div>`).join('');
+    const ppl = sc.people.map(([t, n, d]) => `<div class="row" style="align-items:flex-start"><span class="e"><svg viewBox="0 0 16 16" width="26" height="26"><circle class="sk-p ${pcls(t)}" cx="8" cy="8" r="7"/><text class="sk-pt" x="8" y="11" text-anchor="middle" style="font-size:8px">${esc(t)}</text></svg></span><span class="tx"><b>${esc(n)}</b><small>${esc(d)}</small></span></div>`).join('');
+    if (shot) setTimeout(() => { const el = document.getElementById('shot-' + shot); el && el.scrollIntoView({ block: 'start' }); }, 30);
+    return frame(sc.title, `
+      <div class="card"><div style="font-size:2rem">${sc.icon}</div><p style="margin:.3em 0">${esc(sc.sub)}</p><div class="small muted">💡 ${esc(sc.light)}</div></div>
+      <div class="card"><b>⚡ Quick answer</b><p class="small" style="margin:.4em 0 0">${esc(sc.a)}</p></div>
+      <div class="sec">Jump to shot</div><div class="chips shotnav">${nav}</div>
+      <div class="sec">Before you start</div><ul class="clean small">${sc.setup.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="sec">Who does what</div>${ppl}
+      <div class="sec">Shot order — tick as you go</div>${stepList(sc.order, 'sc/' + id)}
+      <div class="sec">Camera settings — tap a row for the menu screen</div>${settingRows(sc.set)}
+      <div class="sec">The shots</div>${shots}
+      <details class="card small"><summary><b>How to read the sketches</b></summary>${legend()}</details>
+      <div class="sec">Safety</div>${sc.safety.map(t => `<div class="warnbox">⛔ ${esc(t)}</div>`).join('')}
+      <div class="sec">Edit plan (30–60 s video)</div><ol class="clean small">${sc.edit.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      <p class="small muted">⚠ = not confirmed by Sony's manual — check on your camera. Distances are a starting point; adjust them to your hall or ground.</p>
+    `, { fav: 'sc/' + id });
   };
 
   V.guide = (arg) => {
