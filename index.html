@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Offline field guide for Sony a6700 + Sigma 16-300: scene presets, button diagrams, menu paths, calculators.">
-<title>a6700 Field Guide</title>
+<meta name="description" content="Offline field guide for Sony a6700 + Sigma 16-300 and DJI Osmo Action 4: scene presets, button diagrams, menu paths, calculators.">
+<title>Camera Field Guide</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -261,6 +261,36 @@ svg.sk { display: block; width: 100%; height: auto; border-radius: 10px; border:
 .sk-ftxt.crop { fill: var(--warn); font-size: 8.5px; }
 .sk-brace { stroke: var(--acc); stroke-width: 1.4; } .sk-ah.brace { fill: var(--acc); }
 .sk-edge { fill: none; stroke: var(--line); }
+
+/* camera switcher */
+.camsw { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 14px; background: var(--surf2); border: 1px solid var(--line); border-radius: 14px; }
+.camsw button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
+.camsw button span { font-size: 1.15rem; }
+.camsw button.on { background: var(--acc); color: var(--acc-ink); }
+.themebtn.cambtn { white-space: nowrap; }
+@media (max-width: 380px) { .themebtn.cambtn { padding: 0 7px; font-size: .78rem; } }
+
+/* DJI touchscreen replica (screen map) */
+.dji { background: #000; color: #fff; border-radius: 14px; overflow: hidden; border: 2px solid #333; font-size: 12.5px; margin: 8px 0; }
+:root[data-theme="night"] .dji { color: #ff3b30; border-color: #3a0606; }
+.dji .hdr { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: #1a1a1a; border-bottom: 1px solid #333; font-weight: 700; }
+:root[data-theme="night"] .dji .hdr { background: #120000; }
+.dji .hdr .g { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acc); color: #000; font-size: 13px; flex: none; }
+.dji .grp { display: flex; gap: 4px; flex-wrap: wrap; padding: 6px 8px 0; }
+.dji .grp span { padding: 3px 9px; border-radius: 99px; background: #222; opacity: .65; font-weight: 700; font-size: 11px; }
+.dji .grp span.on { opacity: 1; background: var(--acc); color: #000; }
+.dji .items { padding: 6px 4px; }
+.dji .items div { padding: 4px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .8; }
+.dji .items div.on { opacity: 1; background: #fff; color: #000; font-weight: 700; border-radius: 6px; margin: 0 4px; }
+:root[data-theme="night"] .dji .items div.on { background: #ff3b30; }
+.dji .items.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 8px; }
+.dji .items.tiles div { white-space: normal; text-align: center; background: #1c1c1c; border-radius: 8px; padding: 8px 4px; margin: 0; font-size: 11px; line-height: 1.2; }
+.dji .items.tiles div.on { background: #fff; }
+.dji .ft { padding: 5px 10px; border-top: 1px solid #333; font-size: 10.5px; opacity: .75; }
+svg.cam .gst { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
+svg.cam .gst.hl { stroke: var(--acc) !important; fill: none !important; }
+svg.cam .key { fill: var(--cam-btn); stroke: var(--cam-line); stroke-width: 1.2; }
+svg.cam .key.red { stroke: #d33; stroke-width: 2; }
 
 </style>
 </head>
@@ -1815,10 +1845,1014 @@ window.MENU = [
 })();
 
 ;
+/* DJI Osmo Action 4 — "screen map": the touchscreen's gesture menus, transcribed from
+   DJI Osmo Action 4 User Manual v1.2 (2023.09), "Operating the Touchscreen" pp. 11–20.
+   The Action 4 has no MENU tree like a Sony: each "tab" here is a gesture or a tap target on the screen.
+   Paths [tab, group, item] are validated at build time exactly like the a6700 MENU paths. */
+(function () {
+  const OA4 = window.OA4 = window.OA4 || {};
+  OA4.MENU = [
+    { tab: 'Control Menu', how: 'Swipe ↓ from the top edge', icon: 'down', groups: [
+      { g: 'Control Menu', items: ['Custom Mode', 'Quick Switch', 'Brightness', 'Settings', 'Orientation Lock', 'Screen Lock', 'Voice Control', 'Full Front Screen'] },
+      { g: 'Settings', items: ['SnapShot', 'Single Screen Preview', 'Voice Control', 'OTG Connection', 'Wireless Connection', 'Video Compression', 'Sounds', 'Grid', 'Timecode', 'Naming Management', 'Scrn Off When Rec', 'Auto Power Off', 'LED', 'Horizon Calibration', 'Continue Last Livestream', 'Language', 'Date and Time', 'Format', 'Factory Reset', 'Device Info', 'Compliance Info'] }
+    ]},
+    { tab: 'Shooting Parameters', how: 'Swipe ↑ from the bottom edge', icon: 'up', groups: [
+      { g: 'Photo', items: ['Aspect Ratio', 'Countdown'] },
+      { g: 'Video', items: ['Resolution & Frame Rate', 'Pre-Rec', 'Loop Recording', 'Stabilization (EIS)'] },
+      { g: 'Slow Motion', items: ['Resolution & Speed Ratio'] },
+      { g: 'Timelapse', items: ['Hyperlapse / Timelapse', 'Hyperlapse Speed', 'Timelapse Scene', 'Interval', 'Duration', 'Timelapse Resolution'] }
+    ]},
+    { tab: 'Image & Audio', how: 'Tap the parameters icon (right side of the screen)', icon: 'side', groups: [
+      { g: 'Basic', items: ['FOV', 'Image Adjustment', 'EIS Priority in Low Light', 'Low-Light Image Enhancement'] },
+      { g: 'PRO · Image', items: ['PRO', 'Exposure', 'White Balance', 'Color', 'Format'] },
+      { g: 'PRO · Audio', items: ['Channel', 'Wind Noise Reduction', 'Gain'] }
+    ]},
+    { tab: 'Shooting Mode', how: 'Swipe ← / → on the screen, or press the Quick Switch button', icon: 'lr', groups: [
+      { g: 'Modes', items: ['Photo', 'Video', 'Slow Motion', 'Timelapse', 'Custom Modes (C1–C5)'] }
+    ]},
+    { tab: 'Playback', how: 'Tap the playback icon (left side of the screen)', icon: 'play', groups: [
+      { g: 'Playback', items: ['Play / Playback Speed', 'Mark Highlight', 'Delete', 'Back to Liveview'] }
+    ]},
+    { tab: 'USB Connection', how: 'Plug a USB-C cable into a computer or phone', icon: 'usb', groups: [
+      { g: 'USB mode', items: ['Transfer File', 'Webcam', 'Cancel'] }
+    ]},
+    { tab: 'DJI Mimo', how: 'DJI Mimo app on the phone → Device', icon: 'phone', groups: [
+      { g: 'DJI Mimo', items: ['Activate', 'Remote Camera View', 'Download Files', 'Firmware Update', 'Livestream'] }
+    ]}
+  ];
+})();
+
+;
+/* DJI Osmo Action 4 diagrams — original simplified drawings. Part list and grouping follow the
+   "Overview" figure of the DJI Osmo Action 4 User Manual v1.2 (p. 5). Shapes and exact spacing are
+   simplified; the side each part sits on follows the manual's numbering. Not to scale. */
+(function () {
+  const OA4 = window.OA4 = window.OA4 || {};
+  const PARTS = {
+    // id: [label, view]
+    shutter: ['Shutter/Record button (top)', 'front'],
+    qs: ['Quick Switch button (side)', 'side'],
+    frontScreen: ['Front touchscreen', 'front'], rearScreen: ['Rear touchscreen', 'rear'],
+    lens: ['Lens', 'front'], lensCover: ['Lens protective cover (screws off)', 'front'],
+    led1: ['Status LED I (front)', 'front'], led2: ['Status LED II (back)', 'rear'],
+    mic1: ['Microphone I (front)', 'front'], colorSensor: ['Color temperature photo sensor', 'front'],
+    mic2: ['Microphone II (side)', 'side'], speaker: ['Speaker', 'side'],
+    usb: ['USB-C port (under the side cover)', 'side'], usbCover: ['USB-C port cover', 'side'], usbRelease: ['USB-C port cover release button', 'side'],
+    battDoor: ['Battery compartment cover', 'battery'], battRelease: ['Battery compartment cover release button', 'battery'],
+    card: ['microSD card slot (inside the battery compartment)', 'battery'], windMic: ['Windproof microphone', 'battery'],
+    qrSlots: ['Quick-release slots (bottom, for the magnetic mount)', 'battery'],
+    gDown: ['Swipe ↓ from the top edge — Control Menu', 'rear'], gUp: ['Swipe ↑ from the bottom edge — Shooting Parameters', 'rear'],
+    gSide: ['Swipe ← / → — change shooting mode', 'rear'], tapPlay: ['Playback icon (left side of the screen)', 'rear'],
+    tapParams: ['Parameters icon (right side of the screen)', 'rear'], tapMode: ['Shooting-mode icon (left side of the screen)', 'rear'],
+    zoom: ['Zoom icon 1.0x (press & drag) / pinch', 'rear']
+  };
+  OA4.PARTS = PARTS;
+
+  const k = (on, id) => on.includes(id) ? ' hl' : '';
+  function lbl(x, y, t, on, id, anchor = 'middle') { return `<text x="${x}" y="${y}" class="pl${k(on, id)}" text-anchor="${anchor}">${t}</text>`; }
+  const shutterTop = (on, x) => `<rect x="${x}" y="22" width="62" height="13" rx="6" class="key red${k(on, 'shutter')}"/>${lbl(x + 31, 16, 'shutter / record', on, 'shutter')}`;
+
+  function front(on = []) {
+    return `<svg viewBox="0 0 420 250" class="cam" role="img" aria-label="Osmo Action 4 front view">
+  ${shutterTop(on, 252)}
+  <rect x="70" y="34" width="280" height="178" rx="26" class="body"/>
+  <circle cx="152" cy="122" r="62" class="ring${k(on, 'lensCover')}"/>
+  <circle cx="152" cy="122" r="46" class="dark"/>
+  <circle cx="152" cy="122" r="30" class="glass${k(on, 'lens')}"/><circle cx="142" cy="112" r="7" class="ico" opacity=".35"/>
+  ${lbl(152, 202, 'lens + protective cover', on, on.includes('lens') ? 'lens' : 'lensCover')}
+  <rect x="238" y="72" width="94" height="94" rx="10" class="screen${k(on, 'frontScreen')}"/>
+  <text x="285" y="123" class="pl dim" text-anchor="middle">front screen</text>
+  <circle cx="330" cy="52" r="5" class="key${k(on, 'led1')}"/>${lbl(322, 56, 'LED I', on, 'led1', 'end')}
+  <circle cx="96" cy="54" r="3.5" class="dark${k(on, 'mic1')}"/>${lbl(104, 58, 'mic I', on, 'mic1', 'start')}
+  <circle cx="300" cy="190" r="5" class="glass${k(on, 'colorSensor')}"/>${lbl(310, 194, 'colour sensor', on, 'colorSensor', 'start')}
+  <text x="210" y="240" class="pl dim" text-anchor="middle">FRONT (lens side) · ▲ top</text>
+</svg>`;
+  }
+
+  function rear(on = []) {
+    const g = id => k(on, id);
+    return `<svg viewBox="0 0 420 250" class="cam" role="img" aria-label="Osmo Action 4 rear view and touchscreen gestures">
+  ${shutterTop(on, 108)}
+  <rect x="70" y="34" width="280" height="178" rx="26" class="body"/>
+  <rect x="88" y="50" width="244" height="146" rx="10" class="screen${k(on, 'rearScreen')}"/>
+  <circle cx="340" cy="48" r="5" class="key${g('led2')}"/>${lbl(346, 30, 'LED II', on, 'led2', 'end')}
+  <path d="M210 56 V88" class="gst${g('gDown')}"/><path d="M210 94 l-7 -10 h14z" class="arr${g('gDown')}"/>
+  ${lbl(222, 70, 'swipe ↓ control menu', on, 'gDown', 'start')}
+  <path d="M210 190 V158" class="gst${g('gUp')}"/><path d="M210 152 l-7 10 h14z" class="arr${g('gUp')}"/>
+  ${lbl(222, 182, 'swipe ↑ parameters', on, 'gUp', 'start')}
+  <path d="M168 123 H252" class="gst${g('gSide')}"/><path d="M160 123 l10 -7 v14z" class="arr${g('gSide')}"/><path d="M260 123 l-10 -7 v14z" class="arr${g('gSide')}"/>
+  ${lbl(210, 115, '← swipe: mode →', on, 'gSide')}
+  <rect x="96" y="82" width="34" height="22" rx="5" class="seg${g('tapMode')}"/>${lbl(113, 97, 'MODE', on, 'tapMode')}
+  <rect x="96" y="112" width="34" height="22" rx="5" class="seg${g('tapPlay')}"/><path d="M108 117 l10 6 l-10 6z" class="ico"/>
+  <rect x="96" y="150" width="34" height="18" rx="9" class="seg${g('zoom')}"/>${lbl(113, 163, '1.0x', on, 'zoom')}
+  <rect x="284" y="100" width="42" height="34" rx="6" class="seg${g('tapParams')}"/>${lbl(305, 121, 'PARAM', on, 'tapParams')}
+  <text x="210" y="240" class="pl dim" text-anchor="middle">BACK (rear touchscreen) — tap & swipe here</text>
+</svg>`;
+  }
+
+  function side(on = []) {
+    let grille = ''; for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) grille += `<circle cx="${180 + c * 9}" cy="${92 + r * 8}" r="2.2" class="dark${k(on, 'speaker')}"/>`;
+    return `<svg viewBox="0 0 420 250" class="cam" role="img" aria-label="Osmo Action 4 side with Quick Switch button and USB-C port">
+  <rect x="184" y="22" width="52" height="12" rx="6" class="key red${k(on, 'shutter')}"/>${lbl(244, 31, 'shutter (top)', on, 'shutter', 'start')}
+  <rect x="140" y="34" width="140" height="178" rx="24" class="body"/>
+  <rect x="166" y="50" width="68" height="18" rx="9" class="key${k(on, 'qs')}"/>${lbl(200, 63, 'QS', on, 'qs')}
+  ${lbl(290, 62, 'Quick Switch button', on, 'qs', 'start')}
+  ${grille}${lbl(290, 104, 'speaker', on, 'speaker', 'start')}
+  <circle cx="156" cy="100" r="3.5" class="dark${k(on, 'mic2')}"/>${lbl(132, 104, 'mic II', on, 'mic2', 'end')}
+  <rect x="160" y="126" width="100" height="62" rx="10" class="metal${k(on, 'usbCover')}"/>
+  <rect x="190" y="150" width="40" height="12" rx="6" class="dark${k(on, 'usb')}" stroke-dasharray="3 2"/>
+  ${lbl(290, 158, 'USB-C (under cover)', on, on.includes('usb') ? 'usb' : 'usbCover', 'start')}
+  <rect x="186" y="194" width="48" height="10" rx="5" class="key${k(on, 'usbRelease')}"/>${lbl(290, 203, 'cover release', on, 'usbRelease', 'start')}
+  <text x="128" y="230" class="pl dim">◀ front (lens)</text><text x="292" y="230" class="pl dim" text-anchor="end">back (screen) ▶</text>
+</svg>`;
+  }
+
+  function battery(on = []) {
+    return `<svg viewBox="0 0 420 250" class="cam" role="img" aria-label="Osmo Action 4 battery side and bottom">
+  <rect x="40" y="34" width="140" height="178" rx="24" class="body"/>
+  <rect x="52" y="46" width="116" height="140" rx="14" class="metal${k(on, 'battDoor')}"/>
+  <rect x="84" y="70" width="52" height="9" rx="2" class="dark${k(on, 'card')}" stroke-dasharray="3 2"/>${lbl(110, 94, 'microSD inside', on, 'card')}
+  ${lbl(110, 140, 'battery cover', on, 'battDoor')}
+  <rect x="86" y="192" width="48" height="12" rx="6" class="key${k(on, 'battRelease')}"/>${lbl(110, 228, 'cover release', on, 'battRelease')}
+  <circle cx="166" cy="40" r="3.5" class="dark${k(on, 'windMic')}"/>${lbl(170, 26, 'windproof mic', on, 'windMic')}
+  <text x="110" y="244" class="pl dim" text-anchor="middle">BATTERY SIDE</text>
+  <rect x="222" y="92" width="176" height="92" rx="22" class="body"/>
+  <rect x="246" y="112" width="34" height="52" rx="5" class="dark${k(on, 'qrSlots')}"/><rect x="340" y="112" width="34" height="52" rx="5" class="dark${k(on, 'qrSlots')}"/>
+  ${lbl(310, 142, 'magnetic', on, 'qrSlots')}${lbl(310, 82, 'quick-release slots', on, 'qrSlots')}
+  <text x="310" y="204" class="pl dim" text-anchor="middle">BOTTOM</text>
+</svg>`;
+  }
+
+  const MODES = ['Photo', 'Video', 'Slow Motion', 'Timelapse', 'Custom'];
+  function modeDial(sel = 'Video', sub = '') {
+    const w = 78;
+    const seg = MODES.map((m, j) => `<rect x="${8 + j * (w + 4)}" y="30" width="${w}" height="30" rx="8" class="seg${m === sel ? ' on' : ''}"/><text x="${8 + j * (w + 4) + w / 2}" y="50" text-anchor="middle" class="pl${m === sel ? ' on' : ''}">${m}</text>`).join('');
+    return `<svg viewBox="0 0 420 92" class="cam" role="img" aria-label="shooting mode ${sel}${sub ? ' · ' + sub : ''}">
+  <text x="210" y="18" text-anchor="middle" class="pl dim">swipe ← / → on the screen or press Quick Switch</text>${seg}
+  <text x="210" y="82" text-anchor="middle" class="pl">${sub ? '▸ ' + sub : ''}</text></svg>`;
+  }
+
+  OA4.Diagrams = { front, rear, side, battery, modeDial, MODES };
+  OA4.viewFor = function (ids) {
+    if (!ids || !ids.length) return null;
+    const v = ids.map(i => (PARTS[i] || [])[1]).filter(Boolean);
+    return v[0] || 'rear';
+  };
+})();
+
+;
+/* Knowledge base — DJI Osmo Action 4, written for Wary: India (50 Hz mains → PAL frame rates), Himalayan treks,
+   cold, editing on a PC with a GTX 1650, Samsung S24 Ultra phone.
+   Sources: DJI Osmo Action 4 User Manual v1.2 (2023.09) and dji.com/osmo-action-4/specs (see research/osmo-action-4/).
+   p:[tab, group, item] = screen-map path, validated against oa4/data-menu.js at build time.
+   b: part id from oa4/diagrams.js. ⚠ = not confirmed in DJI's manual/spec page — check on your camera. */
+(function () {
+  const OA4 = window.OA4 = window.OA4 || {};
+  const C = 'Control Menu', SE = 'Settings', SP = 'Shooting Parameters', IA = 'Image & Audio';
+  const P = {
+    custom: [C, C, 'Custom Mode'], qsw: [C, C, 'Quick Switch'], bright: [C, C, 'Brightness'], settings: [C, C, 'Settings'],
+    orient: [C, C, 'Orientation Lock'], lock: [C, C, 'Screen Lock'], voice: [C, C, 'Voice Control'], fullFront: [C, C, 'Full Front Screen'],
+    snapshot: [C, SE, 'SnapShot'], single: [C, SE, 'Single Screen Preview'], otg: [C, SE, 'OTG Connection'], wireless: [C, SE, 'Wireless Connection'],
+    compress: [C, SE, 'Video Compression'], sounds: [C, SE, 'Sounds'], grid: [C, SE, 'Grid'], timecode: [C, SE, 'Timecode'], naming: [C, SE, 'Naming Management'],
+    scrOff: [C, SE, 'Scrn Off When Rec'], autoOff: [C, SE, 'Auto Power Off'], led: [C, SE, 'LED'], horizon: [C, SE, 'Horizon Calibration'],
+    date: [C, SE, 'Date and Time'], format: [C, SE, 'Format'], reset: [C, SE, 'Factory Reset'], info: [C, SE, 'Device Info'],
+    aspect: [SP, 'Photo', 'Aspect Ratio'], countdown: [SP, 'Photo', 'Countdown'],
+    res: [SP, 'Video', 'Resolution & Frame Rate'], prerec: [SP, 'Video', 'Pre-Rec'], loop: [SP, 'Video', 'Loop Recording'], eis: [SP, 'Video', 'Stabilization (EIS)'],
+    smRes: [SP, 'Slow Motion', 'Resolution & Speed Ratio'],
+    tlType: [SP, 'Timelapse', 'Hyperlapse / Timelapse'], hlSpeed: [SP, 'Timelapse', 'Hyperlapse Speed'], tlScene: [SP, 'Timelapse', 'Timelapse Scene'],
+    tlInt: [SP, 'Timelapse', 'Interval'], tlDur: [SP, 'Timelapse', 'Duration'], tlRes: [SP, 'Timelapse', 'Timelapse Resolution'],
+    fov: [IA, 'Basic', 'FOV'], imgAdj: [IA, 'Basic', 'Image Adjustment'], eisLL: [IA, 'Basic', 'EIS Priority in Low Light'], llEnh: [IA, 'Basic', 'Low-Light Image Enhancement'],
+    pro: [IA, 'PRO · Image', 'PRO'], expo: [IA, 'PRO · Image', 'Exposure'], wb: [IA, 'PRO · Image', 'White Balance'], color: [IA, 'PRO · Image', 'Color'], fmt: [IA, 'PRO · Image', 'Format'],
+    channel: [IA, 'PRO · Audio', 'Channel'], wind: [IA, 'PRO · Audio', 'Wind Noise Reduction'], gain: [IA, 'PRO · Audio', 'Gain'],
+    mPhoto: ['Shooting Mode', 'Modes', 'Photo'], mVideo: ['Shooting Mode', 'Modes', 'Video'], mSlow: ['Shooting Mode', 'Modes', 'Slow Motion'], mTl: ['Shooting Mode', 'Modes', 'Timelapse'], mCustom: ['Shooting Mode', 'Modes', 'Custom Modes (C1–C5)'],
+    pbSpeed: ['Playback', 'Playback', 'Play / Playback Speed'], pbMark: ['Playback', 'Playback', 'Mark Highlight'], pbDel: ['Playback', 'Playback', 'Delete'], pbBack: ['Playback', 'Playback', 'Back to Liveview'],
+    usbFile: ['USB Connection', 'USB mode', 'Transfer File'], usbCam: ['USB Connection', 'USB mode', 'Webcam'], usbCancel: ['USB Connection', 'USB mode', 'Cancel'],
+    mimoAct: ['DJI Mimo', 'DJI Mimo', 'Activate'], mimoView: ['DJI Mimo', 'DJI Mimo', 'Remote Camera View'], mimoDl: ['DJI Mimo', 'DJI Mimo', 'Download Files'], mimoFw: ['DJI Mimo', 'DJI Mimo', 'Firmware Update'], mimoLive: ['DJI Mimo', 'DJI Mimo', 'Livestream']
+  };
+  OA4.PATHS = P;
+
+  // shared setting rows
+  const R = {
+    modeVideo: { s: 'Shooting mode', v: 'Video', p: P.mVideo, b: 'gSide' },
+    res43: { s: 'Resolution & frame rate', v: '4K (4:3) · 50fps', p: P.res, b: 'gUp', w: '50 fps is the PAL rate: no flicker under Indian 50 Hz lights, and 2× slow motion in a 25p edit. 4:3 is the tallest frame (3840×2880), so one clip gives both a 16:9 video and a 9:16 Reel crop.' },
+    rock: { s: 'Stabilization (EIS)', v: 'RockSteady', p: P.eis, w: 'Tap the top-right corner of the Swipe-up panel. RockSteady = smooth but keeps natural movement. RockSteady+ crops the edges more for stronger smoothing. ⚠ If an EIS option is greyed out, that resolution/frame rate does not support it.' },
+    fovWide: { s: 'FOV', v: 'Wide', p: P.fov, b: 'tapParams', w: 'Options: Narrow, Standard (Dewarp), Wide, Ultra Wide. The full 155° (Ultra Wide) works only with stabilization off, up to 4K 60fps.' },
+    colorNormal: { s: 'Color (PRO)', v: 'Normal', p: P.color, w: 'Looks finished straight out of the camera. For heavy grading use D-Log M (10-bit).' },
+    hevc: { s: 'Video Compression', v: 'Efficiency (HEVC)', p: P.compress, w: 'HEVC = smaller files, and the GTX 1650 decodes it in hardware. Compatibility = H.264 for old phones/TVs. 10-bit D-Log M needs HEVC.' },
+    expoAuto: { s: 'Exposure (PRO)', v: 'Auto · EV 0', p: P.expo, w: 'The lens is fixed at f/2.8, so in Auto the camera only changes shutter and ISO. ⚠ EV / ISO-limit labels can differ by firmware.' },
+    wbAuto: { s: 'White Balance (PRO)', v: 'Auto', p: P.wb, w: 'Fine for everyday. For a sequence you will cut together, set a fixed Kelvin so the colour does not drift between clips.' },
+    wind: { s: 'Wind Noise Reduction', v: 'On', p: P.wind, w: 'Only works on the built-in mics (not with an external mic).' }
+  };
+
+  const presets = [
+  /* ───────────── SWEET SPOTS ───────────── */
+  { id: 'sweet-video', cat: 'Sweet spot', star: true, icon: '🎥', title: 'Everyday Video — Sweet Spot',
+    sub: 'Set-and-forget 4K for treks & travel. Save it as Custom Mode C1.',
+    dial: { mode: 'Video', sub: 'Basic + PRO colour · saved as C1' }, slot: 'Custom Mode C1',
+    a: 'Video mode, 4K (4:3) 50fps, RockSteady, FOV Wide, Color Normal, Video Compression Efficiency (HEVC), Exposure Auto, WB Auto, Low-Light Image Enhancement on, Wind Noise Reduction on. Save it: swipe ↓ → Custom Mode. Then put C1 on the Quick Switch button.',
+    q: ['best video settings action 4', 'everyday dji settings', 'normal video setting', 'sweet spot video', 'default settings', 'what settings should i use'],
+    set: [R.modeVideo, R.res43, R.rock, R.fovWide, R.colorNormal, R.hevc, R.expoAuto, R.wbAuto,
+      { s: 'Low-Light Image Enhancement', v: 'On', p: P.llEnh, w: 'Detects dim light by itself and adjusts exposure — helps at dusk and in tents/homestays.' },
+      R.wind,
+      { s: 'Grid', v: 'Grid', p: P.grid, w: 'Keeps horizons straight — a tilted 155° horizon is the most common action-cam mistake.' },
+      { s: 'Scrn Off When Rec', v: 'On (short time)', p: P.scrOff, w: 'Screen turns off during recording to save battery and heat; recording continues. ⚠ time options vary.' }],
+    steps: [
+      { t: 'Press and hold the Quick Switch button to power on.', b: 'qs' },
+      { t: 'Swipe left or right on the screen until the mode is Video.', p: P.mVideo, b: 'gSide' },
+      { t: 'Swipe up from the bottom edge → choose 4K, 4:3, 50fps. Tap the top-right corner → RockSteady.', p: P.res, b: 'gUp' },
+      { t: 'Tap the parameters icon on the right → PRO → Color Normal, Exposure Auto, White Balance Auto. Set FOV to Wide.', p: P.pro, b: 'tapParams' },
+      { t: 'Swipe down from the top edge → Settings → Video Compression → Efficiency.', p: P.compress, b: 'gDown' },
+      { t: 'Swipe down → Custom Mode → tap to save the current setup as a custom mode (up to 5).', p: P.custom, b: 'gDown' },
+      { t: 'Swipe down → Quick Switch → pick the modes the QS button cycles through (e.g. your C1, Slow Motion, Hyperlapse, Photo).', p: P.qsw, b: 'gDown' }
+    ],
+    tips: ['Wipe the lens protective cover before every shot — a thumbprint on a 155° lens ruins the whole frame.', 'Hold every shot 5 s still before and after moving.', 'Press Quick Switch once while recording to mark a highlight — you will find the best moment fast in the edit.'],
+    avoid: ['Filming the whole trek non-stop — 130 Mbps fills a 128 GB card in about 2 hours. Shoot short clips, or use Hyperlapse.'],
+    tags: 'everyday default general normal sweet spot video travel trek vlog dji action custom' },
+
+  { id: 'sweet-photo', cat: 'Sweet spot', star: true, icon: '📷', title: 'Everyday Photo — Sweet Spot',
+    sub: '10 MP stills from the action cam — save as Custom Mode C2.',
+    dial: { mode: 'Photo', sub: 'PRO · JPEG+RAW · saved as C2' }, slot: 'Custom Mode C2',
+    a: 'Photo mode, aspect ratio 4:3 (full sensor), FOV Wide (Standard/Dewarp for people and buildings), PRO → Format JPEG+RAW, Exposure Auto, WB Auto. Countdown 2 s for selfies on a stick. For really good stills use the a6700 — the Action 4 is ~10 MP.',
+    q: ['photo settings', 'take pictures dji', 'raw photo', 'action 4 photo', 'best settings for photos'],
+    set: [
+      { s: 'Shooting mode', v: 'Photo', p: P.mPhoto, b: 'gSide' },
+      { s: 'Aspect Ratio', v: '4:3', p: P.aspect, b: 'gUp', w: 'Uses the whole sensor: 3648×2736 (≈10 MP).' },
+      { s: 'FOV', v: 'Wide · Standard (Dewarp) for people', p: P.fov, w: 'Dewarp straightens lines and stops faces near the edge stretching.' },
+      { s: 'Format (PRO)', v: 'JPEG+RAW', p: P.fmt, w: 'RAW rescues skies and shadows when you grade on the PC.' },
+      R.expoAuto, R.wbAuto,
+      { s: 'Countdown', v: 'Off · 2 s on a stick/tripod', p: P.countdown, w: 'Options: Off / 0.5 / 1 / 2 / 3 / 5 / 10 s.' },
+      { s: 'Zoom', v: '1.0x (max 4× digital)', b: 'zoom', w: 'Digital zoom just crops — walk closer instead.' }],
+    steps: [
+      { t: 'Swipe left/right until Photo.', p: P.mPhoto, b: 'gSide' },
+      { t: 'Swipe up → Aspect Ratio 4:3, Countdown as needed.', p: P.aspect, b: 'gUp' },
+      { t: 'Tap the parameters icon → PRO → Format JPEG+RAW.', p: P.fmt, b: 'tapParams' },
+      { t: 'Swipe down → Custom Mode → save.', p: P.custom, b: 'gDown' },
+      { t: 'Press the Shutter/Record button to take the photo.', b: 'shutter' }
+    ],
+    tips: ['Keep the horizon in the middle of the frame — at 155° anything near the top or bottom edge bends.', 'Pull 10 MP frames from 4K video instead if the moment is fast.'],
+    tags: 'photo picture still image raw jpeg dji action' },
+
+  /* ───────────── VIDEO ───────────── */
+  { id: 'pov-trek', cat: 'Action & mounts', icon: '🥾', title: 'Trek POV — chest or head mount',
+    sub: 'Hands-free walking footage with a level horizon.',
+    dial: { mode: 'Video', sub: '16:9 · HorizonBalancing' },
+    a: 'Video, 4K (16:9) 50fps with HorizonBalancing (fixes tilt up to 45°) — or 2.7K (16:9) 50fps with HorizonSteady (keeps the horizon level through a full 360° roll). FOV Wide. Voice Control on so you can say "Start Recording". Chest mount = most natural trek view.',
+    q: ['chest mount settings', 'pov walking', 'head mount', 'hiking pov', 'hands free'],
+    gear: ['Osmo Action Chest Strap Mount (accessory)', 'or helmet / head strap'],
+    set: [R.modeVideo,
+      { s: 'Resolution & frame rate', v: '4K (16:9) · 50fps', p: P.res, b: 'gUp', w: 'Horizon modes need 16:9 at 60fps or below. HorizonBalancing works at 1080p, 2.7K and 4K; HorizonSteady only at 1080p and 2.7K.' },
+      { s: 'Stabilization (EIS)', v: 'HorizonBalancing (or HorizonSteady at 2.7K)', p: P.eis, w: 'HorizonBalancing corrects up to 45° of tilt. HorizonSteady locks a level horizon whatever the camera does, but crops more.' },
+      R.fovWide, R.colorNormal, R.expoAuto,
+      { s: 'Voice Control', v: 'On', p: P.voice, w: 'English commands: Start Recording, Stop Recording, Take Photo, Shut Down.' },
+      { s: 'SnapShot', v: 'Video', p: P.snapshot, w: 'Camera off → hold Shutter/Record → it powers on and records straight away. Powers off again 3 s after you stop.' },
+      R.wind],
+    steps: [
+      { t: 'Attach the quick-release adapter mount: press the camera down until both clips click into the quick-release slots, then tighten the locking screw.', b: 'qrSlots' },
+      { t: 'Swipe up → 4K, 16:9, 50fps → top-right corner → HorizonBalancing.', p: P.eis, b: 'gUp' },
+      { t: 'Swipe down → Voice Control on.', p: P.voice, b: 'gDown' },
+      { t: 'Tilt the camera down ~10–20° on the chest so the path and your hands are in the lower third ⚠.' },
+      { t: 'Hold Shutter/Record (SnapShot) or say "Start Recording".', b: 'shutter' }
+    ],
+    tips: ['Record 20–40 s pieces at interesting moments (stream crossing, a view opening up), not the whole hike.', 'Chest mount bounces less than a head mount when walking.'],
+    avoid: ['Straps, backpack shoulder pads or the mount itself in the frame — check playback once.'],
+    tags: 'pov chest head helmet mount hands free walking trek hike horizon level steady' },
+
+  { id: 'vlog-selfie', cat: 'Video', icon: '🤳', title: 'Talking to camera (selfie vlog)',
+    sub: 'Front screen, no fisheye face, clear voice.',
+    dial: { mode: 'Video', sub: 'Standard (Dewarp) FOV' },
+    a: 'Video, 4K (16:9) 25 or 50fps, FOV Standard (Dewarp) so your face is not stretched, RockSteady, Wind Noise Reduction on. Hold it at least 40 cm away (closest focus is 0.4 m). Best on the 1.5 m extension rod. For clean voice add a DJI Mic.',
+    q: ['vlog settings', 'selfie video', 'talking to camera', 'front screen vlog', 'walk and talk'],
+    gear: ['Osmo 1.5m Extension Rod (accessory)', 'DJI Mic (optional)'],
+    set: [R.modeVideo,
+      { s: 'Resolution & frame rate', v: '4K (16:9) · 25fps (50fps if moving a lot)', p: P.res, b: 'gUp' },
+      R.rock,
+      { s: 'FOV', v: 'Standard (Dewarp)', p: P.fov, w: 'Removes the fisheye look — faces and buildings look natural.' },
+      R.colorNormal, R.expoAuto, R.wind,
+      { s: 'Channel', v: 'Stereo (Mono for voice-only)', p: P.channel },
+      { s: 'Gain', v: 'Adjust only with an external mic', p: P.gain, w: 'Gain appears when a mic is connected.' }],
+    steps: [
+      { t: 'Turn the camera round — the front screen shows you live. Swipe on the front screen to change settings (only one screen works at a time).', b: 'frontScreen' },
+      { t: 'Tap the parameters icon → FOV → Standard (Dewarp).', p: P.fov, b: 'tapParams' },
+      { t: 'Swipe down → Full Front Screen if you want the whole front screen as the preview.', p: P.fullFront, b: 'gDown' },
+      { t: 'Hold at arm’s length or on the extension rod, lens at eye height, and talk to the lens, not the screen.' }
+    ],
+    tips: ['Walk slowly and keep the sun on your face, not behind you.', 'Say the place name in the first 3 s — easy hook for the edit.'],
+    tags: 'vlog selfie talking front screen walk and talk youtube dewarp face voice' },
+
+  { id: 'dlogm', cat: 'Advanced', icon: '🎞️', title: 'Grade-ready D-Log M (sunrise, high contrast)',
+    sub: '10-bit log for colour grading on the PC.',
+    dial: { mode: 'Video', sub: 'PRO · D-Log M · 10-bit' },
+    a: 'Video, 4K (4:3 or 16:9) 25/50fps, PRO → Color D-Log M (10-bit, needs Video Compression Efficiency/HEVC), White Balance fixed (e.g. 5500 K), Exposure Auto. The footage looks flat on the camera — that is normal. On the PC apply DJI’s D-Log M → Rec.709 LUT first, then grade.',
+    q: ['d-log m', 'dlog settings', 'log profile dji', 'colour grading footage', '10 bit'],
+    when: 'Sunrise/sunset, snow with dark rocks, bright sky + shade: any scene with big contrast. Everyday footage looks better in Normal.',
+    set: [R.modeVideo,
+      { s: 'Resolution & frame rate', v: '4K (4:3) · 50fps (25fps for slow scenes)', p: P.res, b: 'gUp' },
+      { s: 'Color (PRO)', v: 'D-Log M', p: P.color, w: 'Flat log curve with more dynamic range and 10-bit colour for smooth skies. Must be graded.' },
+      { s: 'Video Compression', v: 'Efficiency (HEVC)', p: P.compress, w: '10-bit is recorded only in HEVC. The GTX 1650 decodes 10-bit 4:2:0 HEVC in hardware.' },
+      { s: 'White Balance (PRO)', v: 'Manual, fixed (≈5500 K daylight)', p: P.wb, w: 'A fixed WB keeps every clip the same, so one grade fits all. ⚠ Kelvin range depends on firmware.' },
+      { s: 'Exposure (PRO)', v: 'Auto · EV 0 (−0.3 if the sky clips)', p: P.expo, w: 'Protect the bright sky — you can lift shadows later, clipped highlights are gone.' },
+      { s: 'Image Adjustment', v: 'Sharpness & noise reduction low ⚠', p: P.imgAdj, w: 'Less in-camera sharpening = more natural texture after grading. ⚠ check the level names on your firmware.' },
+      R.rock],
+    steps: [
+      { t: 'Swipe down → Settings → Video Compression → Efficiency.', p: P.compress, b: 'gDown' },
+      { t: 'Tap the parameters icon → PRO → Color → D-Log M.', p: P.color, b: 'tapParams' },
+      { t: 'PRO → White Balance → Manual → about 5500 K.', p: P.wb },
+      { t: 'Save it as a custom mode (swipe ↓ → Custom Mode) so you can jump back to Normal easily.', p: P.custom, b: 'gDown' }
+    ],
+    tips: ['Download the official D-Log M to Rec.709 LUT from DJI’s Osmo Action 4 download page and keep it with your grading presets.', 'Tell Claude “Action 4 D-Log M, 10-bit HEVC” when you ask for a grade — it is a different curve from Sony S-Log3.'],
+    avoid: ['D-Log M in dim light — log lifts noise. Use Normal + Low-Light Image Enhancement at night.'],
+    tags: 'dlog d-log m log flat grading colour color grade 10bit 10-bit lut sunrise high contrast' },
+
+  { id: 'slowmo', cat: 'Video', icon: '🐢', title: 'Slow motion (4× / 8×)',
+    sub: '4K 120fps or 1080p 240fps — bright daylight only.',
+    dial: { mode: 'Slow Motion', sub: '4K 4× / 1080p 8×' },
+    a: 'Slow Motion mode: 4K 4× (120fps) for quality, 1080p 8× (240fps) for very fast things. Daylight only. No electronic stabilization in this mode, so mount the camera or hold it very still. Slow-motion clips have no audio in the video (the sound is saved as a separate file). Indoors under tube lights use Video mode 4K 100fps instead.',
+    q: ['slow motion', 'slowmo', '120fps', '240fps', 'slow mo water splash'],
+    set: [
+      { s: 'Shooting mode', v: 'Slow Motion', p: P.mSlow, b: 'gSide' },
+      { s: 'Resolution & speed', v: '4K · 4× (120fps) · or 1080p · 8× (240fps)', p: P.smRes, b: 'gUp', w: '2.7K 4× (120fps) is also available.' },
+      { s: 'FOV', v: 'Wide or Standard (Dewarp)', p: P.fov, w: 'Only these two FOVs in Slow Motion.' },
+      { s: 'Stabilization', v: 'Not available', w: 'EIS is not supported in Slow Motion and Timelapse modes — use a mount, a rock or the stick held against your body.' },
+      { s: 'Indoor alternative', v: 'Video · 4K (16:9) 100fps · PRO shutter 1/100', p: P.res, w: '100fps is PAL-friendly: under 50 Hz lights it does not flicker at 1/100, and plays 4× slow in a 25p edit. ⚠ check EIS availability at 100fps on your firmware.' }],
+    steps: [
+      { t: 'Swipe left/right to Slow Motion.', p: P.mSlow, b: 'gSide' },
+      { t: 'Swipe up → choose resolution and speed ratio.', p: P.smRes, b: 'gUp' },
+      { t: 'Start 2 s before the action and stop 2 s after.', b: 'shutter' }
+    ],
+    tips: ['Best subjects: water splashes, a friend jumping a stream, prayer flags in wind, snow kicked up.'],
+    avoid: ['Under tube lights / LEDs: 120 and 240fps flicker on 50 Hz power.', 'Dusk: high frame rates need lots of light, the image gets noisy fast.'],
+    tags: 'slow motion slowmo 120fps 240fps 4x 8x splash jump' },
+
+  { id: 'hyperlapse', cat: 'Time & motion', icon: '🚗', title: 'Hyperlapse — while moving (car, bus, walking)',
+    sub: 'Smooth sped-up video from a moving camera.',
+    dial: { mode: 'Timelapse', sub: 'Hyperlapse' },
+    a: 'Timelapse mode → Hyperlapse, speed Auto (or ×5–×10 in a car, ×10–×15 walking ⚠ suggestions), 4K. Mount it on the windscreen (suction cup) or hold it steady. Turns a 30 min mountain drive into ~10–20 s.',
+    q: ['hyperlapse', 'car timelapse', 'driving video', 'bus ride video', 'walking timelapse'],
+    gear: ['Osmo Action Suction Cup Mount (accessory) or a steady hand'],
+    set: [
+      { s: 'Shooting mode', v: 'Timelapse', p: P.mTl, b: 'gSide' },
+      { s: 'Hyperlapse / Timelapse', v: 'Hyperlapse', p: P.tlType, b: 'gUp' },
+      { s: 'Hyperlapse speed', v: 'Auto · or ×10', p: P.hlSpeed, w: 'Options: Auto / ×2 / ×5 / ×10 / ×15 / ×30.' },
+      { s: 'FOV', v: 'Wide', p: P.fov },
+      { s: 'EIS Priority in Low Light', v: 'Off in daylight', p: P.eisLL, w: 'At dusk turn it on: less motion blur, but anti-flicker is disabled.' }],
+    steps: [
+      { t: 'Swipe left/right to Timelapse, then swipe up → Hyperlapse → speed.', p: P.hlSpeed, b: 'gUp' },
+      { t: 'Clean the car window from inside and put the lens right against the glass to kill reflections.' },
+      { t: 'Press Shutter/Record and leave it at least 5 minutes.', b: 'shutter' }
+    ],
+    tips: ['Curvy mountain roads look great at ×10.', 'Windscreen mounts: keep the horizon level; dashboard reflections show up — a dark cloth on the dash helps.'],
+    avoid: ['Sticking the suction cup to dusty or tinted glass — clean it first.'],
+    tags: 'hyperlapse moving car bus drive driving road walking sped up' },
+
+  { id: 'timelapse', cat: 'Time & motion', icon: '☁️', title: 'Timelapse on a tripod — clouds, sunset, crowds',
+    sub: 'Camera still, the world moves.',
+    dial: { mode: 'Timelapse', sub: 'Timelapse · Clouds / Sunset / Crowds' },
+    a: 'Timelapse mode → Timelapse → scene preset Clouds, Sunset or Crowds, or set your own interval and duration. 4K, output at 30fps. Clouds: 2–3 s interval, sunset: 5 s, people: 0.5–1 s. Use the Tools → Time-lapse calculator for clip length.',
+    q: ['timelapse', 'clouds timelapse', 'sunset timelapse', 'interval', 'tripod timelapse'],
+    gear: ['Tripod + 1/4" adapter for the magnetic mount ⚠ (e.g. Osmo Magnetic Ball-Joint Adapter Mount)'],
+    set: [
+      { s: 'Shooting mode', v: 'Timelapse', p: P.mTl, b: 'gSide' },
+      { s: 'Hyperlapse / Timelapse', v: 'Timelapse', p: P.tlType, b: 'gUp' },
+      { s: 'Scene', v: 'Clouds / Sunset / Crowds (or custom)', p: P.tlScene },
+      { s: 'Interval', v: 'Clouds 2–3 s · sunset 5 s · crowds 0.5–1 s', p: P.tlInt, w: 'Options: 0.5–40 s.' },
+      { s: 'Duration', v: '20–30 min (sunset 1 h)', p: P.tlDur, w: 'Options: 5/10/20/30 min, 1/2/3/5 h, ∞.' },
+      { s: 'Resolution', v: '4K', p: P.tlRes, w: 'Timelapse is recorded at 4K/2.7K/1080p 30fps.' },
+      { s: 'Exposure (PRO)', v: 'Auto for sunsets · Manual for steady light', p: P.expo, w: 'Manual stops brightness pumping when clouds pass; Auto follows a sunset into darkness.' }],
+    steps: [
+      { t: 'Put the camera on the tripod, frame it, and lock everything tight.' },
+      { t: 'Swipe up → Timelapse → pick a scene, or set interval and duration.', p: P.tlScene, b: 'gUp' },
+      { t: 'Swipe down → Settings → Scrn Off When Rec to save battery.', p: P.scrOff, b: 'gDown' },
+      { t: 'Press Shutter/Record and don’t touch the camera until it ends.', b: 'shutter' }
+    ],
+    tips: ['Long timelapse: run it from a power bank through USB-C ⚠ (then the USB cover is open — no rain!).', '1/3 sky, 2/3 mountain looks best for clouds.'],
+    tags: 'timelapse time lapse clouds sunset crowds interval tripod still' },
+
+  { id: 'lowlight', cat: 'Light & weather', icon: '🌃', title: 'Night, indoor & temple',
+    sub: 'Cleanest image the small sensor can give in the dark.',
+    dial: { mode: 'Video', sub: '25fps · Low-Light Enhancement' },
+    a: 'Video, 4K (16:9) 25fps (lower frame rate = more light per frame), Low-Light Image Enhancement on, Color Normal (not D-Log M). Outdoors at night turn on EIS Priority in Low Light. Indoors under tube lights/LEDs keep it OFF (it disables anti-flicker) and use PRO manual shutter 1/50.',
+    q: ['night video', 'low light', 'indoor video dark', 'temple inside video', 'noisy at night', 'dark footage'],
+    night: false,
+    set: [R.modeVideo,
+      { s: 'Resolution & frame rate', v: '4K (16:9) · 25fps', p: P.res, b: 'gUp', w: '25fps allows a 1/25–1/50 shutter — up to 2× more light than 50fps.' },
+      { s: 'Low-Light Image Enhancement', v: 'On', p: P.llEnh },
+      { s: 'EIS Priority in Low Light', v: 'On outdoors · Off under artificial light', p: P.eisLL, w: 'On = removes motion blur, but disables the anti-flicker function. Image sharpness may drop in very low light.' },
+      { s: 'Exposure (PRO)', v: 'Indoors: Manual · shutter 1/50 ⚠', p: P.expo, w: '1/50 and 1/100 are flicker-free under India’s 50 Hz lights. ⚠ manual shutter/ISO labels may vary by firmware.' },
+      { s: 'White Balance (PRO)', v: 'Fixed ≈ 3200–4500 K indoors', p: P.wb },
+      R.colorNormal, R.rock],
+    steps: [
+      { t: 'Swipe up → 4K 16:9 25fps.', p: P.res, b: 'gUp' },
+      { t: 'Tap the parameters icon → Low-Light Image Enhancement on.', p: P.llEnh, b: 'tapParams' },
+      { t: 'Outdoors only: EIS Priority in Low Light on.', p: P.eisLL },
+      { t: 'Walk slowly, or rest the camera on something solid.' }
+    ],
+    tips: ['Point at lit areas (lamps, prayer wheels, a fire) — dark corners become noise.', 'Ask before filming inside monasteries and temples.'],
+    avoid: ['D-Log M at night — very noisy.', 'Fast pans in the dark — smear and blur.'],
+    tags: 'night dark low light lowlight indoor temple monastery homestay noise noisy fire' },
+
+  { id: 'cinematic-nd', cat: 'Advanced', icon: '🎬', title: 'Cinematic motion blur (ND + 1/100)',
+    sub: 'Film-like movement instead of the jittery action-cam look.',
+    dial: { mode: 'Video', sub: 'PRO · Manual · 1/100' },
+    a: 'In sunlight the fixed f/2.8 lens forces very fast shutter speeds (1/2000+), which makes movement look jittery. For smooth "cinema" motion: Video 4K 50fps, PRO → Exposure Manual, shutter 1/100, ISO 100, with an ND16–ND32 filter made for the Action 4 ⚠. Your K&F 67 mm VND does not fit this camera.',
+    q: ['nd filter dji', 'motion blur', 'cinematic action cam', '180 degree rule', 'shutter speed video'],
+    gear: ['ND filter set for Osmo Action 4 ⚠ (ND16/ND32 for sun)'],
+    set: [R.modeVideo,
+      { s: 'Resolution & frame rate', v: '4K (16:9) · 50fps', p: P.res, b: 'gUp' },
+      { s: 'Exposure (PRO)', v: 'Manual · 1/100 · ISO 100', p: P.expo, w: 'Shutter = 2× frame rate (the "180° rule"). At 25fps use 1/50. Use the Tools → ND calculator to pick the filter.' },
+      { s: 'White Balance (PRO)', v: 'Manual · 5500 K', p: P.wb },
+      R.rock, R.colorNormal],
+    steps: [
+      { t: 'Screw off the lens protective cover and fit the ND filter (camera dry and clean).', b: 'lensCover' },
+      { t: 'Tap the parameters icon → PRO → Exposure → Manual → shutter 1/100, ISO 100.', p: P.expo, b: 'tapParams' },
+      { t: 'If the image is still too bright, use a stronger ND; too dark → weaker ND or higher ISO.' }
+    ],
+    tips: ['Most useful on a moving shot (walking, driving) where jitter shows most.'],
+    avoid: ['Taking the lens cover off on a dusty trail — do the swap in a tent or a car.'],
+    tags: 'nd filter cinematic motion blur shutter 180 rule smooth film look' },
+
+  /* ───────────── WATER / WEATHER ───────────── */
+  { id: 'water', cat: 'Light & weather', icon: '🌊', title: 'Water — river, rain, swimming, snorkel (≤18 m)',
+    sub: 'Waterproof without a case down to 18 m — if all three covers are shut.',
+    dial: { mode: 'Video', sub: 'set everything BEFORE you get wet' },
+    a: 'Before water: battery cover locked (red marks not visible), USB-C cover closed, lens protective cover screwed tight. The touchscreens do not work underwater — set the Quick Switch list first and use the buttons. Video 4K (4:3) 50fps, RockSteady, Exposure & WB Auto. After sea water rinse in fresh water and let it dry naturally (no hair dryer).',
+    q: ['underwater', 'swimming video', 'waterproof', 'snorkel', 'river crossing', 'rain'],
+    gear: ['DJI Floating Handle (accessory, recommended)', '60 m Waterproof Case for diving'],
+    set: [R.modeVideo, R.res43, R.rock, R.fovWide, R.expoAuto, R.wbAuto,
+      { s: 'Quick Switch', v: 'Video · Slow Motion · Photo', p: P.qsw, w: 'Underwater you can only change mode with the QS button.' },
+      { s: 'Sounds', v: 'High', p: P.sounds, w: 'With Voice Prompt the camera says the mode name when you press QS — useful when you can’t see the screen.' },
+      { s: 'SnapShot', v: 'Video', p: P.snapshot }],
+    steps: [
+      { t: 'Check the battery compartment cover: closed and locked, red marks hidden.', b: 'battDoor' },
+      { t: 'Check the USB-C port cover is clean and closed.', b: 'usbCover' },
+      { t: 'Check the lens protective cover is screwed down tight.', b: 'lensCover' },
+      { t: 'Set Quick Switch modes and Sounds while still dry.', p: P.qsw, b: 'gDown' },
+      { t: 'In water: press Shutter/Record to start/stop; press Quick Switch to change mode.', b: 'shutter' },
+      { t: 'After: rinse in fresh water, let it dry by itself before opening any cover.' }
+    ],
+    tips: ['Half-in, half-out shots (split water line) look amazing — wipe a drop of water off the cover first.'],
+    avoid: ['Jumping into water at speed with the camera — the impact can force water in.', 'Hot springs.', 'Deeper than 14 m without the case: the Shutter/Record button is disabled automatically; 18 m is the limit.', 'Using the Lens Hood in water — the camera is NOT waterproof with it.'],
+    tags: 'water underwater swim swimming snorkel river rain waterproof splash sea beach' },
+
+  { id: 'snow', cat: 'Light & weather', icon: '❄️', title: 'Snow, glacier & cold (to −20 °C)',
+    sub: 'Bright snow without grey footage, battery that lasts.',
+    dial: { mode: 'Video', sub: 'EV +0.3 to +0.7' },
+    a: 'Video 4K (4:3) 50fps, RockSteady (HorizonBalancing at 16:9 for skiing), Exposure Auto with EV +0.3 to +0.7 ⚠ so snow is white not grey, WB Auto or 5500 K. The battery works to −20 °C, but charge it fully somewhere warm (charging only at 5–40 °C). Use Voice Control with gloves.',
+    q: ['snow video', 'glacier', 'skiing', 'cold weather', 'snow looks grey', 'battery cold'],
+    set: [R.modeVideo, R.res43, R.rock,
+      { s: 'Exposure (PRO)', v: 'Auto · EV +0.3 to +0.7 ⚠', p: P.expo, w: 'Bright snow fools auto exposure into grey. Check the screen — snow should be white with texture.' },
+      R.wbAuto,
+      { s: 'Voice Control', v: 'On', p: P.voice },
+      { s: 'Brightness', v: 'Max in sun', p: P.bright }],
+    steps: [
+      { t: 'Charge to 100% the night before, indoors.' },
+      { t: 'Carry the camera inside your jacket between shots.' },
+      { t: 'Tap the parameters icon → PRO → Exposure → EV +0.3/+0.7.', p: P.expo, b: 'tapParams' }
+    ],
+    tips: ['Coming into a warm room: put the camera in a zip bag first and let it warm up — stops fog inside the lens cover.'],
+    avoid: ['Charging below 5 °C.', 'Breathing on the lens cover to clean it in the cold — it freezes.'],
+    tags: 'snow glacier ice ski skiing cold winter battery grey white exposure' },
+
+  { id: 'moto', cat: 'Action & mounts', icon: '🏍️', title: 'Bike, motorbike or car mount',
+    sub: 'Level horizon, loop recording for the unexpected.',
+    dial: { mode: 'Video', sub: '16:9 · HorizonSteady · Loop' },
+    a: 'Video, 2.7K (16:9) 50fps with HorizonSteady (horizon stays level even in hard corners), or 4K (16:9) 50fps with HorizonBalancing. Wind Noise Reduction on. For "dashcam" riding use Loop Recording; for waiting on a moment use Pre-Rec. Tighten the locking screw hard.',
+    q: ['motorbike mount', 'bike video', 'cycling', 'handlebar', 'helmet chin', 'dashcam', 'loop recording'],
+    gear: ['Osmo Action Handlebar Mount / Helmet Chin Mount (accessories)'],
+    set: [R.modeVideo,
+      { s: 'Resolution & frame rate', v: '2.7K (16:9) · 50fps', p: P.res, b: 'gUp' },
+      { s: 'Stabilization (EIS)', v: 'HorizonSteady', p: P.eis, w: '360° horizon lock: only at 1080p or 2.7K (16:9), 60fps or below.' },
+      { s: 'Loop Recording', v: 'On for long rides', p: P.loop, w: 'Keeps overwriting older footage — saves card space while you wait for something to happen.' },
+      { s: 'Pre-Rec', v: '15–30 s', p: P.prerec, w: 'When you press record, the last 5–60 s before the press are saved too.' },
+      R.wind, R.fovWide,
+      { s: 'Voice Control', v: 'On', p: P.voice }],
+    steps: [
+      { t: 'Mount it and tighten the locking screw — shake it by hand to test.', b: 'qrSlots' },
+      { t: 'Swipe up → 2.7K 16:9 50fps → top-right → HorizonSteady.', p: P.eis, b: 'gUp' },
+      { t: 'Swipe up → top-left corner → Pre-Rec or Loop Recording.', p: P.prerec, b: 'gUp' },
+      { t: 'Ride. Press QS to mark highlights as they happen.', b: 'qs' }
+    ],
+    avoid: ['Mounting on the shaking engine/frame part of a motorbike — vibration jello; use the handlebar or helmet.'],
+    tags: 'bike bicycle cycling motorbike motorcycle car mount handlebar helmet dashcam loop prerec ride road' },
+
+  { id: 'vertical', cat: 'Video', icon: '📱', title: 'Reels / vertical 9:16',
+    sub: 'Two ways — native vertical or crop from 4:3.',
+    dial: { mode: 'Video', sub: '4K (4:3) or rotated camera' },
+    a: 'Best flexibility: shoot 4K (4:3) 50fps and crop 9:16 in the edit (a 1620×2880 crop — sharp for Reels) — you also keep a horizontal version. For selfie/vlog Reels: rotate the camera in the Horizontal-Vertical Protective Frame and leave Orientation Lock on Auto so the screen follows.',
+    q: ['reels', 'vertical video', 'instagram 9:16', 'shorts', 'portrait video'],
+    set: [R.modeVideo, R.res43,
+      { s: 'Orientation Lock', v: 'Auto (for rotated camera)', p: P.orient, w: 'Auto orientation lets the screen and the file follow the camera when it is turned vertical.' },
+      R.rock, R.fovWide],
+    steps: [
+      { t: 'Option A (crop later): shoot 4K 4:3 50fps — frame with the subject in the centre third.', p: P.res, b: 'gUp' },
+      { t: 'Option B (native): open the protective frame buckle, rotate the camera 90°, close the buckle.' },
+      { t: 'Swipe down → Orientation Lock → Auto.', p: P.orient, b: 'gDown' }
+    ],
+    tags: 'vertical reel reels instagram shorts tiktok 9:16 portrait crop' }
+  ];
+
+  const howto = [
+  { id: 'power', icon: '⏻', title: 'Power on/off & SnapShot quick start', cat: 'Basics',
+    a: 'Press and hold the Quick Switch button to turn on/off. With the camera off, press and hold Shutter/Record = SnapShot: powers on and starts shooting immediately, then powers off 3 s after you stop. Choose what SnapShot records: swipe ↓ → Settings → SnapShot.',
+    q: ['turn on', 'power off', 'switch on camera', 'quick start record', 'snapshot'],
+    steps: [
+      { t: 'Press and hold the Quick Switch button to power on (hold again to power off).', b: 'qs' },
+      { t: 'SnapShot: with the camera off, press and hold Shutter/Record — it starts recording straight away.', b: 'shutter' },
+      { t: 'Pick the SnapShot mode: swipe ↓ → Settings → SnapShot (Photo, Video, Last Settings, Hyperlapse, Custom Modes).', p: P.snapshot, b: 'gDown' }
+    ],
+    notes: ['After SnapShot shooting, the camera powers off by itself after 3 s idle.', 'Status LEDs blink red three times when powering off.'],
+    tags: 'power on off start snapshot quick boot button' },
+
+  { id: 'modes', icon: '🔁', title: 'Change shooting mode & set the Quick Switch button', cat: 'Basics',
+    a: 'Swipe left/right on the screen (or tap the mode icon) to change mode. Press Quick Switch once to jump through a list you choose: swipe ↓ → Quick Switch → tick Screen Switch, Custom Modes, Photo, Video, Slow Motion, Timelapse, Hyperlapse, Playback.',
+    q: ['change mode', 'switch to photo', 'quick switch button', 'qs button', 'cycle modes'],
+    steps: [
+      { t: 'Swipe left or right on the screen to change between Photo, Video, Slow Motion, Timelapse and Custom Modes.', p: P.mVideo, b: 'gSide' },
+      { t: 'Swipe ↓ from the top → Quick Switch → choose the modes for the QS button.', p: P.qsw, b: 'gDown' },
+      { t: 'Press Quick Switch once to go to the next mode in your list. While recording Video/Slow Motion, a press marks a highlight instead.', b: 'qs' }
+    ],
+    notes: ['Put "Screen Switch" in the list to flip between front and rear screen with the button.', 'With Voice Prompt on, the camera speaks the mode name — handy on a helmet or chest.'],
+    tags: 'mode switch quick switch qs button photo video slow motion timelapse cycle screen' },
+
+  { id: 'custom', icon: '💾', title: 'Save & use custom modes (C1–C5)', cat: 'Basics',
+    a: 'Set everything up, then swipe ↓ → Custom Mode → tap to save the current configuration. Up to five custom modes. Select them later by swiping to Custom Modes, or add them to the Quick Switch list.',
+    q: ['save settings', 'custom mode', 'preset save', 'remember my settings', 'c1'],
+    steps: [
+      { t: 'Set the mode, resolution, frame rate, EIS, FOV, colour and exposure the way you want.' },
+      { t: 'Swipe ↓ → Custom Mode → tap, then tap again to save as a custom mode.', p: P.custom, b: 'gDown' },
+      { t: 'Use it: swipe left/right to Custom Modes, or press Quick Switch if it is in the QS list.', p: P.mCustom, b: 'gSide' }
+    ],
+    notes: ['Suggested: C1 Everyday video · C2 Photo · C3 Trek POV (HorizonBalancing) · C4 D-Log M · C5 Night.', 'Write your C1–C5 in My camera so you remember.'],
+    tags: 'custom mode save settings preset memory c1 c2 c3 c4 c5 recall' },
+
+  { id: 'format', icon: '🧹', title: 'Format the microSD card', cat: 'Files & card',
+    a: 'Swipe ↓ → Settings → Format → tap and swipe to confirm. This permanently deletes everything on the card — back up first. Format in the camera at the start of each trip.',
+    q: ['format card', 'wipe sd card', 'erase all', 'clean the card', 'delete everything'],
+    steps: [
+      { t: 'Back up the card to the PC or phone.' },
+      { t: 'Swipe ↓ from the top edge → Settings.', p: P.settings, b: 'gDown' },
+      { t: 'Scroll to Format → tap and swipe to confirm.', p: P.format }
+    ],
+    notes: ['File system is exFAT.', 'Status LED off = card problem (no card, full, or error).'],
+    tags: 'format card sd microsd erase wipe delete all clean' },
+
+  { id: 'card', icon: '💽', title: 'Which microSD card to use', cat: 'Files & card',
+    a: 'A UHS-I Speed Grade 3 (U3) card is required; V30 is the usual rating. Up to 512 GB. DJI lists e.g. SanDisk Extreme Pro, Kingston Canvas Go! Plus / React Plus and Lexar Professional 1066x. The camera has no built-in storage. Your Lexar 128 GB V60 is an SD (big) card — it does not fit; you need a microSD.',
+    q: ['which sd card', 'card for action 4', 'microsd', 'card speed', 'memory card'],
+    steps: [
+      { t: 'Buy a U3/V30 microSDXC, 128–256 GB (e.g. Lexar Professional 1066x or Kingston Canvas Go! Plus).' },
+      { t: 'Open the battery compartment cover — the microSD slot is inside. Push the card in until it clicks; push again to eject.', b: 'card' },
+      { t: 'Format it in the camera before first use.', p: P.format }
+    ],
+    notes: ['130 Mbps (max) ≈ 1 GB per minute → 128 GB ≈ 2 hours. See Tools → Card space.'],
+    tags: 'card microsd sd memory storage speed u3 v30 which buy capacity lexar sandisk kingston' },
+
+  { id: 'battery-in', icon: '🔋', title: 'Insert the battery & microSD', cat: 'Basics',
+    a: 'Press the release button on the battery compartment cover and slide it up, insert the battery, close the cover. If the cover is on properly the red marks at the bottom are NOT visible — important for waterproofing.',
+    q: ['insert battery', 'change battery', 'open battery door', 'battery cover'],
+    steps: [
+      { t: 'Press the battery compartment cover release button and slide the cover upward.', b: 'battRelease' },
+      { t: 'Insert the battery (and the microSD card into its slot inside).', b: 'card' },
+      { t: 'Close the cover — no red marks should show.', b: 'battDoor' }
+    ],
+    notes: ['Make sure the battery and compartment are dry and clean before inserting — water or sand affects contacts and sealing.'],
+    tags: 'battery insert change door cover open red marks microsd' },
+
+  { id: 'charge', icon: '⚡', title: 'Charge fast (and from a power bank)', cat: 'Power',
+    a: 'Open the USB-C cover and connect a USB-C PD (or PPS) charger with the included C-to-C cable. With a 30 W charger: 80% in about 18 min, full in about 49 min. Status LEDs turn off when full. Charge only between 5 °C and 40 °C.',
+    q: ['charge battery', 'charging time', 'power bank charge', 'fast charge', 'how long to charge'],
+    steps: [
+      { t: 'Press the USB-C port cover release button and slide the cover down.', b: 'usbRelease' },
+      { t: 'Connect a USB-C PD charger or power bank with the Type-C to Type-C PD cable.', b: 'usb' },
+      { t: 'While charging powered off, the status LEDs blink green. Off = fully charged.', b: 'led2' },
+      { t: 'Close the USB-C cover before any dust or water.', b: 'usbCover' }
+    ],
+    notes: ['The Multifunctional Battery Case charges 3 batteries (≈2 h with 30 W) and can work as a power bank.', 'Before cold use, charge fully at normal temperature.', 'Full discharge/charge once every 3 months keeps the battery healthy.'],
+    tags: 'charge charging battery power bank usb c pd fast 30w time led' },
+
+  { id: 'mimo', icon: '📲', title: 'Activate & connect to DJI Mimo', cat: 'Connect & transfer',
+    a: 'First use needs activation in the DJI Mimo app. Power on, turn on Wi-Fi and Bluetooth on the phone, open DJI Mimo → tap the camera/device icon → follow the steps. Mimo then gives live view, remote control, downloads and firmware updates.',
+    q: ['connect phone', 'dji mimo', 'activate camera', 'pair with phone', 'app connect'],
+    steps: [
+      { t: 'Power on the camera (hold Quick Switch).', b: 'qs' },
+      { t: 'On the S24 Ultra turn on Wi-Fi and Bluetooth.' },
+      { t: 'Open DJI Mimo → tap the device icon → follow the activation steps.', p: P.mimoAct }
+    ],
+    notes: ['Connection trouble: swipe ↓ → Settings → Wireless Connection → reset the connection (resets all Wi-Fi passwords).'],
+    tags: 'mimo app phone connect pair activate wifi bluetooth remote live view' },
+
+  { id: 'to-phone', icon: '📤', title: 'Copy clips to the S24 Ultra', cat: 'Connect & transfer',
+    a: 'Fastest: OTG cable. Connect the camera to the phone with the included Type-C to Type-C cable — the clips show up in the phone’s Gallery / My Files. Wireless: DJI Mimo → Playback → download.',
+    q: ['transfer to phone', 'send video to phone', 'otg', 'download to mobile', 'share instagram'],
+    steps: [
+      { t: 'Connect camera and phone with the Type-C to Type-C PD cable.', b: 'usb' },
+      { t: 'If it is not recognised: swipe ↓ → Settings → OTG Connection, then connect again.', p: P.otg, b: 'gDown' },
+      { t: 'Copy the files with My Files / Gallery.' },
+      { t: 'Wireless alternative: DJI Mimo → Playback → download.', p: P.mimoDl }
+    ],
+    tags: 'transfer phone otg mobile android samsung copy download share send' },
+
+  { id: 'to-pc', icon: '💻', title: 'Copy clips to the PC', cat: 'Connect & transfer',
+    a: 'Power on and connect by USB-C — a pop-up on the camera asks for the connection type: tap Transfer File. Or use a microSD card reader (faster, and the camera can charge meanwhile).',
+    q: ['transfer to pc', 'copy to computer', 'usb connection', 'download footage computer'],
+    steps: [
+      { t: 'Power on the camera and connect it to the PC with a USB-C cable.', b: 'usb' },
+      { t: 'On the camera pop-up tap Transfer File (Cancel = charge only).', p: P.usbFile, b: 'rearScreen' },
+      { t: 'Copy the files. The camera cannot shoot while transferring.' }
+    ],
+    notes: ['If the transfer stops, unplug and reconnect.', 'Slow-motion audio is a separate file in the same folder — copy it too.'],
+    tags: 'pc computer transfer copy usb download laptop footage card reader' },
+
+  { id: 'firmware', icon: '⬆️', title: 'Update firmware', cat: 'Setup',
+    a: 'Firmware updates through DJI Mimo: battery at least 15%, connect to Mimo, follow the notice. Takes about 2 minutes; the status LEDs blink red and green alternately during the update.',
+    q: ['update firmware', 'new firmware', 'software update', 'check version'],
+    steps: [
+      { t: 'Charge to at least 15%.' },
+      { t: 'Connect to DJI Mimo — if new firmware exists, Mimo tells you.', p: P.mimoFw },
+      { t: 'Follow the on-screen steps (≈2 min). Don’t power off during the update.', b: 'led2' },
+      { t: 'Check the version: swipe ↓ → Settings → Device Info.', p: P.info, b: 'gDown' }
+    ],
+    notes: ['DJI promises software updates until 31 Dec 2026.'],
+    tags: 'firmware update software version upgrade mimo' },
+
+  { id: 'screens', icon: '🔄', title: 'Front/rear screen, screen lock & orientation', cat: 'Basics',
+    a: 'Both screens show live view, but only one can be touched at a time. Lock: swipe ↓ → Screen Lock (swipe up to unlock). Single Screen Preview keeps only one screen on. Put "Screen Switch" in the Quick Switch list to flip screens with the button.',
+    q: ['lock screen', 'unlock screen', 'front screen', 'switch screen', 'screen not responding', 'orientation'],
+    steps: [
+      { t: 'Swipe ↓ → Screen Lock to stop accidental taps (in a pocket or on the chest).', p: P.lock, b: 'gDown' },
+      { t: 'Unlock: swipe up on the touchscreen.', b: 'gUp' },
+      { t: 'Swipe ↓ → Settings → Single Screen Preview: only one screen on (saves battery).', p: P.single },
+      { t: 'Swipe ↓ → Orientation Lock: auto-rotate or locked.', p: P.orient }
+    ],
+    tags: 'screen lock unlock front rear switch selfie orientation rotate single touch' },
+
+  { id: 'voice', icon: '🗣️', title: 'Voice control (hands-free)', cat: 'Basics',
+    a: 'Swipe ↓ → Voice Control. English commands: "Start Recording", "Stop Recording", "Take Photo", "Shut Down". Perfect with gloves, on a chest mount or a bike.',
+    q: ['voice control', 'voice command', 'hands free record', 'say start recording'],
+    steps: [
+      { t: 'Swipe ↓ → tap Voice Control.', p: P.voice, b: 'gDown' },
+      { t: 'Say "Start Recording" clearly, close to the camera.' }
+    ],
+    tags: 'voice control command hands free speak gloves' },
+
+  { id: 'mic', icon: '🎙️', title: 'Use a DJI Mic or USB-C microphone', cat: 'Audio',
+    a: 'Open the USB-C cover (slide it down, then lift it off), plug the DJI Mic receiver in with its USB-C adapter — a mic icon appears. Any digital USB-C mic that supports 48 kHz/16-bit works. Set Gain in PRO → Audio. Wind Noise Reduction does not work with external mics.',
+    q: ['external mic', 'dji mic', 'microphone', 'better audio', 'wireless mic'],
+    steps: [
+      { t: 'Press the USB-C cover release, slide the cover down, lift it off.', b: 'usbRelease' },
+      { t: 'Power on and link the DJI Mic transmitter and receiver.' },
+      { t: 'Plug the receiver into the camera’s USB-C port (with the USB-C adapter). A mic icon appears.', b: 'usb' },
+      { t: 'Tap the parameters icon → PRO → Audio → Gain.', p: P.gain, b: 'tapParams' }
+    ],
+    notes: ['With the cover off the camera is NOT waterproof.'],
+    tags: 'mic microphone audio sound dji mic wireless external usb voice gain' },
+
+  { id: 'prerec', icon: '⏪', title: 'Pre-Rec & Loop Recording', cat: 'Shooting',
+    a: 'Swipe ↑ in Video mode → tap the upper-left corner. Pre-Rec saves the 5/10/15/30/60 s before you press record. Loop Recording keeps overwriting old footage at set intervals — like a dashcam.',
+    q: ['pre record', 'pre-rec', 'loop recording', 'dashcam mode', 'missed the moment'],
+    steps: [
+      { t: 'In Video mode swipe ↑ from the bottom edge.', b: 'gUp' },
+      { t: 'Tap the upper-left corner → Pre-Rec or Loop Recording → set the time.', p: P.prerec }
+    ],
+    notes: ['Pre-Rec keeps the card from filling up with waiting footage — great for wildlife or a friend’s jump.'],
+    tags: 'prerec pre-rec pre record loop recording dashcam moment buffer' },
+
+  { id: 'highlight', icon: '⭐', title: 'Mark highlights while filming', cat: 'Shooting',
+    a: 'While recording in Video or Slow Motion, press Quick Switch once to mark a highlight. You can also tap to mark during playback. Marks show in DJI Mimo — finding the best moments for the edit becomes fast.',
+    q: ['mark highlight', 'tag moment', 'best moment', 'highlight button'],
+    steps: [
+      { t: 'While recording: press the Quick Switch button once.', b: 'qs' },
+      { t: 'In playback: tap to mark highlights.', p: P.pbMark, b: 'tapPlay' }
+    ],
+    notes: ['Note the clip + reason in this app’s Trip log too.'],
+    tags: 'highlight mark tag moment best clip edit' },
+
+  { id: 'horizon', icon: '📐', title: 'Horizon calibration & level horizons', cat: 'Setup',
+    a: 'If footage leans even on HorizonBalancing/HorizonSteady, calibrate: swipe ↓ → Settings → Horizon Calibration, follow the prompts on a flat surface. Turn on Grid to frame level.',
+    q: ['horizon tilted', 'calibrate horizon', 'crooked video', 'level horizon'],
+    steps: [
+      { t: 'Place the camera on a flat, level surface.' },
+      { t: 'Swipe ↓ → Settings → Horizon Calibration → follow the prompts.', p: P.horizon, b: 'gDown' },
+      { t: 'Swipe ↓ → Settings → Grid → Grid.', p: P.grid }
+    ],
+    tags: 'horizon level tilt crooked calibrate calibration grid straight' },
+
+  { id: 'compress', icon: '🗜️', title: 'H.264 vs HEVC (Video Compression)', cat: 'Setup',
+    a: 'Swipe ↓ → Settings → Video Compression. Efficiency = HEVC (H.265): smaller files, needed for 10-bit D-Log M. Compatibility = H.264: plays on anything. Your GTX 1650 PC handles HEVC; keep Efficiency.',
+    q: ['h265', 'hevc', 'h264', 'file format video', 'video compression', 'files too big'],
+    steps: [{ t: 'Swipe ↓ → Settings → Video Compression → Efficiency or Compatibility.', p: P.compress, b: 'gDown' }],
+    notes: ['If a clip won’t play on Windows, install the "HEVC Video Extensions" or use VLC / your editor.'],
+    tags: 'hevc h265 h264 compression codec efficiency compatibility file size format' },
+
+  { id: 'mount', icon: '🧲', title: 'Attach & remove mounts (magnetic quick-release)', cat: 'Basics',
+    a: 'Press the camera down onto the quick-release adapter mount until both clips are firmly in the quick-release slots, then tighten the locking screw. To remove, press both clips. Adhesive base: clean the surface, press 10 s, wait 30 min before attaching the camera.',
+    q: ['mount camera', 'attach mount', 'remove from mount', 'adhesive mount', 'helmet mount'],
+    steps: [
+      { t: 'Wipe dust and sand out of the quick-release slots.', b: 'qrSlots' },
+      { t: 'Press the camera down onto the adapter until the clips click in; tighten the locking screw.' },
+      { t: 'To remove: press both clips of the adapter mount and lift.' }
+    ],
+    notes: ['Curved adhesive base: one-time use, clean curved surfaces only, apply at −10 to 40 °C.', 'A tripod needs a 1/4" adapter for the magnetic mount ⚠ (the camera has no thread).'],
+    tags: 'mount magnetic quick release adapter clip helmet chest adhesive tripod screw' },
+
+  { id: 'lenscover', icon: '🔍', title: 'Clean or replace the lens protective cover', cat: 'Care',
+    a: 'Clean the cover with water, a lens pen, blower or lens cloth. The cover screws off for replacement or ND filters — only when the camera is completely dry, and not too often (dust gets in).',
+    q: ['clean lens', 'scratched lens', 'replace lens cover', 'lens protector', 'smudge'],
+    steps: [
+      { t: 'Rinse or blow off grit first — wiping sand scratches.', b: 'lensCover' },
+      { t: 'Wipe with a lens cloth or lens pen.' },
+      { t: 'To replace: dry camera, unscrew the cover, screw the new one on tight (waterproofing!).', b: 'lensCover' }
+    ],
+    tags: 'lens cover clean replace scratch smudge protective glass filter' },
+
+  { id: 'webcam', icon: '🖥️', title: 'Use as a webcam', cat: 'Connect & transfer',
+    a: 'Power on, connect to the computer via USB-C → on the camera tap Webcam. Set exposure, white balance and FOV with the icon on the right. Press Shutter/Record to record meanwhile.',
+    q: ['webcam', 'video call', 'zoom meeting camera', 'stream from pc'],
+    steps: [
+      { t: 'Connect to the computer with USB-C.', b: 'usb' },
+      { t: 'Tap Webcam on the camera pop-up.', p: P.usbCam }
+    ],
+    tags: 'webcam pc meeting call stream usb' },
+
+  { id: 'datetime', icon: '🕒', title: 'Set date & time (match the a6700)', cat: 'Setup',
+    a: 'Swipe ↓ → Settings → Date and Time. Set it to the same time as your a6700 (Mimo also syncs from the phone ⚠), so clips from both cameras sort together on the PC timeline.',
+    q: ['set date', 'set time', 'wrong date', 'sync clock', 'timecode'],
+    steps: [
+      { t: 'Swipe ↓ → Settings → Date and Time.', p: P.date, b: 'gDown' },
+      { t: 'Optional for multi-camera editing: Settings → Timecode.', p: P.timecode }
+    ],
+    tags: 'date time clock sync timecode sort multi camera' },
+
+  { id: 'gps', icon: '📍', title: 'GPS / location on clips', cat: 'Setup',
+    a: 'The Action 4 has no GPS inside. Speed/location data needs the Osmo Action GPS Bluetooth Remote Controller (accessory). Free alternative: tap "Add GPS" in this app’s Trip log for each spot.',
+    q: ['gps', 'location tag', 'geotag', 'speed overlay'],
+    steps: [{ t: 'Open Trip log → Add GPS for each place you film.' }],
+    tags: 'gps location geotag remote speed map' },
+
+  { id: 'delete', icon: '🗑️', title: 'Delete clips on the camera', cat: 'Files & card',
+    a: 'Tap the playback icon (left side), swipe to the clip, tap the delete icon ⚠ and confirm. To wipe everything use Format.',
+    q: ['delete video', 'delete photo', 'remove clip', 'erase file'],
+    steps: [
+      { t: 'Tap the playback icon on the left of the screen.', p: P.pbDel, b: 'tapPlay' },
+      { t: 'Pick the clip → tap delete ⚠ → confirm.' },
+      { t: 'Back to live view: swipe from the right edge.', p: P.pbBack }
+    ],
+    tags: 'delete remove erase clip file photo video playback trash' }
+  ];
+
+  const fixes = [
+  { id: 'f-noplay', icon: '🎞️', title: 'Clips stutter or won’t play on the PC',
+    a: 'Clips are HEVC (Efficiency). Install the Windows "HEVC Video Extensions" or play in VLC; in your editor use hardware decoding (the GTX 1650 decodes HEVC). For old devices switch Video Compression to Compatibility (H.264). 4K 120fps clips are heavy — make proxies.',
+    causes: ['HEVC codec missing', 'Very high resolution/frame rate', 'Playing straight from the camera over USB'],
+    fixes: [{ t: 'Copy to the PC drive first, then play.' }, { t: 'Switch to H.264 if needed: Settings → Video Compression → Compatibility.', p: P.compress }],
+    q: ['video not playing', 'choppy playback', 'stutter on pc', 'cant open file', 'hevc not supported'], tags: 'play playback pc stutter choppy hevc h265 codec open file' },
+
+  { id: 'f-flicker', icon: '💡', title: 'Flicker or bands under lights',
+    a: 'India runs on 50 Hz: use 25/50/100fps, never 30/60/120 indoors. In PRO set manual shutter 1/50 or 1/100. Turn OFF "EIS Priority in Low Light" — it disables anti-flicker. Slow Motion 120/240fps will always flicker under tube lights.',
+    causes: ['NTSC frame rates (30/60/120) under 50 Hz lights', 'EIS Priority in Low Light on', 'Fast auto shutter'],
+    fixes: [{ t: 'Resolution & frame rate → 25 or 50fps.', p: P.res }, { t: 'EIS Priority in Low Light → Off.', p: P.eisLL }, { t: 'PRO → Exposure → Manual → 1/50 or 1/100.', p: P.expo }],
+    q: ['flicker', 'banding lights', 'stripes on video', 'lights flashing in video'], tags: 'flicker banding bands lights led tube indoor 50hz stripes' },
+
+  { id: 'f-card', icon: '⚠️', title: 'Card error, LED off, "no microSD"',
+    a: 'Status LED off = microSD problem: no card, card full, or card error. Re-seat the card, back it up and Format in camera. Use a U3/V30 card — slow cards stop recording at high bitrates.',
+    causes: ['Card full', 'Slow or fake card', 'Card formatted on PC / corrupted'],
+    fixes: [{ t: 'Re-insert the card (push to eject, push in until it clicks).', b: 'card' }, { t: 'Back up, then Format in camera.', p: P.format }],
+    q: ['card error', 'no sd card', 'recording stopped', 'card full', 'led off'], tags: 'card error microsd full slow format led off stopped' },
+
+  { id: 'f-hot', icon: '🔥', title: 'Camera gets hot / stops recording',
+    a: 'High resolution, high frame rate and long takes in sun with no airflow heat any action cam ⚠. Turn on Scrn Off When Rec, use shorter clips, lower to 4K 50 or 2.7K, keep it out of direct sun between takes, and moving air (bike/walking) cools it.',
+    causes: ['4K 100/120fps long takes', 'Sitting still in sun', 'Wi-Fi/Mimo live view on', 'Screen on all the time'],
+    fixes: [{ t: 'Settings → Scrn Off When Rec.', p: P.scrOff }, { t: 'Lower resolution/frame rate.', p: P.res }, { t: 'Disconnect Mimo when not needed.' }],
+    q: ['overheating', 'camera hot', 'stops recording heat', 'temperature warning'], tags: 'hot heat overheat overheating temperature stop warning' },
+
+  { id: 'f-fog', icon: '🌫️', title: 'Fog inside the lens cover',
+    a: 'Moisture got inside when the cover was changed or the camera went from cold to warm. Let it dry naturally (open, in a warm dry room); only change the cover when everything is dry. Before going from cold to warm, seal the camera in a zip bag.',
+    causes: ['Cover changed when damp', 'Cold → warm room', 'Sealed humid air'],
+    fixes: [{ t: 'Remove the cover in a dry place, let both sides dry, refit.', b: 'lensCover' }],
+    q: ['lens fog', 'condensation', 'misty image', 'foggy lens'], tags: 'fog condensation mist misty humid lens cover wet' },
+
+  { id: 'f-muffled', icon: '🔇', title: 'Sound muffled after water / rain',
+    a: 'Water sits on the mic membranes. Shake gently, let it dry naturally. Never use a hair dryer — hot air can rupture the mic and breathable membranes and the camera is no longer waterproof.',
+    causes: ['Water on microphone membranes'], fixes: [{ t: 'Rinse (after sea), shake gently, air-dry.', b: 'mic2' }],
+    q: ['muffled audio', 'sound bad after swimming', 'water in mic'], tags: 'muffled sound audio water mic microphone wet' },
+
+  { id: 'f-wind', icon: '🌬️', title: 'Wind noise',
+    a: 'Turn on Wind Noise Reduction (PRO → Audio) — built-in mics only. On ridges, shield the camera with your body or use a DJI Mic with its windscreen.',
+    causes: ['Wind Noise Reduction off', 'External mic without windscreen'], fixes: [{ t: 'PRO → Audio → Wind Noise Reduction On.', p: P.wind }],
+    q: ['wind noise', 'windy audio', 'audio bad outdoors'], tags: 'wind noise audio sound windy mic' },
+
+  { id: 'f-touch', icon: '👆', title: 'Touchscreen not responding',
+    a: 'Underwater the screens don’t work (use the buttons). The screen may be locked (swipe up to unlock). Only one screen works at a time — if you touched the front one, the rear is locked. Wet screens still work above water; wipe them.',
+    causes: ['Underwater', 'Screen Lock on', 'Other screen in use', 'Gloves'],
+    fixes: [{ t: 'Swipe up on the screen to unlock.', b: 'gUp' }, { t: 'Use Voice Control with gloves.', p: P.voice }],
+    q: ['screen not working', 'touch not responding', 'cant tap screen', 'screen locked'], tags: 'touch screen not working locked unresponsive underwater gloves' },
+
+  { id: 'f-battery', icon: '🪫', title: 'Battery drains fast (cold, 4K)',
+    a: 'DJI’s 160 min is for 1080p/24fps, screen off, Wi-Fi off. 4K 50fps with the screen on is much less ⚠. Turn on Scrn Off When Rec and Single Screen Preview, disconnect Mimo, keep the battery warm, and carry a power bank or spare batteries.',
+    causes: ['Cold', 'Both screens on', 'Wi-Fi/Mimo connected', 'High frame rates'],
+    fixes: [{ t: 'Settings → Scrn Off When Rec.', p: P.scrOff }, { t: 'Settings → Single Screen Preview.', p: P.single }, { t: 'Settings → Auto Power Off (short).', p: P.autoOff }],
+    q: ['battery drain', 'battery dies fast', 'battery life', 'battery cold'], tags: 'battery drain dies fast life cold power runtime' },
+
+  { id: 'f-tilt', icon: '↘️', title: 'Horizon is crooked',
+    a: 'HorizonSteady/Balancing only work at 16:9 and ≤60fps (HorizonSteady only at 1080p/2.7K). At 4:3 or 100+fps they are not available. Calibrate the horizon if it is off even with them on.',
+    causes: ['4:3 or high frame rate selected', 'Calibration off', 'Mounted crooked'],
+    fixes: [{ t: 'Choose 16:9 ≤60fps, then EIS → HorizonBalancing / HorizonSteady.', p: P.eis }, { t: 'Settings → Horizon Calibration.', p: P.horizon }],
+    q: ['horizon crooked', 'video tilted', 'not level'], tags: 'horizon crooked tilt tilted level steady balancing' },
+
+  { id: 'f-greyed', icon: '🚫', title: 'An option is greyed out',
+    a: 'Many options depend on resolution and frame rate: no EIS in Slow Motion/Timelapse; horizon modes need 16:9 ≤60fps; Ultra Wide (155°) needs stabilization off and ≤4K 60fps; some FOVs are not available at certain frame rates; 10-bit needs D-Log M + HEVC.',
+    causes: ['Resolution/frame-rate restriction'], fixes: [{ t: 'Lower the frame rate or change aspect ratio, then try again.', p: P.res }],
+    q: ['option greyed out', 'cant select rocksteady', 'ultra wide not available', 'setting disabled'], tags: 'greyed grey disabled unavailable option fov eis rocksteady ultra wide' },
+
+  { id: 'f-slowmo-audio', icon: '🔈', title: 'Slow-motion clip has no sound',
+    a: 'Normal: slow-motion videos have no audio track. The audio is saved as a separate file with the same name/path — copy it from the card on the PC.',
+    causes: ['By design'], fixes: [{ t: 'Copy the card folder to the PC and look for the separate audio file.' }],
+    q: ['slow motion no sound', 'no audio slowmo'], tags: 'slow motion audio sound missing no' },
+
+  { id: 'f-mimo', icon: '📵', title: 'Can’t connect to DJI Mimo',
+    a: 'Turn on both Wi-Fi and Bluetooth on the phone, update DJI Mimo, then on the camera: swipe ↓ → Settings → Wireless Connection → reset connection.',
+    causes: ['Wi-Fi or Bluetooth off', 'Old app', 'Stored connection conflict'],
+    fixes: [{ t: 'Settings → Wireless Connection → Reset Connection.', p: P.wireless }],
+    q: ['mimo not connecting', 'app wont connect', 'cannot pair'], tags: 'mimo app connect pair wifi bluetooth reset' },
+
+  { id: 'f-soft', icon: '🌁', title: 'Footage looks soft or blurry',
+    a: 'Most often a dirty lens cover. Also: closer than 40 cm (closest focus 0.4 m), digital zoom, or low-light motion blur (turn on EIS Priority in Low Light outdoors).',
+    causes: ['Smudged/scratched lens cover', 'Subject closer than 0.4 m', 'Digital zoom', 'Dim light'],
+    fixes: [{ t: 'Clean the lens protective cover.', b: 'lensCover' }, { t: 'Zoom back to 1.0x.', b: 'zoom' }, { t: 'EIS Priority in Low Light (outdoors).', p: P.eisLL }],
+    q: ['blurry video', 'soft footage', 'not sharp', 'hazy'], tags: 'blur blurry soft sharp hazy smudge focus' },
+
+  { id: 'f-fisheye', icon: '🐟', title: 'Fisheye / stretched edges',
+    a: 'The lens is 155°. Choose FOV Standard (Dewarp) or Narrow for people and buildings, keep faces away from the frame edges, and keep the horizon in the middle.',
+    causes: ['Ultra Wide / Wide FOV', 'Subject near the frame edge'], fixes: [{ t: 'FOV → Standard (Dewarp).', p: P.fov }],
+    q: ['fisheye', 'distorted', 'curved horizon', 'stretched face'], tags: 'fisheye distortion curved stretched wide dewarp' }
+  ];
+
+  const checklists = [
+  { id: 'cl-oa4-pretrip', icon: '🎒', title: 'Before the trip (Action 4)', items: [
+    'Battery 100% (charged at room temperature)', 'Spare battery / battery case charged', 'microSD backed up → formatted IN CAMERA', 'Firmware up to date (DJI Mimo)',
+    'Date and time match the a6700', 'Custom modes C1–C5 saved & written in My camera', 'Quick Switch list set', 'Video Compression = Efficiency (HEVC)',
+    'Lens protective cover clean & tight · lens cloth packed', 'Mounts: adapter, locking screw, chest strap / extension rod', 'USB-C PD cable + power bank', 'D-Log M LUT on the PC' ] },
+  { id: 'cl-oa4-water', icon: '🌊', title: 'Before water', items: [
+    'Battery cover locked — red marks NOT visible', 'USB-C cover clean and closed', 'Lens protective cover screwed tight', 'No Lens Hood fitted',
+    'Quick Switch modes set (screens don’t work underwater)', 'Sounds / voice prompt on', 'Max 18 m without case (button stops below 14 m)', 'Floating handle or wrist strap',
+    'After sea: fresh-water rinse, air-dry, no hair dryer' ] },
+  { id: 'cl-oa4-daily', icon: '🌙', title: 'Every evening (Action 4)', items: [
+    'Charge battery (5–40 °C)', 'Copy clips to phone (OTG) or check card space', 'Wipe lens cover', 'Clean sand out of quick-release slots',
+    'Trip log: place, best clips, highlights', 'Battery warm overnight (cold)' ] }
+  ];
+
+  const glossary = [
+    ['D-Log M', 'DJI’s flat log colour mode with wider dynamic range and 10-bit colour. Must be graded (start with DJI’s D-Log M → Rec.709 LUT).'],
+    ['10-bit', '1024 tones per colour channel — smooth skies when grading. On the Action 4 only with D-Log M and HEVC.'],
+    ['HEVC / H.264', 'Video codecs. HEVC (H.265, "Efficiency") = smaller files. H.264 ("Compatibility") = plays everywhere.'],
+    ['EIS', 'Electronic Image Stabilization — the camera crops and shifts each frame to remove shake.'],
+    ['RockSteady', 'DJI’s standard EIS: smooth but keeps natural motion. Good for POV.'],
+    ['RockSteady+', 'Stronger stabilization, crops more off the edges.'],
+    ['HorizonBalancing', 'Keeps the horizon level for tilts up to 45°. 16:9 at 1080p/2.7K/4K, 60fps or below.'],
+    ['HorizonSteady', 'Locks a level horizon through a full 360° roll. 16:9 at 1080p/2.7K, 60fps or below.'],
+    ['FOV', 'Field of view: Narrow, Standard (Dewarp = no fisheye), Wide, Ultra Wide (155°, stabilization off).'],
+    ['4:3 vs 16:9', '4:3 uses the full sensor (3840×2880): crop to 16:9 or 9:16 later. 16:9 needed for horizon modes and 100/120fps.'],
+    ['Slow Motion 4× / 8×', '120fps or 240fps played back at normal speed. No EIS, no audio track (separate audio file).'],
+    ['Hyperlapse vs Timelapse', 'Hyperlapse: camera moving (car, walking), stabilized. Timelapse: camera still on a tripod, one frame per interval.'],
+    ['Pre-Rec', 'Keeps recording a buffer; when you press record it saves the last 5–60 s before the press.'],
+    ['Loop Recording', 'Keeps overwriting the oldest footage — dashcam style.'],
+    ['SnapShot', 'Camera off → hold Shutter/Record → it powers on and records instantly.'],
+    ['Quick Switch (QS)', 'The side button: hold = power, press = next mode from your list, press while recording = highlight.'],
+    ['Custom Mode', 'Up to 5 saved setups (C1–C5).'],
+    ['OTG', 'Connect the camera straight to an Android phone by USB-C cable to copy files.'],
+    ['IP68 / 18 m', 'Waterproof to 18 m with all covers closed; 60 m with the waterproof case.'],
+    ['U3 / V30', 'microSD speed ratings. The Action 4 needs at least U3 (≈ V30).'],
+    ['Bitrate (Mbps)', 'Data per second. Action 4 max 130 Mbps ≈ 1 GB per minute.'],
+    ['LUT', 'A colour lookup table that converts log footage (D-Log M) to normal colour in one step.']
+  ];
+
+  OA4.KB = { presets, howto, fixes, checklists, glossary, scenes: [] };
+})();
+
+;
+/* DJI Osmo Action 4 calculators + direct answers for number questions.
+   Official numbers (DJI spec page / manual v1.2): max bitrate 130 Mbps, battery 1770 mAh · 3.85 V · 6.8 Wh,
+   160 min at 1080p/24fps with RockSteady on, Wi-Fi off, screen off (reference only), 80% in ~18 min / full ~49 min with a 30 W charger,
+   timelapse output 30fps, intervals 0.5–40 s. DJI publishes no per-mode bitrate table — use "Measure your bitrate". */
+(function () {
+  const OA4 = window.OA4 = window.OA4 || {};
+  const MAX_MBPS = 130, BATT_WH = 6.8, REF_MIN = 160;
+  const usable = gb => gb * 0.93; // marketing GB → formatted capacity
+  const minutesOn = (gb, mbps) => usable(gb) * 1000 * 8 / mbps / 60;
+  const fmtMin = m => !isFinite(m) ? '∞' : m >= 60 ? `${Math.floor(m / 60)} h ${Math.round(m % 60)} min` : `${Math.round(m)} min`;
+  const CARDS = [64, 128, 256, 512];
+  const RATES = [
+    { label: '130 Mbps — DJI maximum (worst case)', mbps: 130 },
+    { label: '100 Mbps', mbps: 100 }, { label: '80 Mbps', mbps: 80 }, { label: '60 Mbps', mbps: 60 }, { label: '40 Mbps', mbps: 40 }
+  ];
+  const PHOTO_MB = { 'JPEG (~10 MP)': 4.5, 'JPEG+RAW': 25 }; // ⚠ approximate file sizes
+  function cardTable(gb) { return RATES.map(r => ({ ...r, t: fmtMin(minutesOn(gb, r.mbps)) })); }
+  function measure(fileMB, seconds) { return seconds > 0 ? fileMB * 8 / seconds : 0; }
+  function cardPlan(gb, minPerDay, mbps, photosPerDay, photoType) {
+    const vidGB = minPerDay * 60 * mbps / 8 / 1000, phGB = photosPerDay * (PHOTO_MB[photoType] || 4.5) / 1000, day = vidGB + phGB;
+    return { vidGB, phGB, day, days: day > 0 ? usable(gb) / day : Infinity };
+  }
+  function powerbank(mah, eff = 0.6) { const wh = mah * 3.7 / 1000; return { wh, charges: wh * eff / BATT_WH }; }
+  function timelapse(intervalS, durationMin) {
+    const frames = Math.floor(durationMin * 60 / intervalS);
+    return { frames, clipS: frames / 30 };
+  }
+  function timelapseFor(intervalS, clipS) { return { realMin: clipS * 30 * intervalS / 60 }; }
+  const INTERVALS = [0.5, 1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40];
+  const DURATIONS = [[5, '5 min'], [10, '10 min'], [20, '20 min'], [30, '30 min'], [60, '1 h'], [120, '2 h'], [180, '3 h'], [300, '5 h']];
+
+  function direct(q) {
+    const s = q.toLowerCase();
+    const num = re => { const m = s.match(re); return m ? parseFloat(m[1]) : null; };
+    if (/(minute|hour|how long|how much).*(record|video|card)|card.*(minute|hour)/.test(s) && !/charg/.test(s)) {
+      const gb = num(/(\d{2,3})\s*gb/) || 128;
+      return { html: `<b>Video on a ${gb} GB microSD:</b><ul>${cardTable(gb).slice(0, 4).map(r => `<li>${r.label}: <b>${r.t}</b></li>`).join('')}</ul><span class="small muted">DJI gives only the 130 Mbps maximum. The camera shows the real remaining time on its screen.</span>`, go: 'tools/card' };
+    }
+    if (/(how many|charges?).*(power ?bank)|power ?bank.*(\d{4,5})/.test(s)) {
+      const mah = num(/(\d{4,5})\s*mah/) || 10000; const r = powerbank(mah);
+      return { html: `A <b>${mah} mAh</b> power bank ≈ <b>${r.charges.toFixed(1)} full Action 4 battery charges</b> (6.8 Wh battery, ~60% efficiency).`, go: 'tools/battery' };
+    }
+    if (/(battery|runtime).*(last|how long|minutes|hours)|how long.*battery/.test(s)) {
+      return { html: `DJI: up to <b>160 min</b> per battery at 1080p/24fps, RockSteady on, Wi-Fi off, screen off (reference). 4K 50fps with the screen on is much shorter ⚠. Charging: <b>80% in ~18 min</b>, full in ~49 min with a 30 W USB-C PD charger.`, go: 'tools/battery' };
+    }
+    if (/(sunrise|sunset|golden hour|moon ?rise|moon ?phase|moonset)/.test(s) && !/setting/.test(s)) {
+      return { html: 'Open <b>Tools → Sun & Moon</b>: it uses your phone GPS (works without network) to show sunrise, golden/blue hour, moonrise and moon phase.', go: 'tools/sun' };
+    }
+    return null;
+  }
+
+  OA4.Calc = { MAX_MBPS, BATT_WH, REF_MIN, CARDS, RATES, PHOTO_MB, INTERVALS, DURATIONS, cardTable, measure, cardPlan, powerbank, timelapse, timelapseFor, fmtMin, minutesOn };
+  OA4.direct = direct;
+})();
+
+;
+/* Camera registry — one entry per camera. app.js reads everything camera-specific from here.
+   store: localStorage prefix for per-camera data (favourites, ticks, My camera). a6700 keeps its original
+   'a6700:' prefix so data saved before multi-camera support is still there. */
+(function () {
+  const a6700 = {
+    id: 'a6700', store: 'a6700:', name: 'Sony a6700', short: 'a6700', icon: '📷', maker: 'Sony',
+    title: "Wary's a6700 Guide", kw: /\b(a6700|sony|sigma|alpha|16-300|s-?log ?3|s-?cinetone)\b/i,
+    KB: window.KB, MENU: window.MENU, PARTS: window.PARTS, Diagrams: window.Diagrams, viewFor: window.viewFor,
+    menuStyle: 'sony', menuLabel: 'Menu explorer', menuSub: "The camera's MENU, offline", menuDefault: '2/0',
+    dialLabel: 'Dials', diagViews: [['rear', 'Back'], ['top', 'Top'], ['wheel', 'Wheel']],
+    kit: 'Sony a6700 (ILCE-6700) · Sigma 16-300 mm F3.5-6.7 DC OS | C (67 mm, 615 g, zoom lock, splash-resistant) · Lexar 128 GB SDXC UHS-II V60 (OK for XAVC HS/S, not XAVC S-I) · K&F 67 mm VND2-32 + CPL · Tripod',
+    sweet: [['p/sweet-photo', '📷', 'Photo sweet spot', 'Dial: Still → 1'], ['p/sweet-video', '🎥', 'Video sweet spot', 'Dial: Movie → 1']],
+    wizard: {
+      photo: [['sweet-photo', '✨', 'Anything / everyday'], ['landscape', '🏔️', 'Mountains, sunrise, scenery'], ['astro', '🌌', 'Stars / Milky Way'], ['startrails', '💫', 'Star trails'], ['moon', '🌕', 'Moon'], ['wildlife', '🦅', 'Animals & birds'], ['people', '🧑', 'People / portraits'], ['waterfall', '🌊', 'Waterfall / river'], ['snow', '❄️', 'Snow / glacier'], ['lowlight', '🛕', 'Indoor / temple / dark'], ['timelapse', '⏱️', 'Time-lapse']],
+      video: [['sweet-video', '✨', 'Everyday travel video'], ['walkntalk', '🚶', 'Talking to camera / selfie'], ['cinematic', '🎬', 'Cinematic tripod B-roll'], ['slowmo', '🐢', 'Slow motion'], ['vertical', '📱', 'Reels / vertical'], ['lowlight', '🛕', 'Night / indoor'], ['slog3', '🎞️', 'High-contrast sunrise (S-Log3)'], ['timelapse', '⏱️', 'Time-lapse']]
+    },
+    askEx: ['Milky Way settings', 'delete all files from one date', 'best vlog settings', 'how long exposure at 24mm stars', 'video flicker under lights', 'how many minutes on my card', 'snow looks grey', 'how to charge with power bank', 'what is S-Log3'],
+    askHint: 'e.g. <i>“stars”</i>, <i>“delete date”</i>, <i>“vlog settings”</i>, <i>“battery cold”</i>',
+    askPh: 'Ask: milky way settings, delete by date…',
+    hello: 'Ask me anything about your a6700, Sigma 16-300 and Lexar card — I answer offline from this guide. 👇',
+    toolsSub: 'Stars · card · sun & moon',
+    tools: [['tools/star', '✨', 'Star exposure (NPF / 500 rule)', 'Longest shutter before stars trail'], ['tools/sun', '🌅', 'Sun, moon & Milky Way times', 'GPS, works without network'], ['tools/card', '💽', 'Card space planner', 'Minutes & photos on 128 GB'], ['tools/time', '⏱️', 'Time-lapse', 'Shots, real time, card use'], ['tools/nd', '🟣', 'Variable ND shutter', 'K&F ND2–32 = 1–5 stops'], ['tools/battery', '🔋', 'Power bank planner', 'How many NP-FZ100 charges']],
+    mycam: { tip: 'Check your current buttons: MENU → Setup → Operation Customize → Custom Key/Dial Set. Write them here so you never forget.',
+      fields: [['fwBody', 'Body firmware', '2.00'], ['fwLens', 'Lens firmware', '01'], ['c1s', 'C1 (Still)'], ['c2s', 'C2 (Still)'], ['c3s', 'C3 (Still)'], ['c1m', 'C1 (Movie)'], ['c2m', 'C2 (Movie)'], ['c3m', 'C3 (Movie)'], ['afon', 'AF-ON'],
+        ['s1', 'Still dial 1', 'Everyday Photo'], ['s2', 'Still dial 2', 'Milky Way'], ['s3', 'Still dial 3', 'Wildlife 300 mm'], ['m1', 'Movie dial 1', 'Everyday Video'], ['m2', 'Movie dial 2', 'Cinematic tripod'], ['m3', 'Movie dial 3', 'Low-light handheld']] },
+    clipHint: 'C0045, C0051', glossSub: 'What is ISO, NPF, 10-bit, S-Log3…', clSub: 'Trip · daily · cold · habits',
+    accuracy: "Button positions, menu tree, menu paths, card limits and recording times come from Sony's official ILCE-6700 Help Guide and Sigma's lens page. Items marked ⚠ are not confirmed there — check on your camera. Shooting values (e.g. ISO for stars) are starting points, not rules.",
+    mapNote: "Illustration drawn from Sony's official “Names of parts” diagrams for the ILCE-6700 — positions match, shapes simplified.",
+    menuNote: "Tree transcribed from Sony's ILCE-6700 Help Guide “Finding functions from MENU”. Some items appear only in Still or Movie mode (📷/🎥)."
+  };
+
+  const O = window.OA4 || {};
+  const oa4 = {
+    id: 'oa4', store: 'oa4:', name: 'DJI Osmo Action 4', short: 'Action 4', icon: '🎬', maker: 'DJI',
+    title: "Wary's Action 4 Guide", kw: /\b(dji|osmo|action ?4|action ?cam(era)?|gopro|rocksteady|d-?log ?m|mimo|horizon ?steady|hyperlapse)\b/i,
+    KB: O.KB, MENU: O.MENU, PARTS: O.PARTS, Diagrams: O.Diagrams, viewFor: O.viewFor, Calc: O.Calc, direct: O.direct,
+    menuStyle: 'dji', menuLabel: 'Screen map', menuSub: 'Every swipe & tap menu, offline', menuDefault: '0/0',
+    dialLabel: 'Shooting mode', diagViews: [['rear', 'Back · gestures'], ['front', 'Front'], ['side', 'QS / USB side'], ['battery', 'Battery & bottom']],
+    kit: 'DJI Osmo Action 4 · 1/1.3-inch sensor · f/2.8 fixed-focus lens, 155° FOV (focus 0.4 m–∞) · 1770 mAh Extreme Battery (6.8 Wh) · microSD up to 512 GB (U3/V30) · waterproof 18 m (60 m with case) · 145 g',
+    sweet: [['p/sweet-video', '🎥', 'Video sweet spot', 'Save as Custom Mode C1'], ['p/sweet-photo', '📷', 'Photo sweet spot', 'Save as Custom Mode C2']],
+    wizard: {
+      photo: [['sweet-photo', '✨', 'Anything / everyday photo'], ['vertical', '📱', 'Vertical for Reels'], ['timelapse', '☁️', 'Clouds / sunset timelapse'], ['lowlight', '🌃', 'Night / indoor']],
+      video: [['sweet-video', '✨', 'Everyday travel video'], ['pov-trek', '🥾', 'Trek POV — chest / head'], ['vlog-selfie', '🤳', 'Talking to camera / selfie'], ['slowmo', '🐢', 'Slow motion'], ['hyperlapse', '🚗', 'Hyperlapse from a car / walking'], ['timelapse', '☁️', 'Timelapse on a tripod'], ['water', '🌊', 'Water / river / swimming'], ['snow', '❄️', 'Snow & cold'], ['moto', '🏍️', 'Bike / motorbike / car mount'], ['lowlight', '🌃', 'Night / indoor / temple'], ['vertical', '📱', 'Reels / vertical'], ['dlogm', '🎞️', 'High-contrast sunrise (D-Log M)'], ['cinematic-nd', '🎬', 'Cinematic motion blur (ND)']]
+    },
+    askEx: ['best video settings', 'trek chest mount', 'horizon tilted', 'how many minutes on my card', 'flicker under lights', 'how to copy to phone', 'underwater settings', 'what is D-Log M', 'battery how long'],
+    askHint: 'e.g. <i>“pov chest”</i>, <i>“format card”</i>, <i>“slow motion”</i>, <i>“underwater”</i>',
+    askPh: 'Ask: chest mount settings, format card…',
+    hello: 'Ask me anything about your DJI Osmo Action 4 — mounts, modes, water, battery — I answer offline from this guide. 👇',
+    toolsSub: 'Card · battery · timelapse · ND',
+    tools: [['tools/card', '💽', 'microSD space planner', 'Minutes per card + measure your bitrate'], ['tools/battery', '🔋', 'Battery & power bank', '160 min reference · charges per bank'], ['tools/time', '⏱️', 'Timelapse length', 'DJI intervals → clip length'], ['tools/nd', '🟣', 'ND filter & shutter', 'Motion blur at 1/100'], ['tools/sun', '🌅', 'Sun, moon & Milky Way times', 'GPS, works without network']],
+    mycam: { tip: 'Write down what you saved in C1–C5 and your Quick Switch list (swipe ↓ → Quick Switch).',
+      fields: [['fw', 'Firmware (Settings → Device Info)', ''], ['card', 'microSD card', 'e.g. Lexar 1066x 128 GB'], ['c1', 'Custom Mode C1', 'Everyday video'], ['c2', 'Custom Mode C2', 'Photo'], ['c3', 'Custom Mode C3', 'Trek POV'], ['c4', 'Custom Mode C4', 'D-Log M'], ['c5', 'Custom Mode C5', 'Night'],
+        ['qs', 'Quick Switch list', 'C1 · Slow Motion · Hyperlapse · Photo'], ['snap', 'SnapShot mode', 'Video'], ['mounts', 'Mounts & accessories', 'chest strap, extension rod…'], ['batts', 'Batteries', '1']] },
+    clipHint: 'DJI_0045, DJI_0051', glossSub: 'What is D-Log M, RockSteady, HorizonSteady…', clSub: 'Trip · water · every evening',
+    accuracy: "Parts, buttons, gestures, menu names, modes, frame rates, stabilization limits, battery and charging figures come from the DJI Osmo Action 4 User Manual v1.2 and DJI's official spec page. Items marked ⚠ are not stated there (or depend on firmware) — check on your camera. Settings values are starting points, not rules.",
+    mapNote: 'Simplified drawings. The parts and the side each one is on follow the “Overview” figure in DJI’s Osmo Action 4 User Manual v1.2; exact shapes and spacing are approximate.',
+    menuNote: 'The Action 4 has no MENU button: each tab here is a swipe or tap on the touchscreen. Transcribed from DJI’s User Manual v1.2 “Operating the Touchscreen”. Later firmware may add items.'
+  };
+
+  window.CAMS = { a6700, oa4 };
+  window.CAM_ORDER = ['a6700', 'oa4'];
+})();
+
+;
 /* Offline "Ask" engine: BM25 over the knowledge base + synonym expansion + typo tolerance
    + direct calculators for number questions. No network, no model. */
 (function () {
-  const STOP = new Set('a an the is are am i my me to of for in on at and or how do does what which should can could would with my your it this that when where why be get set setting settings camera sony a6700 want please tell show best good use using way'.split(' '));
+  const STOP = new Set('a an the is are am i my me to of for in on at and or how do does what which should can could would with my your it this that when where why be get set setting settings camera sony a6700 dji osmo want please tell show best good use using way'.split(' '));
   const SYN = {
     astro: 'astro astrophotography star stars milky galaxy nightsky nakshatra tare cosmos',
     delete: 'delete remove erase trash del clear discard',
@@ -1858,7 +2892,18 @@ window.MENU = [
     filter: 'filter nd vnd cpl polarizer polariser',
     night: 'night dark',
     badminton: 'badminton shuttle shuttlecock racket racquet',
-    football: 'football soccer futbol'
+    football: 'football soccer futbol',
+    dlog: 'dlogm dlog',
+    stab: 'stabilization stabilisation stabilizer eis rocksteady smooth shaky jello gimbal',
+    horizon: 'horizon level tilt tilted crooked horizonsteady horizonbalancing',
+    pov: 'pov chest helmet head handlebar mount strap',
+    water: 'underwater swim swimming snorkel dive diving waterproof sea beach',
+    mimo: 'mimo app',
+    quickswitch: 'quickswitch qs',
+    fov: 'fov dewarp fisheye distortion distorted ultrawide',
+    hyper: 'hyperlapse',
+    transfer: 'transfer copy otg download',
+    prerec: 'prerec loop dashcam'
   };
   const SYNMAP = {};
   for (const k in SYN) SYN[k].split(' ').forEach(w => { (SYNMAP[w] = SYNMAP[w] || new Set()).add(k); });
@@ -1874,7 +2919,8 @@ window.MENU = [
   function tok(s) {
     return String(s).toLowerCase().replace(/milky way/g, 'milky').replace(/night sky/g, 'nightsky').replace(/time[- ]lapse/g, 'timelapse')
       .replace(/slow[- ]?mo(tion)?/g, 'slowmo').replace(/s-?log ?3/g, 'slog3').replace(/b-?roll/g, 'broll').replace(/power bank/g, 'powerbank')
-      .replace(/low[- ]light/g, 'lowlight').replace(/sweet spot/g, 'sweet').replace(/[^a-z0-9&]+/g, ' ').split(' ').filter(w => w && !STOP.has(w));
+      .replace(/low[- ]light/g, 'lowlight').replace(/sweet spot/g, 'sweet')
+      .replace(/d-?log[- ]?m(?![a-z])/g, 'dlogm').replace(/quick[- ]switch/g, 'quickswitch').replace(/pre[- ]rec(ord(ing)?)?/g, 'prerec').replace(/ultra[- ]wide/g, 'ultrawide').replace(/horizon ?steady/g, 'horizonsteady').replace(/horizon ?balancing/g, 'horizonbalancing').replace(/rock ?steady\+?/g, 'rocksteady').replace(/[^a-z0-9&]+/g, ' ').split(' ').filter(w => w && !STOP.has(w));
   }
   function lev(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -1892,13 +2938,18 @@ window.MENU = [
   }
 
   let DOCS = [], DF = {}, AVG = 1, VOCAB = [];
-  function build() {
+  const CACHE = new Map();
+  function use(KB) {
+    if (!CACHE.has(KB)) { DOCS = []; DF = {}; AVG = 1; VOCAB = []; build(KB); CACHE.set(KB, { DOCS, DF, AVG, VOCAB }); }
+    ({ DOCS, DF, AVG, VOCAB } = CACHE.get(KB));
+  }
+  function build(KB) {
     const all = [];
     KB.presets.forEach(p => all.push({ kind: 'preset', item: p, title: p.title, f: [[p.title, 3], [(p.q || []).join(' '), 3], [p.tags || '', 2], [p.sub + ' ' + p.a, 1], [p.cat, 1]] }));
     KB.howto.forEach(p => all.push({ kind: 'howto', item: p, title: p.title, f: [[p.title, 3], [(p.q || []).join(' '), 3], [p.tags || '', 2], [p.a, 1]] }));
     (KB.scenes || []).forEach(p => all.push({ kind: 'scene', item: p, title: p.title, f: [[p.title, 3], [(p.q || []).join(' '), 3], [p.tags || '', 2], [p.sub + ' ' + p.a, 1], [p.shots.map(x => x.title).join(' '), 1]] }));
     KB.fixes.forEach(p => all.push({ kind: 'fix', item: p, title: p.title, f: [[p.title, 3], [(p.q || []).join(' '), 3], [p.tags || '', 2], [p.a + ' ' + (p.causes || []).join(' '), 1]] }));
-    KB.glossary.forEach(([t, d], i) => all.push({ kind: 'term', item: { id: 'g' + i, title: t, a: d }, title: t, f: [[t, 3], ['what is meaning ' + t, 1], [d, 1]] }));
+    (KB.glossary || []).forEach(([t, d], i) => all.push({ kind: 'term', item: { id: 'g' + i, title: t, a: d }, title: t, f: [[t, 3], ['what is meaning ' + t, 1], [d, 1]] }));
     const vocab = new Set();
     DOCS = all.map(d => {
       const tf = {}; let len = 0;
@@ -1910,7 +2961,7 @@ window.MENU = [
       Object.keys(tf).forEach(k => DF[k] = (DF[k] || 0) + 1);
       return { ...d, tf, len };
     });
-    AVG = DOCS.reduce((s, d) => s + d.len, 0) / DOCS.length;
+    AVG = DOCS.reduce((s, d) => s + d.len, 0) / (DOCS.length || 1);
     VOCAB = [...vocab];
   }
 
@@ -1932,8 +2983,8 @@ window.MENU = [
     return out;
   }
 
-  function search(q, n = 6) {
-    if (!DOCS.length) build();
+  function search(q, n = 6, kb) {
+    use(kb || window.KB);
     const groups = expand(q); if (!groups.length) return [];
     const N = DOCS.length, k1 = 1.4, b = 0.7;
     const res = DOCS.map(d => {
@@ -1976,19 +3027,28 @@ window.MENU = [
 })();
 
 ;
-/* Wary's a6700 Field Guide — main UI (no framework, fully offline) */
+/* Wary's Camera Field Guide — main UI (no framework, fully offline). Multi-camera: Sony a6700 + DJI Osmo Action 4.
+   Everything camera-specific comes from window.CAMS (cams.js); KB/MENU/PARTS/Diagrams below point at the active camera. */
 (function () {
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '2.0.0';
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const S = {
-    get(k, d) { try { const v = localStorage.getItem('a6700:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('a6700:' + k, JSON.stringify(v)); } catch (e) { } }
-  };
-  const ALL = {};
-  KB.presets.forEach(p => ALL['p/' + p.id] = p); KB.howto.forEach(p => ALL['h/' + p.id] = p);
-  KB.fixes.forEach(p => ALL['f/' + p.id] = p); KB.checklists.forEach(p => ALL['cl/' + p.id] = p);
-  (KB.scenes || []).forEach(p => ALL['sc/' + p.id] = p);
+  const store = (pre) => ({
+    get(k, d) { try { const v = localStorage.getItem(pre + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(pre + k, JSON.stringify(v)); } catch (e) { } }
+  });
+  const S = store('a6700:'); // app-wide settings (theme, trip log, GPS) — original prefix kept
+  let CAM, C, KB, MENU, PARTS, Diagrams, viewFor, ALL = {};
+  function useCam(id) {
+    CAM = CAMS[id] || CAMS.a6700; C = store(CAM.store); S.set('cam', CAM.id);
+    ({ KB, MENU, PARTS, Diagrams, viewFor } = CAM);
+    ALL = {};
+    KB.presets.forEach(p => ALL['p/' + p.id] = p); KB.howto.forEach(p => ALL['h/' + p.id] = p);
+    KB.fixes.forEach(p => ALL['f/' + p.id] = p); KB.checklists.forEach(p => ALL['cl/' + p.id] = p);
+    (KB.scenes || []).forEach(p => ALL['sc/' + p.id] = p);
+  }
+  useCam(S.get('cam', 'a6700'));
+  const camSwitch = () => `<div class="camsw" role="tablist" aria-label="Camera">${CAM_ORDER.map(id => `<button class="${id === CAM.id ? 'on' : ''}" role="tab" aria-selected="${id === CAM.id}" data-act="cam" data-v="${id}"><span>${CAMS[id].icon}</span>${esc(CAMS[id].short)}</button>`).join('')}</div>`;
   const routeOf = (kind, id) => kind === 'term' ? 'glossary' : ({ preset: 'p/', howto: 'h/', fix: 'f/', scene: 'sc/' }[kind] || '') + id;
 
   /* ---------- theme ---------- */
@@ -2019,7 +3079,20 @@ window.MENU = [
     const ii = MENU[ti].groups[gi].items.indexOf(p[2]); if (ii < 0) return null;
     return { ti, gi, ii };
   }
+  function djiScreen(p) {
+    const f = findPath(p); if (!f) return `<div class="path">${esc(p.join(' → '))}</div>`;
+    const tab = MENU[f.ti], grp = tab.groups[f.gi];
+    const arrow = { down: '⬇', up: '⬆', side: '⚙', lr: '⬌', play: '▶', usb: '🔌', phone: '📱' }[tab.icon] || '•';
+    const grps = tab.groups.map((g, i) => `<span class="${i === f.gi ? 'on' : ''}">${esc(g.g)}</span>`).join('');
+    const iStart = Math.max(0, Math.min(f.ii - 3, grp.items.length - 8));
+    const items = grp.items.slice(iStart, iStart + 8).map((it, i) => `<div class="${iStart + i === f.ii ? 'on' : ''}">${esc(itemName(it))}</div>`).join('');
+    return `<div class="dji" aria-label="Action 4 screen: ${esc(p.join(' > '))}">
+      <div class="hdr"><span class="g">${arrow}</span><span>${esc(tab.how)}</span></div>
+      ${tab.groups.length > 1 ? `<div class="grp">${grps}</div>` : ''}<div class="items${grp.items.length > 4 && tab.icon === 'down' && f.gi === 0 ? ' tiles' : ''}">${items}</div>
+      <div class="ft">${esc(tab.how)} → ${tab.groups.length > 1 ? esc(grp.g) + ' → ' : ''}<b>${esc(itemName(p[2]))}</b></div></div>`;
+  }
   function menuScreen(p) {
+    if (CAM.menuStyle === 'dji') return djiScreen(p);
     const f = findPath(p); if (!f) return `<div class="path">MENU → ${esc(p.join(' → '))}</div>`;
     const tab = MENU[f.ti], grp = tab.groups[f.gi];
     const tabs = MENU.map((t, i) => `<span class="${i === f.ti ? 'on' : ''}" title="${esc(t.tab)}"><svg viewBox="0 0 24 24">${TABICON[t.icon]}</svg></span>`).join('');
@@ -2032,15 +3105,20 @@ window.MENU = [
       <div class="tabs">${tabs}</div><div class="grp">${grps}</div><div class="items">${items}</div>
       <div class="ft">MENU → ${esc(tab.tab)} → ${esc(grp.g)} → <b>${esc(itemName(p[2]))}</b> · wheel ▲▼◀▶ move · center = select · MENU = back</div></div>`;
   }
-  const pathText = p => `MENU → ${p.map(itemName).map(esc).join(' → ')}`;
+  const pathText = p => {
+    if (CAM.menuStyle !== 'dji') return `MENU → ${p.map(itemName).map(esc).join(' → ')}`;
+    const t = MENU.find(x => x.tab === p[0]), multi = t && t.groups.length > 1;
+    return `${esc(t ? t.how : p[0])} → ${multi ? esc(p[1]) + ' → ' : ''}${esc(itemName(p[2]))}`;
+  };
 
   /* ---------- camera diagram block ---------- */
   function diag(ids, view) {
     ids = (ids || []).filter(Boolean);
-    view = view || viewFor(ids) || 'rear';
-    const svg = view === 'top' ? Diagrams.top(ids) : view === 'wheel' ? Diagrams.wheel(ids) : Diagrams.rear(ids);
+    const views = CAM.diagViews.map(v => v[0]);
+    view = views.includes(view) ? view : (viewFor(ids) || views[0]);
+    const svg = Diagrams[view](ids);
     const names = ids.map(i => (PARTS[i] || [i])[0]).join(', ');
-    const tb = ['rear', 'top', 'wheel'].map(v => `<button class="chip ${v === view ? 'on' : ''}" data-act="diagview" data-v="${v}" data-ids="${esc(ids.join(','))}">${{ rear: 'Back', top: 'Top', wheel: 'Wheel' }[v]}</button>`).join('');
+    const tb = CAM.diagViews.map(([v, l]) => `<button class="chip ${v === view ? 'on' : ''}" data-act="diagview" data-v="${v}" data-ids="${esc(ids.join(','))}">${esc(l)}</button>`).join('');
     return `<div class="camwrap" data-diag><div class="camtabs">${tb}</div>${svg}${names ? `<div class="parts small">👉 <b>${esc(names)}</b></div>` : ''}</div>`;
   }
 
@@ -2050,47 +3128,44 @@ window.MENU = [
     const r = currentRoute();
     const top = `<header class="top">${opts.root ? '' : '<button class="back" data-act="back" aria-label="Back">‹</button>'}
       <div class="ttl">${esc(title)}</div>${opts.fav ? `<button class="themebtn" data-act="fav" data-k="${esc(opts.fav)}">${isFav(opts.fav) ? '★' : '☆'}</button>` : ''}
+      ${opts.root && r !== 'home' ? `<button class="themebtn cambtn" data-act="camnext" title="Switch camera">${CAM.icon} ${esc(CAM.short)} ⇄</button>` : ''}
       <button class="themebtn" id="themebtn" data-act="theme">${TLABEL[S.get('theme', 'dark')]}</button></header>`;
     const nav = `<nav class="bn">${NAV.map(([k, i, l]) => `<a href="#${k}" class="${r.split('/')[0] === k || (k === 'home' && r === '') ? 'on' : ''}"><span class="i">${i}</span>${l}</a>`).join('')}</nav>`;
     return top + `<main>${body}</main>` + nav;
   }
-  const isFav = k => S.get('favs', []).includes(k);
-  function pushRecent(k) { const r = S.get('recent', []).filter(x => x !== k); r.unshift(k); S.set('recent', r.slice(0, 6)); }
+  const isFav = k => C.get('favs', []).includes(k);
+  function pushRecent(k) { const r = C.get('recent', []).filter(x => x !== k); r.unshift(k); C.set('recent', r.slice(0, 6)); }
   function rowLink(href, e, t, sub) { return `<a class="row" href="#${href}"><span class="e">${e}</span><span class="tx"><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="chev">›</span></a>`; }
   function itemRow(k) { const it = ALL[k]; if (!it) return ''; return rowLink(k, it.icon || '•', it.title, it.sub || it.a || ''); }
 
   /* ---------- views ---------- */
   const V = {};
   V.home = () => {
-    const favs = S.get('favs', []), rec = S.get('recent', []).filter(k => !favs.includes(k));
-    return frame("Wary's a6700 Guide", `
-      <form class="search" data-act="asksubmit"><input name="q" placeholder="Ask: milky way settings, delete by date…" autocomplete="off"><button class="btn">Ask</button></form>
-      <div class="grid">
-        <a class="tile star" href="#p/sweet-photo"><span class="e">📷</span><b>Photo sweet spot</b><small>Dial: Still → 1</small></a>
-        <a class="tile star" href="#p/sweet-video"><span class="e">🎥</span><b>Video sweet spot</b><small>Dial: Movie → 1</small></a>
-      </div>
+    const favs = C.get('favs', []), rec = C.get('recent', []).filter(k => !favs.includes(k));
+    return frame(CAM.title, `${camSwitch()}
+      <form class="search" data-act="asksubmit"><input name="q" placeholder="${esc(CAM.askPh)}" autocomplete="off"><button class="btn">Ask</button></form>
+      <div class="grid">${CAM.sweet.map(([h, e, t, s]) => `<a class="tile star" href="#${h}"><span class="e">${e}</span><b>${esc(t)}</b><small>${esc(s)}</small></a>`).join('')}</div>
       <a class="card hero" href="#wizard" style="display:block;text-decoration:none;color:inherit"><h2>🧭 What are you shooting?</h2><div class="muted small">2 taps → exact settings + which buttons to press</div></a>
-      <a class="card scenecard" href="#scenes"><h2>🎬 Shooting scenes</h2><div class="muted small">Where to put the camera &amp; the people, with sketches — ${(KB.scenes || []).map(x => x.icon + ' ' + esc(x.title.split(' —')[0])).join(' · ')}</div></a>
+      ${(KB.scenes || []).length ? `<a class="card scenecard" href="#scenes"><h2>🎬 Shooting scenes</h2><div class="muted small">Where to put the camera &amp; the people, with sketches — ${KB.scenes.map(x => x.icon + ' ' + esc(x.title.split(' —')[0])).join(' · ')}</div></a>` : ''}
       <div class="grid">
         <a class="tile" href="#shoot"><span class="e">🎬</span><b>Scene presets</b><small>${KB.presets.length} scenes</small></a>
         <a class="tile" href="#guide"><span class="e">🛠️</span><b>How-to & fixes</b><small>${KB.howto.length + KB.fixes.length} guides</small></a>
-        <a class="tile" href="#camera"><span class="e">🕹️</span><b>Buttons map</b><small>What every button does</small></a>
-        <a class="tile" href="#menu"><span class="e">☰</span><b>Menu explorer</b><small>The camera's MENU, offline</small></a>
-        <a class="tile" href="#tools"><span class="e">🧮</span><b>Calculators</b><small>Stars · card · sun & moon</small></a>
-        <a class="tile" href="#checklists"><span class="e">✅</span><b>Checklists</b><small>Trip · daily · cold · habits</small></a>
+        <a class="tile" href="#camera"><span class="e">🕹️</span><b>Buttons map</b><small>${CAM.menuStyle === 'dji' ? 'Buttons, ports & gestures' : 'What every button does'}</small></a>
+        <a class="tile" href="#menu"><span class="e">☰</span><b>${esc(CAM.menuLabel)}</b><small>${esc(CAM.menuSub)}</small></a>
+        <a class="tile" href="#tools"><span class="e">🧮</span><b>Calculators</b><small>${esc(CAM.toolsSub)}</small></a>
+        <a class="tile" href="#checklists"><span class="e">✅</span><b>Checklists</b><small>${esc(CAM.clSub)}</small></a>
         <a class="tile" href="#trip"><span class="e">📓</span><b>Trip log & brief</b><small>Best clips → export</small></a>
         <a class="tile" href="#mycam"><span class="e">⚙️</span><b>My camera</b><small>Your buttons & presets</small></a>
       </div>
       ${favs.length ? `<div class="sec">★ Favourites</div>${favs.map(itemRow).join('')}` : ''}
       ${rec.length ? `<div class="sec">Recent</div>${rec.map(itemRow).join('')}` : ''}
-      <div class="sec">More</div>${rowLink('glossary', '📖', 'Glossary', 'What is ISO, NPF, 10-bit, S-Log3…')}${rowLink('about', 'ℹ️', 'About, install & sources', 'v' + APP_VERSION + ' · works fully offline')}
+      <div class="sec">More</div>${rowLink('glossary', '📖', 'Glossary', CAM.glossSub)}${rowLink('about', 'ℹ️', 'About, install & sources', 'v' + APP_VERSION + ' · works fully offline')}
     `, { root: true });
   };
 
   V.wizard = (arg) => {
     const [type] = (arg || '').split('/');
-    const P = [['sweet-photo', '✨', 'Anything / everyday'], ['landscape', '🏔️', 'Mountains, sunrise, scenery'], ['astro', '🌌', 'Stars / Milky Way'], ['startrails', '💫', 'Star trails'], ['moon', '🌕', 'Moon'], ['wildlife', '🦅', 'Animals & birds'], ['people', '🧑', 'People / portraits'], ['waterfall', '🌊', 'Waterfall / river'], ['snow', '❄️', 'Snow / glacier'], ['lowlight', '🛕', 'Indoor / temple / dark'], ['timelapse', '⏱️', 'Time-lapse']];
-    const Vd = [['sweet-video', '✨', 'Everyday travel video'], ['walkntalk', '🚶', 'Talking to camera / selfie'], ['cinematic', '🎬', 'Cinematic tripod B-roll'], ['slowmo', '🐢', 'Slow motion'], ['vertical', '📱', 'Reels / vertical'], ['lowlight', '🛕', 'Night / indoor'], ['slog3', '🎞️', 'High-contrast sunrise (S-Log3)'], ['timelapse', '⏱️', 'Time-lapse']];
+    const P = CAM.wizard.photo, Vd = CAM.wizard.video;
     if (!type) return frame('What are you shooting?', `<p class="muted">Step 1 of 2</p>
       <div class="grid"><a class="tile" href="#wizard/photo"><span class="e">📷</span><b>Photo</b><small>Still images</small></a><a class="tile" href="#wizard/video"><span class="e">🎥</span><b>Video</b><small>Vlog, B-roll, slow-mo</small></a></div>`);
     const list = type === 'photo' ? P : Vd;
@@ -2099,14 +3174,14 @@ window.MENU = [
 
   V.shoot = () => {
     const cats = [...new Set(KB.presets.map(p => p.cat))];
-    return frame('Scene presets', `<div class="sec">🎬 Shooting scenes — full shot plans</div>${(KB.scenes || []).map(s => rowLink('sc/' + s.id, s.icon, s.title, s.sub)).join('')}` + cats.map(c => `<div class="sec">${esc(c)}</div>${KB.presets.filter(p => p.cat === c).map(p => rowLink('p/' + p.id, p.icon, p.title, p.slot ? 'Saved on dial: ' + p.slot : p.sub)).join('')}`).join(''), { root: true });
+    return frame(`Scene presets · ${CAM.short}`, camSwitch() + ((KB.scenes || []).length ? `<div class="sec">🎬 Shooting scenes — full shot plans</div>${KB.scenes.map(s => rowLink('sc/' + s.id, s.icon, s.title, s.sub)).join('')}` : '') + cats.map(c => `<div class="sec">${esc(c)}</div>${KB.presets.filter(p => p.cat === c).map(p => rowLink('p/' + p.id, p.icon, p.title, p.slot ? (CAM.id === 'oa4' ? 'Save as ' : 'Saved on dial: ') + p.slot : p.sub)).join('')}`).join(''), { root: true });
   };
 
   function settingRows(set) {
     return `<div class="set">${set.map((r, i) => `<details data-i="${i}"><summary><span class="k">${esc(r.s)}</span><span class="v">${esc(r.v)}</span></summary><div class="more" data-lazy='${esc(JSON.stringify({ p: r.p || null, b: r.b || null, w: r.w || '' }))}'></div></details>`).join('')}</div>`;
   }
   function stepList(steps, key) {
-    const done = S.get('done:' + key, []);
+    const done = C.get('done:' + key, []);
     return `<ol class="steps">${steps.map((s, i) => `<li class="${done.includes(i) ? 'done' : ''}" data-act="stepdone" data-k="${esc(key)}" data-i="${i}">${esc(s.t)}
       ${s.p || s.b ? `<div class="stepbtns">${s.b ? `<button class="btn ghost sm" data-act="showbtn" data-b="${esc(s.b)}">📍 Show button</button>` : ''}${s.p ? `<button class="btn ghost sm" data-act="showmenu" data-p='${esc(JSON.stringify(s.p))}'>☰ Show menu</button>` : ''}</div><div class="stepx"></div>` : ''}</li>`).join('')}</ol>`;
   }
@@ -2118,18 +3193,18 @@ window.MENU = [
     const allB = [...new Set([...(p.set || []).map(r => r.b), ...(p.steps || []).map(s => s.b)].filter(Boolean))];
     return frame(p.title, `
       <div class="card"><div style="font-size:2rem">${p.icon}</div><p style="margin:.3em 0">${esc(p.sub)}</p>
-        ${p.slot ? `<span class="pill acc">Save to dial: ${esc(p.slot)}</span>` : ''}<span class="pill">${esc(p.cat)}</span></div>
+        ${p.slot ? `<span class="pill acc">${CAM.id === 'oa4' ? 'Save as' : 'Save to dial:'} ${esc(p.slot)}</span>` : ''}<span class="pill">${esc(p.cat)}</span></div>
       <div class="card"><b>⚡ Quick answer</b><p class="small" style="margin:.4em 0 0">${esc(p.a)}</p></div>
       ${p.when ? `<div class="tipbox">🕒 <b>When:</b> ${esc(p.when)}</div>` : ''}
       ${p.gear ? `<div class="small">${p.gear.map(g => `<span class="pill">🎒 ${esc(g)}</span>`).join('')}</div>` : ''}
-      <div class="sec">Dials</div><div class="camwrap">${Diagrams.modeDial(p.dial.mode, p.dial.sms)}</div>
+      <div class="sec">${esc(CAM.dialLabel)}</div><div class="camwrap">${Diagrams.modeDial(p.dial.mode, p.dial.sms || p.dial.sub)}</div>
       <div class="sec">Settings — tap a row for the menu screen & why</div>${settingRows(p.set)}
       <button class="btn" style="width:100%;margin:6px 0 4px" data-act="stepmode" data-k="p/${esc(id)}">▶ Step-by-step mode</button>
       <div class="sec">Steps</div>${stepList(p.steps || [], 'p/' + id)}
       ${allB.length ? `<div class="sec">Buttons used</div>${diag(allB)}` : ''}
       ${(p.tips || []).length ? `<div class="sec">Tips</div>${p.tips.map(t => `<div class="tipbox">💡 ${esc(t)}</div>`).join('')}` : ''}
       ${(p.avoid || []).length ? `<div class="sec">Avoid</div>${p.avoid.map(t => `<div class="warnbox">⛔ ${esc(t)}</div>`).join('')}` : ''}
-      <p class="small muted">⚠ = not confirmed by Sony's manual — check on your camera.</p>
+      <p class="small muted">⚠ = not confirmed by ${esc(CAM.maker)}'s manual — check on your camera.</p>
     `, { fav: 'p/' + id });
   };
 
@@ -2179,7 +3254,7 @@ window.MENU = [
       <details class="card small"><summary><b>How to read the sketches</b></summary>${legend()}</details>
       <div class="sec">Safety</div>${sc.safety.map(t => `<div class="warnbox">⛔ ${esc(t)}</div>`).join('')}
       <div class="sec">Edit plan (30–60 s video)</div><ol class="clean small">${sc.edit.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
-      <p class="small muted">⚠ = not confirmed by Sony's manual — check on your camera. Distances are a starting point; adjust them to your hall or ground.</p>
+      <p class="small muted">⚠ = not confirmed by ${esc(CAM.maker)}'s manual — check on your camera. Distances are a starting point; adjust them to your hall or ground.</p>
     `, { fav: 'sc/' + id });
   };
 
@@ -2189,7 +3264,7 @@ window.MENU = [
     const body = tab === 'fix'
       ? KB.fixes.map(f => rowLink('f/' + f.id, f.icon, f.title, f.a)).join('')
       : cats.map(c => `<div class="sec">${esc(c)}</div>${KB.howto.filter(h => h.cat === c).map(h => rowLink('h/' + h.id, h.icon, h.title, h.a)).join('')}`).join('');
-    return frame('How-to & fixes', `<div class="chips"><a class="chip ${tab === 'howto' ? 'on' : ''}" href="#guide/howto">📘 How to…</a><a class="chip ${tab === 'fix' ? 'on' : ''}" href="#guide/fix">🩹 Something is wrong</a></div>${body}`, { root: true });
+    return frame(`How-to & fixes · ${CAM.short}`, `${camSwitch()}<div class="chips"><a class="chip ${tab === 'howto' ? 'on' : ''}" href="#guide/howto">📘 How to…</a><a class="chip ${tab === 'fix' ? 'on' : ''}" href="#guide/fix">🩹 Something is wrong</a></div>${body}`, { root: true });
   };
 
   V.h = (id) => {
@@ -2218,8 +3293,18 @@ window.MENU = [
   /* Ask */
   let CHAT = [];
   function answerHTML(q) {
-    const d = Ask.direct(q); const res = Ask.search(q, 6);
+    const d = (CAM.direct || Ask.direct)(q); const res = Ask.search(q, 6, KB);
     let html = '';
+    // question about the other camera? answer from that guide and offer to switch
+    const other = CAM_ORDER.map(id => CAMS[id]).find(c => c.id !== CAM.id && c.kw.test(q) && !CAM.kw.test(q));
+    if (other) {
+      const r2 = Ask.search(q, 3, other.KB);
+      if (r2.length && r2[0].cover >= 0.5) {
+        const it = r2[0].d.item;
+        return `<div class="small muted">That sounds like the <b>${esc(other.name)}</b>.</div><b>${it.icon || '💡'} ${esc(it.title)}</b><p class="small" style="margin:.4em 0">${esc(it.a)}</p>
+          <a class="btn sm" href="#cam/${other.id}/${r2[0].d.kind === 'term' ? 'glossary' : routeOf(r2[0].d.kind, it.id)}" style="display:inline-flex;align-items:center;text-decoration:none">Switch to ${esc(other.short)} guide ›</a>`;
+      }
+    }
     if (d) html += `<div>${d.html}</div><div class="stepbtns"><a class="btn sm" href="#${d.go}">Open calculator</a></div>`;
     if (res.length && res[0].cover >= 0.5) {
       const top = res[0].d, it = top.item, href = routeOf(top.kind, it.id);
@@ -2230,7 +3315,7 @@ window.MENU = [
       const more = res.slice(1, 4).filter(r => r.s > res[0].s * 0.35);
       if (more.length) html += `<div class="also small"><div class="muted" style="margin-top:8px">Also related:</div>${more.map(r => `<a href="#${routeOf(r.d.kind, r.d.item.id)}">${r.d.item.icon || '•'} ${esc(r.d.item.title)}</a>`).join('')}</div>`;
     } else if (!d) {
-      html = `I couldn't find that in the offline guide. Try different words, e.g. <i>“stars”</i>, <i>“delete date”</i>, <i>“vlog settings”</i>, <i>“battery cold”</i>.` +
+      html = `I couldn't find that in the offline ${esc(CAM.short)} guide. Try different words, ${CAM.askHint}.` +
         (res.length ? `<div class="also small"><div class="muted" style="margin-top:8px">Closest:</div>${res.slice(0, 3).map(r => `<a href="#${routeOf(r.d.kind, r.d.item.id)}">${r.d.item.icon || '•'} ${esc(r.d.item.title)}</a>`).join('')}</div>` : '');
     }
     return html;
@@ -2238,11 +3323,10 @@ window.MENU = [
   V.ask = () => {
     const q0 = new URLSearchParams(location.hash.split('?')[1] || '').get('q');
     if (q0 && !CHAT.some(m => m.q === q0)) CHAT.push({ q: q0, a: answerHTML(q0) });
-    const ex = ['Milky Way settings', 'delete all files from one date', 'best vlog settings', 'how long exposure at 24mm stars', 'video flicker under lights', 'how many minutes on my card', 'snow looks grey', 'how to charge with power bank', 'what is S-Log3'];
-    return frame('Ask (offline)', `
+    return frame(`Ask (offline) · ${CAM.short}`, `${camSwitch()}
       <div class="chat">${CHAT.length ? CHAT.map(m => `<div class="bub me">${esc(m.q)}</div><div class="bub bot">${m.a}</div>`).join('') :
-        `<div class="bub bot">Hi Wary! Ask me anything about your a6700, Sigma 16-300 and Lexar card — I answer offline from this guide. 👇</div>`}</div>
-      ${CHAT.length ? '' : `<div class="chips">${ex.map(e => `<button class="chip" data-act="askchip">${esc(e)}</button>`).join('')}</div>`}
+        `<div class="bub bot">Hi Wary! ${esc(CAM.hello)}</div>`}</div>
+      ${CHAT.length ? '' : `<div class="chips">${CAM.askEx.map(e => `<button class="chip" data-act="askchip">${esc(e)}</button>`).join('')}</div>`}
       <form class="askbar" data-act="asksubmit"><input class="f" name="q" placeholder="Type your question…" autocomplete="off"><button class="btn">Ask</button></form>
       ${CHAT.length ? '<button class="btn ghost sm" data-act="clearchat">Clear chat</button>' : ''}
     `, { root: true });
@@ -2250,15 +3334,9 @@ window.MENU = [
 
   /* Tools */
   V.tools = (arg) => {
-    if (arg) return (TOOLS[arg] || V.notfound)();
-    return frame('Calculators', [
-      ['tools/star', '✨', 'Star exposure (NPF / 500 rule)', 'Longest shutter before stars trail'],
-      ['tools/sun', '🌅', 'Sun, moon & Milky Way times', 'GPS, works without network'],
-      ['tools/card', '💽', 'Card space planner', 'Minutes & photos on 128 GB'],
-      ['tools/time', '⏱️', 'Time-lapse', 'Shots, real time, card use'],
-      ['tools/nd', '🟣', 'Variable ND shutter', 'K&F ND2–32 = 1–5 stops'],
-      ['tools/battery', '🔋', 'Power bank planner', 'How many NP-FZ100 charges']
-    ].map(a => rowLink(...a)).join(''), { root: true });
+    const T = CAM.id === 'oa4' ? TOOLS4 : TOOLS;
+    if (arg) return (T[arg] || V.notfound)();
+    return frame(`Calculators · ${CAM.short}`, camSwitch() + CAM.tools.map(a => rowLink(...a)).join(''), { root: true });
   };
   const TOOLS = {};
   TOOLS.star = () => frame('Star exposure', `
@@ -2310,8 +3388,70 @@ window.MENU = [
       <div class="small muted">Times are in your phone's time zone. Accuracy ≈ ±2 min; mountains around you hide the sun earlier.</div>`);
   };
 
+  /* Action 4 calculators */
+  const TOOLS4 = { sun: () => TOOLS.sun() };
+  TOOLS4.card = () => { const K = CAMS.oa4.Calc; return frame('microSD space', `
+    <div class="card"><label class="fl">Card size</label><select class="f" id="c4-gb" data-act="c4calc">${K.CARDS.map(g => `<option value="${g}" ${g === 128 ? 'selected' : ''}>${g} GB</option>`).join('')}</select>
+      <div class="kv" id="c4-tab" style="margin-top:10px"></div>
+      <p class="small muted">DJI publishes only the maximum (130 Mbps ≈ 1 GB/min). The camera shows the true remaining time at the top of the screen — or measure your own bitrate below.</p></div>
+    <div class="sec">Measure your bitrate</div>
+    <div class="card"><div class="two"><div><label class="fl">Clip size (MB)</label><input class="f" id="c4-mb" type="number" value="1000" data-act="c4calc"></div>
+      <div><label class="fl">Clip length (s)</label><input class="f" id="c4-s" type="number" value="65" data-act="c4calc"></div></div>
+      <div class="calcout" id="c4-m"></div><p class="small muted">Record a 1-minute test clip in your usual mode, look at its size on the PC/phone, enter it here.</p></div>
+    <div class="sec">Trip planner</div>
+    <div class="card"><div class="two"><div><label class="fl">Video min / day</label><input class="f" id="c4-min" type="number" value="20" data-act="c4calc"></div>
+      <div><label class="fl">Photos / day</label><input class="f" id="c4-ph" type="number" value="30" data-act="c4calc"></div></div>
+      <label class="fl">Bitrate (Mbps)</label><input class="f" id="c4-br" type="number" value="130" data-act="c4calc">
+      <label class="fl">Photo type</label><select class="f" id="c4-pt" data-act="c4calc">${Object.keys(K.PHOTO_MB).map(k => `<option>${esc(k)}</option>`).join('')}</select>
+      <div class="calcout" id="c4-out"></div><p class="small muted">Photo sizes are estimates ⚠.</p></div>`); };
+  TOOLS4.battery = () => frame('Battery & power bank', `
+    <div class="card small"><b>DJI figures</b><div class="kv"><span>Battery</span><b>1770 mAh · 6.8 Wh</b><span>Runtime (reference)</span><b>160 min*</b><span>Charge 30 W PD</span><b>80% ≈ 18 min · full ≈ 49 min</b><span>Works in</span><b>−20 to 45 °C</b><span>Charge in</span><b>5 to 40 °C</b></div>
+      <div class="muted">*1080p/24fps, RockSteady on, Wi-Fi off, screen off, 25 °C. Real 4K use with the screen on is shorter ⚠ — time one battery yourself and enter it below.</div></div>
+    <div class="card"><div class="two"><div><label class="fl">Power bank (mAh)</label><input class="f" id="b4-m" type="number" value="10000" data-act="b4calc"></div>
+      <div><label class="fl">Your runtime / battery (min)</label><input class="f" id="b4-rt" type="number" value="100" data-act="b4calc"></div></div>
+      <label class="fl">Recording minutes per day</label><input class="f" id="b4-d" type="number" value="40" data-act="b4calc">
+      <div class="calcout" id="b4-out"></div></div>`);
+  TOOLS4.time = () => { const K = CAMS.oa4.Calc; return frame('Timelapse length', `<div class="card">
+    <div class="two"><div><label class="fl">Interval</label><select class="f" id="t4-i" data-act="t4calc">${K.INTERVALS.map(v => `<option value="${v}" ${v === 2 ? 'selected' : ''}>${v} s</option>`).join('')}</select></div>
+    <div><label class="fl">Duration</label><select class="f" id="t4-d" data-act="t4calc">${K.DURATIONS.map(([m, l]) => `<option value="${m}" ${m === 30 ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+    <div class="calcout" id="t4-out"></div>
+    <label class="fl">…or: I want a clip of (s)</label><input class="f" id="t4-c" type="number" value="10" data-act="t4calc"><div class="calcout" id="t4-out2"></div></div>
+    <div class="tipbox">Action 4 timelapse is recorded at 30fps (4K/2.7K/1080p). Clouds 2–3 s · sunset 5 s · crowds 0.5–1 s. Built-in scenes: Crowds, Clouds, Sunset.</div>`); };
+  TOOLS4.nd = () => frame('ND filter & shutter', `<div class="card">
+    <label class="fl">Shutter the camera picks in Auto (look in PRO → Exposure)</label>
+    <select class="f" id="n4-b" data-act="n4calc">${['1/8000', '1/4000', '1/2000', '1/1000', '1/500', '1/250', '1/100'].map(v => `<option ${v === '1/2000' ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <label class="fl">Frame rate</label><select class="f" id="n4-f" data-act="n4calc"><option>25</option><option selected>50</option><option>100</option></select>
+    <div class="calcout" id="n4-out"></div></div>
+    <div class="tipbox">The Action 4 lens is fixed at f/2.8, so in sun it picks very fast shutters — movement looks jittery. ND + shutter at 2× the frame rate (1/100 at 50fps) gives natural motion blur. Your K&F 67 mm VND doesn’t fit the Action 4; you need ND filters made for it ⚠.</div>`);
+  function runTool4(r) {
+    const K = CAMS.oa4.Calc;
+    if (r === 'tools/card') {
+      const gb = +$('#c4-gb').value;
+      $('#c4-tab').innerHTML = K.cardTable(gb).map(x => `<span>${esc(x.label)}</span><b>${x.t}</b>`).join('');
+      const m = K.measure(+$('#c4-mb').value || 0, +$('#c4-s').value || 0);
+      $('#c4-m').innerHTML = m ? `Your bitrate ≈ <b>${m.toFixed(0)} Mbps</b> → <b>${K.fmtMin(K.minutesOn(gb, m))}</b> on ${gb} GB` : '';
+      const o = K.cardPlan(gb, +$('#c4-min').value || 0, +$('#c4-br').value || 130, +$('#c4-ph').value || 0, $('#c4-pt').value);
+      $('#c4-out').innerHTML = `Per day: ${o.vidGB.toFixed(1)} GB video + ${o.phGB.toFixed(1)} GB photos = <b>${o.day.toFixed(1)} GB</b><br>Card full after ≈ <b>${isFinite(o.days) ? o.days.toFixed(1) : '∞'} days</b>`;
+    }
+    if (r === 'tools/battery') {
+      const pb = K.powerbank(+$('#b4-m').value || 0), rt = +$('#b4-rt').value || 1, day = +$('#b4-d').value || 0;
+      $('#b4-out').innerHTML = `≈ <b>${pb.charges.toFixed(1)}</b> full charges from the power bank<br>Per day you need ≈ <b>${(day / rt).toFixed(1)}</b> batteries' worth<br>Power bank lasts ≈ <b>${(pb.charges * rt / Math.max(day, 1)).toFixed(1)} days</b> of filming<br><span class="small muted">${pb.wh.toFixed(0)} Wh bank · 6.8 Wh battery · ~60% efficiency</span>`;
+    }
+    if (r === 'tools/time') {
+      const i = +$('#t4-i').value, o = K.timelapse(i, +$('#t4-d').value), o2 = K.timelapseFor(i, +$('#t4-c').value || 0);
+      $('#t4-out').innerHTML = `Frames: <b>${o.frames}</b> → clip <b>${o.clipS.toFixed(1)} s</b> at 30fps`;
+      $('#t4-out2').innerHTML = `Record for <b>${o2.realMin >= 60 ? (o2.realMin / 60).toFixed(1) + ' h' : Math.round(o2.realMin) + ' min'}</b> at ${i} s interval`;
+    }
+    if (r === 'tools/nd') {
+      const b = 1 / +$('#n4-b').value.split('/')[1], f = +$('#n4-f').value, target = 1 / (2 * f), stops = Math.max(0, Math.log2(target / b));
+      const nd = [[3, 'ND8'], [4, 'ND16'], [5, 'ND32'], [6, 'ND64']].find(([s]) => s >= stops - 0.5) || [6, 'ND64'];
+      $('#n4-out').innerHTML = `Target shutter: <b>1/${2 * f}</b><br>Light to cut: <b>${stops.toFixed(1)} stops</b><br>${stops < 0.5 ? 'No ND needed.' : `Use about <b>${nd[1]}</b> (${nd[0]} stops), then fine-tune with ISO 100–200.`}`;
+    }
+  }
+
   function runTool() {
     const r = currentRoute();
+    if (CAM.id === 'oa4' && r !== 'tools/sun') return runTool4(r);
     if (r === 'tools/star') {
       const f = +$('#st-f').value; $('#fl-v').textContent = f; $('#fl-eq').textContent = Math.round(f * 1.5);
       const mx = Calc.maxAperture(f); $('#st-max').textContent = mx;
@@ -2373,43 +3513,73 @@ window.MENU = [
     diopter: 'Turn until the viewfinder text is sharp for your eye.', lensZoom: 'Zoom 16–300 mm (24–450 mm full-frame equivalent).',
     lensFocus: 'Manual focus ring (focus-by-wire).', zoomLock: 'Locks the lens at 16 mm so it doesn’t extend while walking.', filter: 'Front thread: 67 mm — your K&F VND/CPL screws on here.'
   };
+  const PARTINFO4 = {
+    shutter: 'Press once: take a photo or start/stop recording. Camera off → press and hold = SnapShot (powers on and shoots straight away, powers off 3 s after you stop).',
+    qs: 'Press and hold: power on/off. Press once: next shooting mode from your Quick Switch list. While recording Video/Slow Motion: press once = mark a highlight.',
+    frontScreen: '1.4-inch square touchscreen for selfies. Swipe and tap like the rear screen — only one screen can be used at a time.',
+    rearScreen: '2.25-inch main touchscreen. Swipe ↓ control menu · swipe ↑ shooting parameters · swipe ←/→ change mode · tap icons on the sides. Works wet, not underwater.',
+    lens: '155° f/2.8, fixed focus (sharp from 0.4 m to infinity).', lensCover: 'Glass protective cover — screws off. Keep it clean and tight: it is part of the waterproof seal. Change it only when the camera is dry.',
+    led1: 'Status LED (same as LED II). Solid green ready · slow red blink recording · green blink charging · red/green alternating firmware update · off = microSD problem.',
+    led2: 'Status LED (same as LED I). Turn both on/off: swipe ↓ → Settings → LED.',
+    mic1: 'Built-in microphone.', mic2: 'Built-in microphone.', windMic: 'Windproof microphone — helps against wind noise.', colorSensor: 'Measures the colour of the light to help white balance.',
+    speaker: 'Beeps and voice prompts (Settings → Sounds).', usb: 'USB-C: charging (PD/PPS, 30 W), file transfer, webcam, OTG to Android, DJI Mic receiver.',
+    usbCover: 'Seals the USB-C port — must be closed for waterproofing. Slides down; can be lifted off for a mic.', usbRelease: 'Press, then slide the USB-C cover down.',
+    battDoor: 'Battery + microSD inside. Closed properly = red marks at the bottom NOT visible.', battRelease: 'Press and slide the battery cover upward to open.',
+    card: 'microSD up to 512 GB, U3 / V30. Push to eject.', qrSlots: 'Two magnetic quick-release slots: press the camera onto an adapter mount until the clips click, tighten the locking screw. Press both clips to release.',
+    gDown: 'Control Menu: Custom Mode, Quick Switch, Brightness, Settings, Orientation Lock, Screen Lock, Voice Control, Full Front Screen.',
+    gUp: 'Shooting parameters for the current mode: resolution & frame rate, aspect ratio, countdown, Pre-Rec/Loop (top-left), stabilization (top-right).',
+    gSide: 'Changes between Photo, Video, Slow Motion, Timelapse and Custom Modes.', tapPlay: 'Plays back the last clip. Swipe in from the right edge to return to live view.',
+    tapParams: 'Image & audio parameters. Tap PRO for exposure, white balance, colour (Normal / D-Log M), format and audio.', tapMode: 'Tap and swipe to choose the shooting mode.', zoom: 'Press and hold, then drag to zoom (photo up to 4×, video up to 2×, digital).'
+  };
   V.camera = (arg) => {
-    const view = arg || 'rear', sel = S.get('camsel', null);
+    if (CAM.id === 'oa4') {
+      const views = CAM.diagViews.map(v => v[0]), view = views.includes(arg) ? arg : 'rear', sel = C.get('camsel', null);
+      const ids = Object.keys(PARTS).filter(i => PARTS[i][1] === view || (view === 'side' && i === 'shutter'));
+      const on = sel && ids.includes(sel) ? [sel] : [];
+      return frame('Buttons map', `
+      <div class="chips">${CAM.diagViews.map(([v, l]) => `<a class="chip ${v === view ? 'on' : ''}" href="#camera/${v}">${esc(l)}</a>`).join('')}</div>
+      <div class="camwrap">${Diagrams[view](on)}</div>
+      <div class="sec">Tap a part</div><div class="chips">${ids.map(i => `<button class="chip ${sel === i ? 'on' : ''}" data-act="camsel" data-v="${i}">${esc(PARTS[i][0].split(' (')[0].split(' — ')[0])}</button>`).join('')}</div>
+      ${on.length ? `<div class="card"><b>${esc(PARTS[sel][0])}</b><p class="small" style="margin:.4em 0 0">${esc(PARTINFO4[sel] || '')}</p></div>` : ''}
+      ${view === 'rear' ? '<div class="card small"><b>No MENU button:</b> everything is a swipe or a tap. Open <a href="#menu">Screen map</a> to see every menu.</div>' : ''}
+      <p class="small muted">${esc(CAM.mapNote)}</p>`);
+    }
+    const view = arg || 'rear', sel = C.get('camsel', null);
     const ids = { rear: ['menu', 'modeDial', 'smsDial', 'rearDial', 'afon', 'c1', 'fn', 'wUp', 'wRight', 'wDown', 'wLeft', 'wCenter', 'play', 'c3', 'monitor', 'evf', 'diopter'], top: ['shutter', 'power', 'frontDial', 'c2', 'movie', 'shoe', 'menu', 'modeDial', 'smsDial', 'rearDial', 'lensZoom', 'lensFocus', 'zoomLock', 'filter'], wheel: ['wUp', 'wRight', 'wDown', 'wLeft', 'wCenter', 'wTurn'], dial: [] }[view] || [];
     const on = sel && ids.includes(sel) ? [sel] : [];
-    const svg = view === 'top' ? Diagrams.top(on) : view === 'wheel' ? Diagrams.wheel(on) : view === 'dial' ? Diagrams.modeDial(S.get('dialsel', 'A'), S.get('smssel', 'Still')) + Diagrams.fnGrid() : Diagrams.rear(on);
+    const svg = view === 'top' ? Diagrams.top(on) : view === 'wheel' ? Diagrams.wheel(on) : view === 'dial' ? Diagrams.modeDial(C.get('dialsel', 'A'), C.get('smssel', 'Still')) + Diagrams.fnGrid() : Diagrams.rear(on);
     return frame('Buttons map', `
       <div class="chips">${[['rear', 'Back'], ['top', 'Top'], ['wheel', 'Control wheel'], ['dial', 'Dials & Fn']].map(([v, l]) => `<a class="chip ${v === view ? 'on' : ''}" href="#camera/${v}">${l}</a>`).join('')}</div>
       <div class="camwrap">${svg}</div>
-      ${view === 'dial' ? `<div class="chips">${Diagrams.MODES.map(m => `<button class="chip ${S.get('dialsel', 'A') === m ? 'on' : ''}" data-act="dialsel" data-v="${m}">${m}</button>`).join('')}</div>
-        <div class="chips">${['Still', 'Movie', 'S&Q'].map(m => `<button class="chip ${S.get('smssel', 'Still') === m ? 'on' : ''}" data-act="smssel" data-v="${m}">${m}</button>`).join('')}</div>
+      ${view === 'dial' ? `<div class="chips">${Diagrams.MODES.map(m => `<button class="chip ${C.get('dialsel', 'A') === m ? 'on' : ''}" data-act="dialsel" data-v="${m}">${m}</button>`).join('')}</div>
+        <div class="chips">${['Still', 'Movie', 'S&Q'].map(m => `<button class="chip ${C.get('smssel', 'Still') === m ? 'on' : ''}" data-act="smssel" data-v="${m}">${m}</button>`).join('')}</div>
         <div class="card small"><b>Mode dial:</b> ${esc(PARTINFO.modeDial)}<br><b>Still/Movie/S&Q:</b> ${esc(PARTINFO.smsDial)}<br><b>Fn menu:</b> ${esc(PARTINFO.fn)}</div>` :
         `<div class="sec">Tap a part</div><div class="chips">${ids.map(i => `<button class="chip ${sel === i ? 'on' : ''}" data-act="camsel" data-v="${i}">${esc((PARTS[i] || [i])[0].split(' (')[0])}</button>`).join('')}</div>
         ${on.length ? `<div class="card"><b>${esc(PARTS[sel][0])}</b><p class="small" style="margin:.4em 0 0">${esc(PARTINFO[sel] || '')}</p></div>` : ''}`}
-      <p class="small muted">Illustration drawn from Sony's official “Names of parts” diagrams for the ILCE-6700 — positions match, shapes simplified.</p>`);
+      <p class="small muted">${esc(CAM.mapNote)}</p>`);
   };
 
   /* Menu explorer */
   V.menu = (arg) => {
-    const [ti0, gi0] = (arg || '2/0').split('/').map(Number);
+    const [ti0, gi0] = (arg || CAM.menuDefault).split('/').map(Number);
     const ti = Math.min(ti0 || 0, MENU.length - 1), gi = Math.min(gi0 || 0, MENU[ti].groups.length - 1);
     const tab = MENU[ti], grp = tab.groups[gi];
     const refs = it => [...KB.presets.flatMap(p => (p.set || []).filter(r => r.p && r.p[2] === it && r.p[0] === tab.tab).map(() => ['p/' + p.id, p.title])), ...KB.howto.filter(h => (h.steps || []).some(s => s.p && s.p[2] === it && s.p[0] === tab.tab)).map(h => ['h/' + h.id, h.title])];
-    return frame('Menu explorer', `
-      <form class="search" data-act="menusearch"><input name="q" placeholder="Find a menu item (e.g. zebra)" autocomplete="off"><button class="btn">Find</button></form>
+    return frame(CAM.menuLabel, `
+      <form class="search" data-act="menusearch"><input name="q" placeholder="Find a menu item (e.g. ${CAM.menuStyle === 'dji' ? 'format' : 'zebra'})" autocomplete="off"><button class="btn">Find</button></form>
       <div id="menures"></div>
       <div class="chips">${MENU.map((t, i) => `<a class="chip ${i === ti ? 'on' : ''}" href="#menu/${i}/0">${esc(t.tab)}</a>`).join('')}</div>
       <div class="chips">${tab.groups.map((g, i) => `<a class="chip ${i === gi ? 'on' : ''}" href="#menu/${ti}/${i}">${i + 1}. ${esc(g.g)}</a>`).join('')}</div>
       ${menuScreen([tab.tab, grp.g, grp.items[0]])}
       ${grp.items.map(it => { const r = refs(it); return `<div class="row"><span class="tx"><b>${esc(itemName(it))}</b> ${itemIcon(it)}<small>${pathText([tab.tab, grp.g, it])}</small>${r.length ? r.filter((x, i) => r.findIndex(y => y[0] === x[0]) === i).slice(0, 3).map(([h, t]) => `<a class="small" href="#${h}">→ ${esc(t)}</a>`).join(' · ') : ''}</span><button class="btn ghost sm" data-act="showmenu2" data-p='${esc(JSON.stringify([tab.tab, grp.g, it]))}'>☰</button></div>`; }).join('')}
-      <p class="small muted">Tree transcribed from Sony's ILCE-6700 Help Guide “Finding functions from MENU”. Some items appear only in Still or Movie mode (📷/🎥).</p>`);
+      <p class="small muted">${esc(CAM.menuNote)}</p>`);
   };
 
   /* Checklists */
-  V.checklists = () => frame('Checklists', KB.checklists.map(c => { const d = S.get('cl:' + c.id, []); return rowLink('cl/' + c.id, c.icon, c.title, `${d.length}/${c.items.length} done`); }).join(''));
+  V.checklists = () => frame(`Checklists · ${CAM.short}`, camSwitch() + KB.checklists.map(c => { const d = C.get('cl:' + c.id, []); return rowLink('cl/' + c.id, c.icon, c.title, `${d.length}/${c.items.length} done`); }).join(''));
   V.cl = (id) => {
     const c = KB.checklists.find(x => x.id === id); if (!c) return V.notfound();
-    const d = S.get('cl:' + id, []);
+    const d = C.get('cl:' + id, []);
     return frame(c.title, c.items.map((t, i) => `<label class="chk ${d.includes(i) ? 'done' : ''}"><input type="checkbox" data-act="cltick" data-k="${esc(id)}" data-i="${i}" ${d.includes(i) ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('') +
       `<button class="btn ghost" data-act="clreset" data-k="${esc(id)}">Reset list</button>`, { fav: 'cl/' + id });
   };
@@ -2424,7 +3594,7 @@ window.MENU = [
         <div><label class="fl">Place</label><input class="f" id="tr-p" placeholder="e.g. Chandrashila"></div></div>
         <div class="stepbtns"><button class="btn ghost sm" data-act="trgps">📍 Add GPS</button><span class="small muted" id="tr-g"></span></div>
         <label class="fl">Hero shots captured</label><div class="chips">${hero.map(h => `<label class="chip"><input type="checkbox" class="tr-h" value="${esc(h)}"> ${esc(h)}</label>`).join('')}</div>
-        <label class="fl">⭐ Best clips (numbers from camera, e.g. C0045, C0051) + why</label><textarea class="f" id="tr-good"></textarea>
+        <label class="fl">⭐ Best clips (numbers from camera, e.g. ${esc(CAM.clipHint)}) + why</label><textarea class="f" id="tr-good"></textarea>
         <label class="fl">✖ Rejected clips + why (shake, flare, mount in frame…)</label><textarea class="f" id="tr-bad"></textarea>
         <label class="fl">Notes (profile/WB used, light, story)</label><textarea class="f" id="tr-n"></textarea>
         <button class="btn" style="width:100%;margin-top:10px" data-act="trsave">Save entry</button></div>
@@ -2432,7 +3602,7 @@ window.MENU = [
         ${[['platform', 'Platform & aspect (e.g. Instagram 9:16)'], ['length', 'Target length (e.g. 35 s)'], ['ref', 'Reference (reel/link/description)'], ['mood', 'Mood / song'], ['vo', 'Voice-over? yes/no + language']].map(([k, l]) => `<label class="fl">${l}</label><input class="f" data-act="brief" data-k="${k}" value="${esc(br[k] || '')}">`).join('')}</div>
       <div class="stepbtns"><button class="btn" data-act="trexport">⬇ Export JSON for PC</button><label class="btn ghost" style="display:inline-flex;align-items:center">⬆ Import<input type="file" accept="application/json" data-act="trimport" class="hidden"></label></div>
       <div class="sec">Entries (${log.length})</div>
-      ${log.slice().reverse().map((e, ri) => { const i = log.length - 1 - ri; return `<div class="card small"><b>${esc(e.date)} · ${esc(e.place || '—')}</b>${e.gps ? ` <span class="muted">📍${e.gps.la.toFixed(4)}, ${e.gps.lo.toFixed(4)}</span>` : ''}<br>
+      ${log.slice().reverse().map((e, ri) => { const i = log.length - 1 - ri; return `<div class="card small"><b>${esc(e.date)} · ${esc(e.place || '—')}</b> <span class="pill">${esc((CAMS[e.cam || 'a6700'] || CAMS.a6700).short)}</span>${e.gps ? ` <span class="muted">📍${e.gps.la.toFixed(4)}, ${e.gps.lo.toFixed(4)}</span>` : ''}<br>
         ${(e.hero || []).map(h => `<span class="pill">✓ ${esc(h)}</span>`).join('')}
         ${e.good ? `<div>⭐ ${esc(e.good)}</div>` : ''}${e.bad ? `<div>✖ ${esc(e.bad)}</div>` : ''}${e.notes ? `<div class="muted">${esc(e.notes)}</div>` : ''}
         <button class="btn ghost sm" data-act="trdel" data-i="${i}" style="margin-top:6px">Delete</button></div>`; }).join('') || '<p class="muted">No entries yet.</p>'}
@@ -2441,24 +3611,24 @@ window.MENU = [
 
   /* My camera */
   V.mycam = () => {
-    const m = S.get('mycam', {});
-    const F = [['fwBody', 'Body firmware', '2.00'], ['fwLens', 'Lens firmware', '01'], ['c1s', 'C1 (Still)'], ['c2s', 'C2 (Still)'], ['c3s', 'C3 (Still)'], ['c1m', 'C1 (Movie)'], ['c2m', 'C2 (Movie)'], ['c3m', 'C3 (Movie)'], ['afon', 'AF-ON'],
-      ['s1', 'Still dial 1', 'Everyday Photo'], ['s2', 'Still dial 2', 'Milky Way'], ['s3', 'Still dial 3', 'Wildlife 300 mm'], ['m1', 'Movie dial 1', 'Everyday Video'], ['m2', 'Movie dial 2', 'Cinematic tripod'], ['m3', 'Movie dial 3', 'Low-light handheld']];
-    return frame('My camera', `
-      <div class="tipbox">Check your current buttons: MENU → Setup → Operation Customize → Custom Key/Dial Set. Write them here so you never forget.</div>
+    const m = C.get('mycam', {}), F = CAM.mycam.fields;
+    return frame(`My camera · ${CAM.short}`, `${camSwitch()}
+      <div class="tipbox">${esc(CAM.mycam.tip)}</div>
       <div class="card">${F.map(([k, l, ph]) => `<label class="fl">${esc(l)}</label><input class="f" data-act="mycam" data-k="${k}" value="${esc(m[k] != null ? m[k] : (k.startsWith('fw') ? ph : ''))}" placeholder="${esc(ph || 'function…')}">`).join('')}
       <label class="fl">Notes</label><textarea class="f" data-act="mycam" data-k="notes">${esc(m.notes || '')}</textarea></div>
-      <div class="card small"><b>Your kit</b><br>Sony a6700 (ILCE-6700) · Sigma 16-300 mm F3.5-6.7 DC OS | C (67 mm, 615 g, zoom lock, splash-resistant) · Lexar 128 GB SDXC UHS-II V60 (OK for XAVC HS/S, not XAVC S-I) · K&F 67 mm VND2-32 + CPL · Tripod</div>`);
+      <div class="card small"><b>Your kit</b><br>${esc(CAM.kit)}</div>`);
   };
 
   V.glossary = () => frame('Glossary', KB.glossary.map(([t, d], i) => `<div class="card" id="g${i}"><b>${esc(t)}</b><div class="small" style="margin-top:4px">${esc(d)}</div></div>`).join(''));
 
   V.about = () => frame('About & install', `
-    <div class="card"><b>Wary's a6700 Field Guide v${APP_VERSION}</b><p class="small">Works 100% offline once installed. Content written for Sony a6700 (body fw 2.00), Sigma 16-300 F3.5-6.7 DC OS | C, Lexar 128 GB V60, K&F 67 mm VND/CPL.</p>
+    <div class="card"><b>Wary's Camera Field Guide v${APP_VERSION}</b><p class="small">Works 100% offline once installed. Two cameras — switch at the top of Home:<br>📷 <b>Sony a6700</b> (body fw 2.00) · Sigma 16-300 F3.5-6.7 DC OS | C · Lexar 128 GB V60 · K&F 67 mm VND/CPL<br>🎬 <b>DJI Osmo Action 4</b></p>
       <span class="pill ${navigator.onLine ? '' : 'acc'}">${navigator.onLine ? '🌐 Online now' : '✈ Offline'}</span><span class="pill">${'serviceWorker' in navigator && navigator.serviceWorker.controller ? '✅ Saved for offline' : '⏳ Not yet cached'}</span></div>
     <div class="card small"><b>Install on Samsung S24 Ultra (Chrome)</b><ol><li>Open the app link once with internet.</li><li>Chrome menu ⋮ → <b>Add to Home screen</b> → Install.</li><li>Turn on airplane mode and open it from the home screen to test.</li></ol></div>
-    <div class="card small"><b>Accuracy</b><p>Button positions, menu tree, menu paths, card limits and recording times come from Sony's official ILCE-6700 Help Guide and Sigma's lens page. Items marked ⚠ are not confirmed there — check on your camera. Shooting values (e.g. ISO for stars) are starting points, not rules.</p></div>
+    ${CAM_ORDER.map(id => `<div class="card small"><b>Accuracy — ${esc(CAMS[id].name)}</b><p>${esc(CAMS[id].accuracy)}</p></div>`).join('')}
     <div class="card small"><b>Settings</b><label class="chk"><input type="checkbox" data-act="autonight" ${S.get('autoNight', true) ? 'checked' : ''}><span>Switch to red night mode automatically on night presets</span></label></div>`);
+
+  V.cam = (arg) => { const [id, ...rest] = (arg || '').split('/'); if (CAMS[id]) { useCam(id); CHAT = []; } setTimeout(() => location.replace('#' + (rest.join('/') || 'home')), 0); return ''; };
 
   V.notfound = () => frame('Not found', '<p>That page does not exist.</p><a href="#home">Home</a>');
 
@@ -2490,8 +3660,15 @@ window.MENU = [
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act;
     if (a === 'back') { history.length > 1 ? history.back() : (location.hash = 'home'); }
+    else if (a === 'cam' || a === 'camnext') {
+      const id = a === 'cam' ? el.dataset.v : CAM_ORDER[(CAM_ORDER.indexOf(CAM.id) + 1) % CAM_ORDER.length];
+      if (id === CAM.id) return; useCam(id); CHAT = []; toast(`${CAM.icon} ${CAM.name}`);
+      const r = currentRoute();
+      if (['home', 'shoot', 'ask', 'guide', 'guide/howto', 'guide/fix', 'mycam', 'checklists', 'menu', 'camera', 'glossary', 'wizard', 'wizard/photo', 'wizard/video', 'tools', 'trip', 'about'].includes(r)) render();
+      else location.hash = 'home';
+    }
     else if (a === 'theme') { const t = S.get('theme', 'dark'); setTheme(THEMES[(THEMES.indexOf(t) + 1) % 3]); }
-    else if (a === 'fav') { const k = el.dataset.k; let f = S.get('favs', []); f = f.includes(k) ? f.filter(x => x !== k) : [k, ...f]; S.set('favs', f); el.textContent = f.includes(k) ? '★' : '☆'; toast(f.includes(k) ? 'Added to favourites' : 'Removed'); }
+    else if (a === 'fav') { const k = el.dataset.k; let f = C.get('favs', []); f = f.includes(k) ? f.filter(x => x !== k) : [k, ...f]; C.set('favs', f); el.textContent = f.includes(k) ? '★' : '☆'; toast(f.includes(k) ? 'Added to favourites' : 'Removed'); }
     else if (a === 'diagview') { const w = el.closest('[data-diag]'); w.outerHTML = diag(el.dataset.ids ? el.dataset.ids.split(',') : [], el.dataset.v); }
     else if (a === 'showbtn' || a === 'showmenu') {
       e.stopPropagation(); const box = el.closest('li').querySelector('.stepx');
@@ -2499,7 +3676,7 @@ window.MENU = [
       box.innerHTML = box.dataset.cur === a ? '' : html; box.dataset.cur = box.dataset.cur === a ? '' : a;
     }
     else if (a === 'showmenu2') { const row = el.closest('.row'); const n = row.nextElementSibling; if (n && n.classList.contains('menuinline')) n.remove(); else row.insertAdjacentHTML('afterend', `<div class="menuinline">${menuScreen(JSON.parse(el.dataset.p))}</div>`); }
-    else if (a === 'stepdone') { if (e.target.closest('button,a,.menu,.camwrap')) return; const k = el.dataset.k, i = +el.dataset.i; let d = S.get('done:' + k, []); d = d.includes(i) ? d.filter(x => x !== i) : [...d, i]; S.set('done:' + k, d); el.classList.toggle('done'); }
+    else if (a === 'stepdone') { if (e.target.closest('button,a,.menu,.camwrap')) return; const k = el.dataset.k, i = +el.dataset.i; let d = C.get('done:' + k, []); d = d.includes(i) ? d.filter(x => x !== i) : [...d, i]; C.set('done:' + k, d); el.classList.toggle('done'); }
     else if (a === 'stepmode') stepMode(el.dataset.k, 0);
     else if (a === 'ovgo') stepMode(el.dataset.k, +el.dataset.i);
     else if (a === 'ovclose') { const o = $('.ovl'); o && o.remove(); }
@@ -2516,20 +3693,20 @@ window.MENU = [
         else { window._trgps = { la, lo }; $('#tr-g').textContent = `📍 ${la}, ${lo}`; }
       }, err => toast('GPS: ' + err.message), { enableHighAccuracy: true, timeout: 30000, maximumAge: 600000 });
     }
-    else if (a === 'camsel') { S.set('camsel', el.dataset.v); render(); }
-    else if (a === 'dialsel') { S.set('dialsel', el.dataset.v); render(); }
-    else if (a === 'smssel') { S.set('smssel', el.dataset.v); render(); }
-    else if (a === 'clreset') { S.set('cl:' + el.dataset.k, []); render(); }
+    else if (a === 'camsel') { C.set('camsel', el.dataset.v); render(); }
+    else if (a === 'dialsel') { C.set('dialsel', el.dataset.v); render(); }
+    else if (a === 'smssel') { C.set('smssel', el.dataset.v); render(); }
+    else if (a === 'clreset') { C.set('cl:' + el.dataset.k, []); render(); }
     else if (a === 'trsave') {
       const log = S.get('trip', []);
-      log.push({ date: $('#tr-d').value, place: $('#tr-p').value.trim(), gps: window._trgps || null, hero: [...document.querySelectorAll('.tr-h:checked')].map(x => x.value), good: $('#tr-good').value.trim(), bad: $('#tr-bad').value.trim(), notes: $('#tr-n').value.trim(), saved: new Date().toISOString() });
+      log.push({ cam: CAM.id, date: $('#tr-d').value, place: $('#tr-p').value.trim(), gps: window._trgps || null, hero: [...document.querySelectorAll('.tr-h:checked')].map(x => x.value), good: $('#tr-good').value.trim(), bad: $('#tr-bad').value.trim(), notes: $('#tr-n').value.trim(), saved: new Date().toISOString() });
       S.set('trip', log); window._trgps = null; toast('Saved'); render();
     }
     else if (a === 'trdel') { if (!confirm('Delete this entry?')) return; const log = S.get('trip', []); log.splice(+el.dataset.i, 1); S.set('trip', log); render(); }
     else if (a === 'trexport') {
-      const data = { app: 'wary-a6700-field-guide', version: APP_VERSION, exported: new Date().toISOString(), trip: S.get('trip', []), brief: S.get('brief', {}), mycam: S.get('mycam', {}) };
+      const data = { app: 'wary-camera-field-guide', version: APP_VERSION, exported: new Date().toISOString(), trip: S.get('trip', []), brief: S.get('brief', {}), mycam: store(CAMS.a6700.store).get('mycam', {}), mycam_oa4: store(CAMS.oa4.store).get('mycam', {}) };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const name = `a6700-triplog-${new Date().toISOString().slice(0, 10)}.json`;
+      const name = `camera-triplog-${new Date().toISOString().slice(0, 10)}.json`;
       const file = new File([blob], name, { type: 'application/json' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: name }).catch(() => { });
       else { const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
@@ -2537,17 +3714,17 @@ window.MENU = [
   });
   document.addEventListener('change', e => {
     const el = e.target; const a = el.dataset.act;
-    if (a === 'cltick') { const k = el.dataset.k, i = +el.dataset.i; let d = S.get('cl:' + k, []); d = el.checked ? [...new Set([...d, i])] : d.filter(x => x !== i); S.set('cl:' + k, d); el.closest('.chk').classList.toggle('done', el.checked); }
+    if (a === 'cltick') { const k = el.dataset.k, i = +el.dataset.i; let d = C.get('cl:' + k, []); d = el.checked ? [...new Set([...d, i])] : d.filter(x => x !== i); C.set('cl:' + k, d); el.closest('.chk').classList.toggle('done', el.checked); }
     else if (a === 'autonight') S.set('autoNight', el.checked);
     else if (a === 'trimport') {
-      const f = el.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (d.trip) S.set('trip', d.trip); if (d.brief) S.set('brief', d.brief); if (d.mycam) S.set('mycam', d.mycam); toast('Imported'); render(); }).catch(() => toast('Not a valid file'));
+      const f = el.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (d.trip) S.set('trip', d.trip); if (d.brief) S.set('brief', d.brief); if (d.mycam) store(CAMS.a6700.store).set('mycam', d.mycam); if (d.mycam_oa4) store(CAMS.oa4.store).set('mycam', d.mycam_oa4); toast('Imported'); render(); }).catch(() => toast('Not a valid file'));
     }
   });
   document.addEventListener('input', e => {
     const el = e.target; const a = el.dataset.act;
-    if (['starcalc', 'cardcalc', 'tlcalc', 'ndcalc', 'pbcalc', 'suncalc'].includes(a)) runTool();
+    if (['starcalc', 'cardcalc', 'tlcalc', 'ndcalc', 'pbcalc', 'suncalc', 'c4calc', 'b4calc', 't4calc', 'n4calc'].includes(a)) runTool();
     else if (a === 'brief') { const b = S.get('brief', {}); b[el.dataset.k] = el.value; S.set('brief', b); }
-    else if (a === 'mycam') { const m = S.get('mycam', {}); m[el.dataset.k] = el.value; S.set('mycam', m); }
+    else if (a === 'mycam') { const m = C.get('mycam', {}); m[el.dataset.k] = el.value; C.set('mycam', m); }
   });
   document.addEventListener('toggle', e => {
     const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return;
@@ -2573,7 +3750,7 @@ window.MENU = [
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('sw.js').catch(() => { });
   }
-  window.__app = { menuScreen, findPath, render, APP_VERSION };
+  window.__app = { menuScreen, findPath, render, useCam, APP_VERSION };
 })();
 
 </script>

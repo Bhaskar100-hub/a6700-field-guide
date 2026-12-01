@@ -1,7 +1,7 @@
 {
-  "name": "Wary's a6700 Field Guide",
-  "short_name": "a6700 Guide",
-  "description": "Offline guide for Sony a6700 + Sigma 16-300: presets, buttons, menus, calculators.",
+  "name": "Wary's Camera Field Guide",
+  "short_name": "Cam Guide",
+  "description": "Offline guide for Sony a6700 + Sigma 16-300 and DJI Osmo Action 4: presets, buttons, menus, calculators.",
   "start_url": "./index.html#home",
   "scope": "./",
   "display": "standalone",
